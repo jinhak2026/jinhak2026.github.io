@@ -47,7 +47,7 @@ button{cursor:pointer}
 .who input[type=text]{width:130px}
 .status{display:none}
 .ldbtn{margin-left:auto;min-height:42px;padding:6px 14px;border:1px solid var(--line2);border-radius:4px;background:var(--panel);font-size:13px;font-weight:600}
-.ldbtn+.who{margin-left:0}
+
 .dl{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--soft);white-space:nowrap;cursor:pointer}.dl input{width:16px;height:16px;margin:0;accent-color:var(--ink)}
 .fld{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--soft);font-weight:600}
 .fld select{font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line2);border-radius:4px;background:var(--panel);color:var(--ink)}
@@ -59,12 +59,10 @@ button{cursor:pointer}
     <button class="tab" role="tab" id="tPick" aria-selected="true">카드 고르기</button>
     <button class="tab" role="tab" id="tLog" aria-selected="false">감정 기록</button>
   </div>
-  <button class="ldbtn" id="loadBtn" type="button">기록 불러오기</button>
   <div class="who">
     <label>이름<input id="member" type="text" placeholder="이름" autocomplete="off"></label>
     <label>날짜<input id="date" type="date"></label>
   </div>
-  <input type="file" id="loadFile" accept=".json,application/json" hidden>
   <span class="status" id="status">불러오는 중…</span>
 </header>
 
@@ -178,14 +176,14 @@ button{cursor:pointer}
       <p class="lb">고른 카드</p><div class="cell"><div class="chips" id="chips"></div></div>
       <p class="lb">이유</p><div class="cell"><textarea id="reason" aria-label="왜 이런 마음이 들었나요" placeholder="왜 이런 마음이 들었나요?"></textarea></div>
       <p class="lb">코칭 질문</p><div class="cell qcell" id="qcell"></div>
-      <div class="srow"><p class="msg" id="msg" role="status"></p><label class="dl"><input type="checkbox" id="dlChk" checked>파일로도 받기</label><button class="btn pri" id="save" type="submit">기록 저장</button></div>
+      <div class="srow"><p class="msg" id="msg" role="status"></p><button class="btn pri" id="save" type="submit">감정 기록하기</button></div>
     </form>
   </aside>
 </main>
 
 <style>
 .log{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:860px){.log{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.log{grid-template-columns:minmax(0,1fr)}.log>.lcol{order:2}}
 .sum{border-top:var(--thick);border-bottom:var(--thick);padding:14px 0}
 .sum h2{margin:18px 0 6px;font-size:15px;padding-top:14px;border-top:1px solid var(--line)}
 .big{font-size:40px;font-weight:700;line-height:1;letter-spacing:-.03em}
@@ -210,17 +208,49 @@ button{cursor:pointer}
 .ent .who2{font-size:14px;font-weight:700}
 .ent .t{font-size:12px;color:var(--soft);font-weight:400;margin-left:4px}
 .ent p{margin:4px 0 0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.ent p.a{color:var(--soft)}
-.del{border:0;background:none;color:var(--soft);font-size:12px;min-height:36px;align-self:start;text-decoration:underline;text-underline-offset:3px}
+.ent p.a{color:var(--soft);display:none}.day.open .ent p.a{display:block}
+.day.tgl{cursor:pointer}.day.tgl:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}
+
+.del{border:0;background:none;color:var(--soft);font-size:13px;width:32px;height:32px;padding:0;align-self:start;border-radius:4px}.del:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .days>.empty{border:0;min-height:160px;line-height:1.7}
-.sbtns{display:flex;flex-direction:column;gap:8px;margin-top:16px;padding-top:14px;border-top:var(--thin)}
+.ltool{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-end;gap:10px 16px;margin-bottom:14px}
+.vtabs{display:flex;gap:18px}
+.vt{border:0;background:none;padding:8px 0 6px;min-height:40px;font-size:15px;font-weight:700;letter-spacing:.02em;color:var(--soft);border-bottom:2px solid transparent}
+.vt[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.tbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0}
+.tbtns .btn{min-height:40px;padding:6px 8px}
+.tbtns [hidden]{display:block!important;visibility:hidden}
+/* monthly */
+.cal{border-top:var(--thick);border-bottom:var(--thick)}
+.calh{display:flex;align-items:center;justify-content:space-between;padding:12px 2px;border-bottom:var(--thin)}
+.calh h3{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.calh h3 small{font-size:13px;font-weight:600;color:var(--soft);margin-left:8px}
+.calh .nav{display:flex;gap:4px}
+.calh .nav button{width:36px;height:36px;border:1px solid var(--line2);border-radius:4px;background:var(--panel);font-size:12px}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wk{font-size:11px;font-weight:700;color:var(--soft);padding:8px 6px;border-bottom:var(--thin)}
+.wk.su,.dc.su .dn{color:#c8463b}.wk.sa,.dc.sa .dn{color:#3d6aa8}
+.dc{min-height:78px;padding:6px 6px 8px;border-bottom:var(--thin);display:flex;flex-direction:column;gap:6px;background:none;border-left:0;border-right:0;border-top:0;text-align:left;font:inherit;color:inherit}
+.dc.out{pointer-events:none}
+.dc .dn{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.dc.td .dn{display:inline-grid;place-items:center;width:22px;height:22px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink);color:var(--bg)}
+.dc.has{cursor:pointer}.dc.has:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.dots{display:flex;flex-wrap:wrap;gap:3px}
+.dots i{width:7px;height:7px;border-radius:50%;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 2px;font-size:12px;color:var(--soft)}
+.legend span{display:flex;align-items:center;gap:5px}.legend i{width:7px;height:7px;border-radius:50%;display:block}
+@media(max-width:600px){.dc{min-height:52px;padding:5px 3px 6px}.dots i{width:6px;height:6px}.dots{gap:2px}}
 .lnk{border:0;background:none;color:var(--soft);font-size:12px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
 #sumDays:not(:empty)::before{content:'· ';}.top3:empty{display:none}
 @media(max-width:600px){.ent{grid-template-columns:minmax(0,1fr)}.del{justify-self:end}.day{grid-template-columns:minmax(0,1fr)}.day h3{border-bottom:var(--thin)}.day h3 b{display:inline;font-size:18px;margin-right:6px}}
 </style>
-<section class="band" id="logView" hidden style="padding-top:18px"><div class="wrap">
+<section class="band" id="logView" hidden style="padding-top:14px"><div class="wrap">
+  <div class="ltool">
+    <div class="vtabs" role="tablist"><button class="vt" id="vDaily" type="button" aria-selected="true">Daily</button><button class="vt" id="vMonthly" type="button" aria-selected="false">Monthly</button></div>
+    <input type="file" id="loadFile" accept=".json,application/json" hidden>
+  </div>
   <div class="log">
-    <div class="sum">
+    <div class="lcol"><div class="sum">
       <p class="msg" id="logMsg" style="margin:0 0 10px;color:var(--ink)"></p>
       <h2 id="sumTitle" style="margin-top:0;padding-top:0;border-top:0">내 기록</h2>
       <div class="big" id="sumCount">0</div>
@@ -228,9 +258,12 @@ button{cursor:pointer}
       <div class="bar" id="sumBar"></div>
       <div class="brk" id="sumBrk"></div>
       <div class="top3" id="top3"></div>
-      <div class="sbtns"><button class="btn" id="saveFile" type="button">내 기록 파일 받기</button><button class="lnk" id="clearMine" type="button" hidden>이 기기에서 내 기록 지우기</button></div>
     </div>
-    <div class="days" id="days"></div>
+    <div class="tbtns"><button class="btn" id="loadBtn" type="button">불러오기</button><button class="btn pri" id="saveFile" type="button">저장하기</button><button class="btn" id="clearMine" type="button">초기화</button></div></div>
+    <div>
+      <div class="days" id="days"></div>
+      <div class="cal" id="cal" hidden></div>
+    </div>
   </div>
 </div></section>
 </div>
@@ -429,19 +462,16 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
  const rec=clean({member,date,cards:picked.slice(),reason:$('reason').value.trim(),answers:a,at:Date.now()});
  records.push(rec);localSave();renderLog();
  try{localStorage.setItem('ec_member',member)}catch(_){}
- if($('dlChk').checked)exportFile(member);
  picked=[];ans={};renderPicked();$('reason').value='';msg(`${member} 님의 감정이 기록됐어요.`)});
 
 /* ---------- file save / load ---------- */
-try{$('dlChk').checked=localStorage.getItem('ec_dl')!=='0'}catch(e){}
-$('dlChk').addEventListener('change',()=>{try{localStorage.setItem('ec_dl',$('dlChk').checked?'1':'0')}catch(e){}});
 async function exportFile(member){
  const list=records.filter(r=>r.member===member).sort((a,b)=>a.at-b.at).map(r=>({...r,cardNames:r.cards.map(n=>CARDS[n-1].ko)}));
  const data=JSON.stringify({app:'emotion-cards',version:1,member,savedAt:new Date().toISOString(),records:list},null,1);
  const filename=`감정기록_${member.replace(/[\\/:*?"<>|#&']/g,'')}_${today()}.json`;
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}catch(e){}
 }
-$('saveFile').addEventListener('click',()=>{const m=me();if(!m){flash('이름을 먼저 입력해 주세요.');return}exportFile(m)});
+$('saveFile').addEventListener('click',()=>{const m=me();if(!m){flash('이름을 먼저 입력해 주세요.');return}exportFile(m);flash('기록 파일을 저장했어요. 다음에 ‘기록 불러오기’로 열 수 있어요.')});
 $('loadBtn').addEventListener('click',()=>$('loadFile').click());
 $('loadFile').addEventListener('change',async()=>{const f=$('loadFile').files[0];$('loadFile').value='';if(!f)return;
  let j;try{j=JSON.parse(await f.text())}catch(e){j=null}
@@ -454,31 +484,54 @@ $('loadFile').addEventListener('change',async()=>{const f=$('loadFile').files[0]
  flash(n?`${who} 님의 기록 ${n}건을 불러왔어요.`:`${who} 님의 기록은 이미 불러와 있어요.`)});
 
 /* ---------- log: only the person in the name box ---------- */
+const openDays=new Set();let lview='daily';const _t=new Date();let calY=_t.getFullYear(),calM=_t.getMonth()+1;
 function renderLog(){
  const m=me();
- const list=m?records.filter(r=>r.member===m).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0)):[];
+ const all=m?records.filter(r=>r.member===m).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0)):[];
+ const ym=`${calY}-${pad(calM)}`,list=lview==='monthly'?all.filter(r=>r.date.startsWith(ym)):all;
+ $('vDaily').setAttribute('aria-selected',lview==='daily');$('vMonthly').setAttribute('aria-selected',lview==='monthly');
+ $('days').hidden=lview!=='daily';$('cal').hidden=lview!=='monthly';
+ $('saveFile').disabled=!all.length;$('clearMine').disabled=!all.length;
+ if(lview==='monthly')renderCal(all);
  const cnt={},per={};let total=0;
  list.forEach(r=>r.cards.forEach(n=>{const k=CARDS[n-1];total++;cnt[k.cat.id]=(cnt[k.cat.id]||0)+1;per[n]=(per[n]||0)+1}));
- $('sumTitle').textContent=m?m+' 님의 기록':'내 기록';$('sumCount').textContent=total;$('sumDays').textContent=list.length?`${new Set(list.map(r=>r.date)).size}일 · ${list.length}번 기록`:'';
+ $('sumTitle').textContent=(m?m+' 님의 기록':'내 기록')+(lview==='monthly'?` · ${calY}년 ${calM}월`:'');$('sumCount').textContent=total;$('sumDays').textContent=list.length?`${new Set(list.map(r=>r.date)).size}일 · ${list.length}번 기록`:'';
  $('sumBar').innerHTML=CATS.filter(c=>cnt[c.id]).map(c=>`<i style="background:${c.c};width:${cnt[c.id]/total*100}%" title="${c.ko}"></i>`).join('');
  $('sumBrk').innerHTML=CATS.filter(c=>cnt[c.id]).map(c=>`<b style="background:${c.c}"></b><span>${c.ko}</span><span>${Math.round(cnt[c.id]/total*100)}%</span>`).join('');
  const top=Object.entries(per).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([n,v])=>`${CARDS[n-1].ko} ${v}회`);
  $('top3').textContent=top.length?'자주 고른 카드 · '+top.join(', '):'';
- $('clearMine').hidden=!list.length;$('saveFile').hidden=!list.length;
- if(!list.length){$('days').innerHTML=`<div class="empty">${m?'아직 기록이 없어요.<br>‘카드 고르기’에서 카드를 고르고 저장하거나, 위의 ‘기록 불러오기’로 내 파일을 열어 보세요.':'위쪽 이름 칸에 이름을 적거나<br>‘기록 불러오기’로 내 기록 파일을 열어 보세요.'}</div>`;return}
+ if(lview==='monthly')return;
+ if(!list.length){$('days').innerHTML=`<div class="empty">${m?'아직 기록이 없어요.<br>‘카드 고르기’에서 카드를 고르고 ‘감정 기록하기’를 누르거나, ‘기록 불러오기’로 내 파일을 열어 보세요.':'위쪽 이름 칸에 이름을 적거나<br>‘기록 불러오기’로 내 기록 파일을 열어 보세요.'}</div>`;return}
  const by={};list.forEach(r=>{(by[r.date]=by[r.date]||[]).push(r)});
  const fmt=d=>{const [y,mo,dd]=String(d).split('-').map(Number);if(!y)return esc(d);const w='일월화수목금토'[new Date(y,mo-1,dd).getDay()];return`<b>${dd}</b>${y}.${pad(mo)}<br>${w}요일`};
- $('days').innerHTML=Object.keys(by).map(d=>`<div class="day"><h3>${fmt(d)}</h3><div>`+by[d].map(r=>{
+ $('days').innerHTML=Object.keys(by).map(d=>{const hasA=by[d].some(r=>r.answer||(r.answers&&Object.keys(r.answers).length));return`<div class="day${openDays.has(d)?' open':''}${hasA?' tgl':''}" id="d-${d}"${hasA?` data-tg="${d}" role="button" tabindex="0" aria-expanded="${openDays.has(d)}"`:''}><h3>${fmt(d)}</h3><div>`+by[d].map(r=>{
   const minis=r.cards.map(n=>CARDS[n-1]).map(k=>`<div class="mini cardfont" style="background:${k.cat.c}"><div class="in"><img src="${k.img}" alt=""><span>${k.ko}</span></div></div>`).join('');
   const t=new Date(r.at).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'});
   const qa=r.cards.filter(n=>r.answers&&r.answers[n]).map(n=>`<p class="a">Q. ${esc(CARDS[n-1].q)}\nA. ${esc(r.answers[n])}</p>`).join('')+(r.answer?`<p class="a">Q. ${esc(CARDS[r.cards[0]-1].q)}\nA. ${esc(r.answer)}</p>`:'');
-  return`<div class="ent"><div class="minis">${minis}</div><div><div class="who2">${r.cards.map(n=>CARDS[n-1].ko).join(' · ')} <span class="t">${t}</span></div>${r.reason?`<p>${esc(r.reason)}</p>`:''}${qa}</div><button class="del" type="button" data-del="${r.at}">지우기</button></div>`}).join('')+'</div></div>').join('')}
+  return`<div class="ent"><div class="minis">${minis}</div><div><div class="who2">${r.cards.map(n=>CARDS[n-1].ko).join(' · ')} <span class="t">${t}</span></div>${r.reason?`<p>${esc(r.reason)}</p>`:''}${qa}</div><button class="del" type="button" data-del="${r.at}" aria-label="이 기록 지우기" title="지우기">✕</button></div>`}).join('')+'</div></div>'}).join('')}
+function renderCal(all){
+ const by={};all.forEach(r=>{(by[r.date]=by[r.date]||[]).push(...r.cards)});
+ const first=new Date(calY,calM-1,1).getDay(),nd=new Date(calY,calM,0).getDate(),td=today();
+ let cells='';for(let i=0;i<first;i++)cells+='<div class="dc out"></div>';
+ for(let d=1;d<=nd;d++){const key=`${calY}-${pad(calM)}-${pad(d)}`,w=(first+d-1)%7,cs=by[key]||[];
+  cells+=`<${cs.length?'button type="button"':'div'} class="dc${w===0?' su':w===6?' sa':''}${key===td?' td':''}${cs.length?' has':''}" ${cs.length?`data-day="${key}" aria-label="${calM}월 ${d}일 기록 ${cs.length}장"`:''}><span class="dn">${d}</span><span class="dots">${cs.map(n=>`<i style="background:${CARDS[n-1].cat.c}"></i>`).join('')}</span></${cs.length?'button':'div'}>`}
+ const tail=(7-(first+nd)%7)%7;for(let i=0;i<tail;i++)cells+='<div class="dc out"></div>';
+ $('cal').innerHTML=`<div class="calh"><h3>${calY}.${pad(calM)}<small>${calY}년 ${calM}월</small></h3><div class="nav"><button type="button" data-mv="-1" aria-label="이전 달">◀</button><button type="button" data-mv="0" aria-label="이번 달" style="width:auto;padding:0 10px;font-weight:600">오늘</button><button type="button" data-mv="1" aria-label="다음 달">▶</button></div></div>
+ <div class="grid7">${'일월화수목금토'.split('').map((x,i)=>`<div class="wk${i===0?' su':i===6?' sa':''}">${x}</div>`).join('')}${cells}</div>
+ <div class="legend">${CATS.map(c=>`<span><i style="background:${c.c}"></i>${c.ko}</span>`).join('')}</div>`}
+$('cal').addEventListener('click',e=>{const mv=e.target.closest('[data-mv]');
+ if(mv){const v=+mv.dataset.mv;if(v===0){const t=new Date();calY=t.getFullYear();calM=t.getMonth()+1}else{calM+=v;if(calM<1){calM=12;calY--}if(calM>12){calM=1;calY++}}renderLog();return}
+ const d=e.target.closest('[data-day]');if(d){lview='daily';openDays.add(d.dataset.day);renderLog();const el=$('d-'+d.dataset.day);el&&el.scrollIntoView({block:'start'})}});
+$('vDaily').addEventListener('click',()=>{lview='daily';renderLog()});
+$('vMonthly').addEventListener('click',()=>{lview='monthly';renderLog()});
 let pend=null;
-function ask(text,fn){$('askText').textContent=text;pend=fn;$('ask').hidden=false;$('askNo').focus()}
-$('days').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const at=+b.dataset.del,m=me();
- ask('이 기록을 지울까요? 이미 받아 둔 파일에는 남아 있어요.',()=>{records=records.filter(r=>!(r.member===m&&r.at===at));localSave();renderLog()})});
+function ask(text,fn,yes){$('askYes').textContent=yes||'지우기';$('askText').textContent=text;pend=fn;$('ask').hidden=false;$('askNo').focus()}
+$('days').addEventListener('keydown',e=>{const tg=e.target.closest('[data-tg]');if(tg&&e.target===tg&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tg.click()}});
+$('days').addEventListener('click',e=>{const tg=!e.target.closest('[data-del]')&&e.target.closest('[data-tg]');if(tg){const d=tg.dataset.tg;openDays.has(d)?openDays.delete(d):openDays.add(d);renderLog();return}
+ const b=e.target.closest('[data-del]');if(!b)return;const at=+b.dataset.del,m=me();
+ ask('이 기록을 지울까요? 저장해 둔 기록 파일에는 남아 있어요.',()=>{records=records.filter(r=>!(r.member===m&&r.at===at));localSave();renderLog()})});
 $('clearMine').addEventListener('click',()=>{const m=me();
- ask(`이 기기에서 ${m} 님의 기록을 모두 지울까요? 내 기록 파일은 그대로 남아요.`,()=>{records=records.filter(r=>r.member!==m);localSave();renderLog();flash('이 기기에서 기록을 지웠어요.')})});
+ ask(`이 기기에서 ${m} 님의 기록을 초기화할까요? 저장해 둔 기록 파일은 그대로 남아요.`,()=>{records=records.filter(r=>r.member!==m);localSave();renderLog();flash('이 기기의 기록을 초기화했어요.')},'초기화')});
 $('askNo').addEventListener('click',()=>{$('ask').hidden=true;pend=null});
 $('askYes').addEventListener('click',()=>{$('ask').hidden=true;const f=pend;pend=null;f&&f()});
 
