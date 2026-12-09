@@ -400,7 +400,7 @@ function renderPicked(){board.querySelectorAll('.cd.sel').forEach(x=>x.classList
  $('chips').innerHTML=picked.map(n=>{const k=CARDS[n-1];return`<span class="chip" style="background:${k.cat.c};color:${k.cat.t}">${k.ko}<button type="button" data-rm="${n}" aria-label="${k.ko} 빼기">✕</button></span>`}).join('');
  if(!picked.length)$('chips').innerHTML='<span class="ph">카드를 눌러 골라요 (최대 3장)</span>';
  Object.keys(ans).forEach(k=>{if(!picked.includes(+k))delete ans[k]});
- $('qcell').innerHTML=picked.length?picked.map(n=>{const k=CARDS[n-1];return`<div class="qa"><p class="qq"><b>${k.ko}</b>${k.q}</p><textarea data-q="${n}" aria-label="${k.ko} 코칭 질문 답" placeholder="생각을 적어 보세요 (선택)">${esc(ans[n]||'')}</textarea></div>`}).join(''):'<p class="qph">카드를 고르면 코칭 질문이 여기에 보여요</p>';
+ $('qcell').innerHTML=picked.length?picked.map(n=>{const k=CARDS[n-1];return`<div class="qa"><p class="qq">${k.q}</p><textarea data-q="${n}" aria-label="${k.ko} 코칭 질문 답" placeholder="생각을 적어 보세요 (선택)">${esc(ans[n]||'')}</textarea></div>`}).join(''):'<p class="qph">카드를 고르면 코칭 질문이 여기에 보여요</p>';
  syncTake()}
 let ans={};
 $('qcell').addEventListener('input',e=>{const t=e.target.closest('textarea[data-q]');if(t)ans[t.dataset.q]=t.value});
