@@ -122,7 +122,11 @@ button{cursor:pointer}
 .chips .ph{font-size:13px;color:var(--soft)}
 .chip{display:flex;align-items:center;gap:4px;border-radius:4px;padding:2px 4px 2px 10px;font-size:14px;font-weight:600}
 .chip button{border:0;background:none;color:#fff;width:24px;height:24px;padding:0;font-size:11px;line-height:1;display:grid;place-items:center;opacity:.9}
-.qline{margin:0;padding:8px 4px 0;font-size:13px;color:var(--soft);line-height:1.45}
+.qcell{overflow-y:auto}
+.qph{margin:0;padding:12px 4px;font-size:13px;color:var(--soft)}
+.qa{display:flex;flex-direction:column}.qa+.qa{border-top:var(--thin)}
+.qq{margin:0;padding:8px 4px 0;font-size:13px;line-height:1.45;word-break:keep-all}.qq b{margin-right:6px}
+.form .qa textarea{flex:none;height:58px;min-height:0}
 .form textarea{display:block;width:100%;font-size:15px;line-height:26px;padding:6px 4px;margin:0;border:0;background:transparent;color:var(--ink);resize:none;height:90px;flex:1;outline-offset:-2px}
 .form textarea::placeholder{color:var(--soft)}
 .srow{grid-column:1/3;display:flex;gap:10px;align-items:center;padding:8px 0 8px 2px}
@@ -144,7 +148,7 @@ button{cursor:pointer}
  .top{gap:6px 10px;padding:8px 12px}.top h1{font-size:18px}.who{margin-left:0;width:100%}.ldbtn{min-height:36px;padding:4px 10px;font-size:12px}.who label:first-child{flex:1}.who input[type=text]{flex:1;width:auto}.status{display:none}
  .pick{flex:1;min-height:0;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:8px 12px 10px}
  .view{height:100%;min-height:0}
- .form{grid-template-columns:62px minmax(0,1fr)}.form textarea{height:52px;flex:none}.qline{display:none}
+ .form{grid-template-columns:62px minmax(0,1fr)}.form textarea{height:52px;flex:none}.qcell{max-height:150px}.form .qa textarea{height:44px}.qq{font-size:12px}
  .chips{min-height:38px}
  #logView{flex:1;overflow:auto}
 }
@@ -173,7 +177,7 @@ button{cursor:pointer}
     <form class="form" id="form">
       <p class="lb">고른 카드</p><div class="cell"><div class="chips" id="chips"></div></div>
       <p class="lb">이유</p><div class="cell"><textarea id="reason" aria-label="왜 이런 마음이 들었나요" placeholder="왜 이런 마음이 들었나요?"></textarea></div>
-      <p class="lb">코칭 질문</p><div class="cell"><p class="qline" id="qline">카드를 고르면 코칭 질문이 여기에 보여요</p><textarea id="answer" aria-label="코칭 질문 답" placeholder="생각을 적어 보세요"></textarea></div>
+      <p class="lb">코칭 질문</p><div class="cell qcell" id="qcell"></div>
       <div class="srow"><p class="msg" id="msg" role="status"></p><label class="dl"><input type="checkbox" id="dlChk" checked>파일로도 받기</label><button class="btn pri" id="save" type="submit">기록 저장</button></div>
     </form>
   </aside>
@@ -198,7 +202,7 @@ button{cursor:pointer}
 .day h3 b{display:block;font-size:26px;color:var(--ink);font-weight:700;letter-spacing:-.03em}
 .ent{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;padding:12px 0;border-bottom:var(--thin)}
 .ent:last-child{border-bottom:0}
-.minis{display:flex;gap:6px}
+.minis{display:flex;gap:6px;align-items:flex-start}
 .mini{width:74px;border-radius:8px;padding:3px}
 .mini .in{background:#fff;border-radius:6px;padding:3px;text-align:center;color:#2a2626}
 .mini img{width:48px;height:48px;display:block;margin:0 auto}
@@ -395,8 +399,11 @@ function syncTake(){if(!cur)return;$('takeBtn').textContent=picked.includes(cur.
 function renderPicked(){board.querySelectorAll('.cd.sel').forEach(x=>x.classList.remove('sel'));picked.forEach(n=>el(n).classList.add('sel'));
  $('chips').innerHTML=picked.map(n=>{const k=CARDS[n-1];return`<span class="chip" style="background:${k.cat.c};color:${k.cat.t}">${k.ko}<button type="button" data-rm="${n}" aria-label="${k.ko} 빼기">✕</button></span>`}).join('');
  if(!picked.length)$('chips').innerHTML='<span class="ph">카드를 눌러 골라요 (최대 3장)</span>';
- const f=picked[0]?CARDS[picked[0]-1]:null;$('qline').textContent=f?'Q. '+f.q:'카드를 고르면 코칭 질문이 여기에 보여요';
- $('answer').placeholder=f?(matchMedia('(max-width:960px)').matches?'Q. '+f.q:'생각을 적어 보세요'):'코칭 질문에 대한 생각 (선택)';syncTake()}
+ Object.keys(ans).forEach(k=>{if(!picked.includes(+k))delete ans[k]});
+ $('qcell').innerHTML=picked.length?picked.map(n=>{const k=CARDS[n-1];return`<div class="qa"><p class="qq"><b>${k.ko}</b>${k.q}</p><textarea data-q="${n}" aria-label="${k.ko} 코칭 질문 답" placeholder="생각을 적어 보세요 (선택)">${esc(ans[n]||'')}</textarea></div>`}).join(''):'<p class="qph">카드를 고르면 코칭 질문이 여기에 보여요</p>';
+ syncTake()}
+let ans={};
+$('qcell').addEventListener('input',e=>{const t=e.target.closest('textarea[data-q]');if(t)ans[t.dataset.q]=t.value});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;picked=picked.filter(n=>n!==+b.dataset.rm);renderPicked()});
 function msg(t){$('msg').textContent=t}
 
@@ -404,7 +411,8 @@ function msg(t){$('msg').textContent=t}
 const LK='ec_records';
 const clean=r=>({member:String(r.member||'').slice(0,40),date:/^\d{4}-\d{2}-\d{2}$/.test(r.date)?r.date:today(),
  cards:(Array.isArray(r.cards)?r.cards:[]).map(Number).filter(n=>n>=1&&n<=60).slice(0,3),
- reason:String(r.reason||'').slice(0,1000),answer:String(r.answer||'').slice(0,1000),at:Number(r.at)||Date.now()});
+ reason:String(r.reason||'').slice(0,1000),answer:String(r.answer||'').slice(0,1000),answers:cleanAns(r.answers),at:Number(r.at)||Date.now()});
+function cleanAns(a){const o={};if(a&&typeof a==='object')for(const k of Object.keys(a)){const n=+k;if(n>=1&&n<=60&&String(a[k]).trim())o[n]=String(a[k]).slice(0,1000)}return o}
 function localLoad(){try{const a=JSON.parse(localStorage.getItem(LK)||'[]');return Array.isArray(a)?a.map(clean).filter(r=>r.member&&r.cards.length):[]}catch(e){return[]}}
 function localSave(){try{localStorage.setItem(LK,JSON.stringify(records.map(clean)))}catch(e){}}
 records=localLoad();
@@ -417,11 +425,12 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
  const member=me(),date=$('date').value||today();
  if(!member){msg('이름을 먼저 입력해 주세요.');$('member').focus();return}
  if(!picked.length){msg('감정카드를 한 장 이상 골라 주세요.');return}
- const rec=clean({member,date,cards:picked.slice(),reason:$('reason').value.trim(),answer:$('answer').value.trim(),at:Date.now()});
+ const a={};picked.forEach(n=>{const v=(ans[n]||'').trim();if(v)a[n]=v});
+ const rec=clean({member,date,cards:picked.slice(),reason:$('reason').value.trim(),answers:a,at:Date.now()});
  records.push(rec);localSave();renderLog();
  try{localStorage.setItem('ec_member',member)}catch(_){}
  if($('dlChk').checked)exportFile(member);
- picked=[];renderPicked();$('reason').value='';$('answer').value='';msg(`${member} 님의 감정이 기록됐어요.`)});
+ picked=[];ans={};renderPicked();$('reason').value='';msg(`${member} 님의 감정이 기록됐어요.`)});
 
 /* ---------- file save / load ---------- */
 try{$('dlChk').checked=localStorage.getItem('ec_dl')!=='0'}catch(e){}
@@ -462,8 +471,8 @@ function renderLog(){
  $('days').innerHTML=Object.keys(by).map(d=>`<div class="day"><h3>${fmt(d)}</h3><div>`+by[d].map(r=>{
   const minis=r.cards.map(n=>CARDS[n-1]).map(k=>`<div class="mini cardfont" style="background:${k.cat.c}"><div class="in"><img src="${k.img}" alt=""><span>${k.ko}</span></div></div>`).join('');
   const t=new Date(r.at).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'});
-  const q=CARDS[r.cards[0]-1].q;
-  return`<div class="ent"><div class="minis">${minis}</div><div><div class="who2">${r.cards.map(n=>CARDS[n-1].ko).join(' · ')} <span class="t">${t}</span></div>${r.reason?`<p>${esc(r.reason)}</p>`:''}${r.answer?`<p class="a">Q. ${esc(q)}\nA. ${esc(r.answer)}</p>`:''}</div><button class="del" type="button" data-del="${r.at}">지우기</button></div>`}).join('')+'</div></div>').join('')}
+  const qa=r.cards.filter(n=>r.answers&&r.answers[n]).map(n=>`<p class="a">Q. ${esc(CARDS[n-1].q)}\nA. ${esc(r.answers[n])}</p>`).join('')+(r.answer?`<p class="a">Q. ${esc(CARDS[r.cards[0]-1].q)}\nA. ${esc(r.answer)}</p>`:'');
+  return`<div class="ent"><div class="minis">${minis}</div><div><div class="who2">${r.cards.map(n=>CARDS[n-1].ko).join(' · ')} <span class="t">${t}</span></div>${r.reason?`<p>${esc(r.reason)}</p>`:''}${qa}</div><button class="del" type="button" data-del="${r.at}">지우기</button></div>`}).join('')+'</div></div>').join('')}
 let pend=null;
 function ask(text,fn){$('askText').textContent=text;pend=fn;$('ask').hidden=false;$('askNo').focus()}
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const at=+b.dataset.del,m=me();
