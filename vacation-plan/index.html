@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>방학 진도 설계</title>
+<meta name="claude:search" content="초등·중등·고등 학생의 겨울방학 진도를 국어·영어·수학·사회·과학 중 메인 과목 기준으로 설계하는 도구입니다. 메인 과목, 학년, 시험 결과, 스스로 학습량, 과제 달성률, 방학 기간을 고르면 복습·본진도·선행 비율, 주차별 진도표, 교재 구성, 진도 조정 신호, 학부모 안내 멘트, 그 외 과목 처방이 나옵니다. 파란 플래너처럼 생긴 주차별 간트 차트가 중심입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday learning tool for tutors, clear and warm
+   IDEA a teacher's vacation planner: the PPT's month calendar with colored progress bars
+   PICTURE live week-by-week gantt of the plan, redrawn as inputs change
+   COLOUR white ground, planner blue #1859e8 leads, highlighter yellow, coral for review/warnings
+   TYPE IBM Plex Sans KR 700 + Noto Sans KR
+   LAYOUT blue title band; controls left, verdict + gantt right; detail sections in two columns; phone stacks title, gantt, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1628);--ink:light-dark(#121a2e,#eef2fb);--sub:light-dark(#56627c,#a8b3cc);--rule:light-dark(#dfe6f3,#26324d);--panel:light-dark(#f4f7fd,#152039);--blue:#1859e8;--blue2:light-dark(#8db1f7,#4f7fe6);--navy:light-dark(#0c2a78,#9bb8ff);--yel:#ffd84d;--coral:#ff6a4d;--coral2:light-dark(#ffd3c9,#6b2c21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3,.big{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;letter-spacing:-.02em}
+.band{padding:clamp(22px,3.4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--blue);color:#fff;padding-bottom:20px}
+.top h1{margin:0;font-size:clamp(32px,4.4vw,46px);line-height:1.05}
+.top p{margin:8px 0 0;max-width:62ch;color:#dfe8ff}
+.main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;align-items:start}
+.ctl{background:var(--panel);border-radius:14px;padding:18px;display:grid;gap:14px}
+.ctl label,.lab{font-weight:700;font-size:14px;display:block;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 15px "Noto Sans KR",sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;flex:1 1 auto}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.seg button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input[type=text]{font:16px "Noto Sans KR",sans-serif;width:100%;min-height:44px;border:1.5px solid var(--rule);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.hint{font-size:13px;color:var(--sub);margin-top:4px}
+.verdict{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.verdict .big{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0;font-weight:700}
+.verdict .why{font-size:14px;color:var(--sub)}
+.why b{color:var(--ink)}
+.ratio{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:6px 0 4px}
+.ratio span{display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;white-space:nowrap;transition:flex-basis .4s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--sub);margin:10px 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.scroll{overflow-x:auto}
+.gantt{min-width:600px;display:grid;gap:4px}
+.gr{display:grid;grid-template-columns:96px repeat(var(--w),minmax(0,1fr));gap:3px;align-items:stretch}
+.gr>.l{font-size:13px;font-weight:700;color:var(--sub);align-self:center}
+.gr .wk{text-align:center;font-size:13px;font-weight:700;color:var(--sub);padding:4px 0;border-bottom:2px solid var(--rule)}
+.bar{grid-row:1;border-radius:6px;padding:6px 8px;font-size:13px;line-height:1.3;font-weight:500;min-height:38px;display:flex;align-items:center}
+.gr>.l{grid-row:1;grid-column:1}
+.t-rev{background:var(--coral2);color:light-dark(#7a2210,#ffe1d9)}
+.t-con{background:var(--blue);color:#fff}
+.t-typ{background:var(--blue2);color:light-dark(#0c2a78,#fff)}
+.t-pre{background:var(--navy);color:light-dark(#fff,#0c1730)}
+.t-hard{background:var(--yel);color:#3a2c00}
+.t-test{background:var(--bg);border:2px dashed var(--ink);color:var(--ink);justify-content:center;font-weight:700}
+.t-calc{background:repeating-linear-gradient(135deg,var(--panel) 0 8px,var(--rule) 8px 10px);color:var(--ink)}
+.sec{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{border:1px solid var(--rule);border-radius:14px;padding:18px}
+.card h2{margin:0 0 10px;font-size:22px;line-height:1.2}
+.others{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-bottom:10px}
+.ot{background:var(--panel);border-radius:12px;padding:14px}
+.ot h3{margin:0 0 6px;font-size:18px;color:var(--blue)}
+.ot p{margin:0;font-size:15px}
+.ot .d{margin-top:8px;font-size:14px;font-weight:700}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.weeks{list-style:none;margin:0;padding:0}
+.weeks li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.weeks li:last-child{border-bottom:0}
+.weeks .n{font-family:"IBM Plex Sans KR",sans-serif;font-weight:700;font-size:20px;color:var(--blue);white-space:nowrap}
+.weeks .d{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.chip{background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:500}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+dl{margin:0;display:grid;gap:10px}
+dt{font-weight:700;font-size:14px;color:var(--sub)}
+dd{margin:2px 0 0}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sig ul{margin:0;padding-left:18px}
+.sig li{margin:4px 0}
+.up h3{color:var(--blue)}.dn h3{color:var(--coral)}
+.sig h3{margin:0 0 6px;font-size:17px}
+.msg{background:var(--panel);border-left:5px solid var(--blue);border-radius:10px;padding:14px 16px;white-space:pre-line}
+.btn{font:700 15px "Noto Sans KR",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--blue);color:#fff;cursor:pointer;margin-top:10px}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.note{font-size:13px;color:var(--sub)}
+.warn{background:light-dark(#fff4f1,#2a1712);border:1px solid var(--coral);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.warn:empty{display:none}
+@media(max-width:900px){.main{grid-template-columns:1fr}.res{order:-1}.sec{grid-template-columns:1fr}}
+@media(max-width:600px){.sig{grid-template-columns:1fr}.gr{grid-template-columns:70px repeat(var(--w),minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.ratio span{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>방학 진도 설계</h1>
+<p>초·중·고 학교급과 메인 과목, 학년, 시험 결과, 스스로 학습량, 과제 달성률을 고르면 겨울방학 진도가 주차별로 나오고, 나머지 과목은 맨 아래에 한 줄 처방으로 정리됩니다.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="main">
+  <form class="ctl" id="f" onsubmit="return false">
+    <div><span class="lab">학교급</span><div class="seg" id="lv"></div></div>
+    <div><span class="lab">메인 과목</span><div class="seg" id="m"></div><div class="hint" id="mh"></div></div>
+    <div><span class="lab">새 학년 (방학 후)</span><div class="seg" id="g"></div></div>
+    <div><span class="lab" id="slab">메인 과목 시험 결과 (기말·단원평가)</span><div class="seg" id="s"></div></div>
+    <div><span class="lab">스스로 학습량</span><div class="seg" id="h"></div><div class="hint">숙제를 부모님 도움 없이 30분 안에 끝내는지 봅니다.</div></div>
+    <div><span class="lab">선생님 과제 달성률</span><div class="seg" id="a"></div></div>
+    <div><span class="lab">방학 기간</span><div class="seg" id="w"></div></div>
+    <div><label for="nm">학생 이름 (선택)</label><input type="text" id="nm" placeholder="예: 서윤" maxlength="10" autocomplete="off"></div>
+    <button type="button" class="btn ghost" id="reset">예시 학생으로 되돌리기</button>
+  </form>
+
+  <section class="res" aria-live="polite">
+    <div class="verdict">
+      <div><div class="why" id="tag"></div><h2 class="big" id="title"></h2></div>
+      <div class="why" id="why"></div>
+    </div>
+    <div class="ratio" id="ratio"></div>
+    <div class="legend">
+      <span><i class="t-rev"></i>복습</span><span><i class="t-con"></i>본진도 개념</span><span><i class="t-typ"></i>본진도 문제</span><span><i class="t-pre"></i>선행(다음 학기)</span><span><i class="t-hard"></i>심화·오답</span><span><i class="t-test" style="border-width:1.5px"></i>점검</span>
+    </div>
+    <div class="scroll"><div class="gantt" id="gantt"></div></div>
+    <div class="warn" id="warn"></div>
+  </section>
+</div>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap sec">
+  <div class="card"><h2>주차별 진도</h2><ol class="weeks" id="weeks"></ol></div>
+  <div class="card">
+    <h2>교재와 핵심 단원</h2>
+    <div class="lab">교재 구성</div><div class="chips" id="books"></div>
+    <dl id="units"></dl>
+    <p class="note">단원명은 교과서·출판사마다 순서와 이름이 조금씩 다를 수 있어요.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap sec">
+  <div class="card">
+    <h2>4주차에 진도를 다시 정하는 기준</h2>
+    <div class="sig">
+      <div class="up"><h3>한 단계 올리는 신호</h3><ul id="up"></ul></div>
+      <div class="dn"><h3>한 단계 내리는 신호</h3><ul id="dn"></ul></div>
+    </div>
+    <p class="note" style="margin-top:12px">목표는 그대로 두고 속도만 조절합니다. 올리거나 내릴 때는 위 입력값을 바꿔 새 진도표를 뽑으면 됩니다.</p>
+  </div>
+  <div class="card">
+    <h2>학부모님께 보낼 요약</h2>
+    <div class="msg" id="msg"></div>
+    <button type="button" class="btn" id="copy">멘트 복사</button> <button type="button" class="btn ghost" id="copyAll">진도표 전체 복사</button>
+    <div class="note" id="copied" role="status"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap card">
+  <h2 id="oth">그 외 과목은 이렇게</h2>
+  <div class="others" id="ke"></div>
+  <p class="note">메인 과목에 시간을 가장 많이 쓰고, 나머지 과목은 매일 조금씩 끊기지 않게 이어 갑니다.</p>
+</div></section>
+
+<script>
+{
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G={
+ e2:{lb:'예비 초2',p:'1학년',n1:'2-1',n2:'2-2',w:'5~10'},
+ e3:{lb:'예비 초3',p:'2학년',n1:'3-1',n2:'3-2',w:'10'},
+ e4:{lb:'예비 초4',p:'3학년',n1:'4-1',n2:'4-2',w:'10~15'},
+ e5:{lb:'예비 초5',p:'4학년',n1:'5-1',n2:'5-2',w:'15'},
+ e6:{lb:'예비 초6',p:'5학년',n1:'6-1',n2:'6-2',w:'15~20'},
+ m1:{lb:'예비 중1',p:'6학년',n1:'중1-1',n2:'중1-2',w:'20~30'}
+};
+/* 과목별: 교재 이름, 매일 트랙, 학년별 [본진도 핵심, 선행 핵심, 지난 학년 구멍, 학년 포인트, 그 외 과목일 때 한 줄] */
+const S={
+ ma:{nm:'수학',daily:'연산',rev:'복습개념서',con:'개념서',typ:'유형서 Lv1',typ2:'유형서 Lv2',hard:'고난이도 문제집 + 오답노트',adv:'사고력·서술형',
+  d:g=>g==='m1'?'정수·유리수 계산 매일 10분':'연산 매일 10~15분 (원리셈 기준 주 0.5권)',
+  u:{e2:['세 자리 수 · 덧셈과 뺄셈 · 곱셈 기초','네 자리 수 · 곱셈구구 · 길이 재기','받아올림·받아내림이 있는 덧셈과 뺄셈','수학 동화·퍼즐·보드게임을 주 2번 섞어 놀이로 유지합니다.'],
+   e3:['덧셈과 뺄셈 · 나눗셈 · 곱셈 · 분수와 소수','곱셈 · 나눗셈 · 원 · 분수','곱셈구구, 네 자리 수','처음 나오는 나눗셈과 분수는 그림·구체물로 먼저 이해시킵니다.'],
+   e4:['큰 수 · 각도 · 곱셈과 나눗셈 · 평면도형의 이동','분수의 덧셈과 뺄셈 · 삼각형 · 소수의 덧셈과 뺄셈','나눗셈, 분수의 개념','자릿수가 커지므로 속도보다 정확도를 먼저 잡습니다.'],
+   e5:['자연수의 혼합 계산 · 약수와 배수 · 약분과 통분 · 분수의 덧셈과 뺄셈','수의 범위와 어림 · 분수의 곱셈 · 합동과 대칭 · 소수의 곱셈','분수·소수의 덧셈과 뺄셈','약수·배수, 약분·통분은 중학교까지 이어지는 핵심 단원입니다.'],
+   e6:['분수의 나눗셈 · 소수의 나눗셈 · 비와 비율 · 각기둥과 각뿔','비례식과 비례배분 · 원의 넓이 · 공간과 입체','약분과 통분, 분수의 곱셈','비와 비율은 중학교 함수의 바탕입니다.'],
+   m1:['소인수분해 · 정수와 유리수 · 문자와 식 · 일차방정식 · 좌표평면과 그래프','기본 도형 · 평면도형 · 입체도형 · 자료의 정리와 해석','분수·소수의 나눗셈, 비례식','초6 분수 계산이 흔들리면 방정식에서 실수가 쏟아지니 1주차에 점검합니다.']},
+  lite:g=>`${S.ma.d(g)} + ${G[g].n1} 개념서를 하루 2쪽씩 가볍게 미리 보기`},
+ en:{nm:'영어',daily:'영단어',rev:'단어·문법 복습',con:'문법 개념서',typ:'독해 기본서',typ2:'독해 실력서',hard:'긴 지문 독해·영작 + 오답노트',adv:'챕터북·서술형 영작',
+  d:g=>`영단어 매일 ${G[g].w}개 외우기 · 3회독 · 주 1회 누적 테스트`,
+  u:{e2:['파닉스 단모음 · 사이트워드 50개','파닉스 장모음·이중자음','알파벳 이름과 소리','듣고 따라 말하기 위주로, 단어는 그림카드로 외웁니다.','영어 노래·사이트워드로 소리에 익숙해지기'],
+   e3:['3학년 교과서 인사·소개 표현 · 파닉스 완성','리더스북 1단계 · 짧은 문장 읽기','알파벳 소리, 파닉스','학교 영어가 시작되는 학년이라 자신감이 먼저입니다.','파닉스 마무리 + 리더스북 하루 1권'],
+   e4:['4학년 교과서 표현 · 리더스북 2단계','기초 문장 패턴 · 짧은 글 쓰기','파닉스, 사이트워드','리더스북을 소리 내어 읽고 녹음해 들어 봅니다.','리더스북 다독 + 듣고 따라 말하기'],
+   e5:['be동사·일반동사 · 기초 독해','과거 시제 · 의문문 · 문단 독해','기초 문장 패턴','문법 용어가 처음 나와 문장 구조를 그림으로 잡습니다.','얼리 챕터북 + 기초 문장 구조'],
+   e6:['시제 · 조동사 · 주제 찾기 독해','중1 문법 기초(품사·문장 형식)','be동사와 일반동사 구분','중학교 내신 서술형을 대비해 문장 쓰기를 시작합니다.','챕터북 + 문법 기초(품사·문장 형식)'],
+   m1:['중1-1 문법(be동사·일반동사·시제) · 독해 유형','to부정사 · 동명사 · 비교 구문','초등 필수 영단어 800','내신 서술형이 시작되니 영작 오답노트를 남깁니다.','중1 문법 + 독해 지문 매일 1개']},
+  lite:g=>`영단어 매일 ${G[g].w}개 외우기(필수) + ${S.en.u[g][4]}`},
+ ko:{nm:'국어',daily:'어휘·독서',rev:'어휘·맞춤법 복습',con:'국어 개념서(문학·문법)',typ:'독해 기본서',typ2:'독해 실력서(비문학)',hard:'슬로리딩 + 서술형 글쓰기',adv:'파생독서·논술',
+  d:g=>'어휘 매일 5개 + 하루 20분 독서',
+  u:{e2:['시 읽기 · 겪은 일 쓰기 · 문장 부호','인물의 마음 · 자세하게 쓰기','받침 있는 글자, 띄어쓰기','받아쓰기와 소리 내어 읽기를 매일 합니다.','함께 읽기 → 소리 내어 읽기, 그림책으로 어휘 늘리기'],
+   e3:['중심 문장 · 국어사전 활용 · 높임 표현','내용 간추리기 · 감각적 표현','받침, 띄어쓰기','슬로리딩 1단계로 한 단락씩 천천히 읽습니다.','슬로리딩 1단계: 한 단락씩 소리 내어 읽고 모르는 단어 찾기'],
+   e4:['사실과 의견 · 이어질 내용 짐작 · 회의','이야기의 흐름 · 글의 짜임','문단의 중심 문장 찾기','슬로리딩 책 예: 「자전거 도둑」','슬로리딩 2단계: 한 권 깊게 읽고 그려보기. 예: 「자전거 도둑」'],
+   e5:['글의 구조 요약 · 토의 · 비유 표현','토론 · 매체 읽기 · 주장과 근거','사실과 의견 구분','비문학 문단 요약을 매일 1개 합니다.','비문학 짧은 글 문단 요약 + 뒷이야기 쓰기'],
+   e6:['논설문 · 비유 표현 · 이야기 구성','관용 표현 · 글 고쳐쓰기 · 매체','글 구조 요약','슬로리딩 책 예: 「몽실 언니」, 주인공에게 편지 쓰기','슬로리딩: 주인공에게 편지 쓰기, 북토크 녹화. 예: 「몽실 언니」'],
+   m1:['문학 갈래(시·소설) · 품사 · 요약하기','비유와 운율 · 설명 방법','논설문 근거 찾기, 한자어','중학교 교과서 비문학을 미리 읽어 둡니다.','교과서 비문학 읽기 + 국어 어휘 매일 10개']},
+  lite:g=>`어휘 매일 5개 + ${S.ko.u[g][4]}`},
+ so:{nm:'사회',daily:'용어 인출',rev:'개념 정리',con:'사회 개념서',typ:'사회 Lv1 유형서',typ2:'자료 분석 문제',hard:'지도·자료 해석 + 서술형',adv:'한국사 흐름책·시사',
+  d:g=>'교과 용어 카드 매일 5개 · 금요일은 책 덮고 말로 설명하기',
+  u:{e3:['우리 고장의 모습 · 고장의 장소','환경에 따른 생활 · 시대에 따른 생활','통합교과 배경지식','지도를 처음 배우니 동네 지도를 직접 그려 봅니다.','교과서 미리 읽기 + 동네 지도 그려 보기'],
+   e4:['지역의 위치와 특성 · 지역의 공공기관','촌락과 도시 · 경제생활','고장의 모습, 지도 기호','지도 기호와 축척을 실제 지도로 연습합니다.','교과서 미리 읽기 + 용어 카드 주 3회'],
+   e5:['국토와 우리 생활 · 인권과 법','한국사(고조선~조선)','지역·경제 개념','2학기 한국사를 대비해 이야기형 흐름책을 미리 읽습니다.','이야기형 한국사 흐름책 하루 10쪽'],
+   e6:['민주주의 · 경제 성장','세계 여러 나라 · 지구촌 평화','한국사 흐름','뉴스 한 꼭지를 아이가 요약해 말해 봅니다.','교과서 미리 읽기 + 주 1회 뉴스 요약'],
+   m1:['지리: 위치 · 기후 · 자연환경','인문 지리 · 문화','세계 지도, 위도와 경도','중학교 사회는 자료 분석 문항이 많아 그래프 읽기를 연습합니다.','교과서 미리 읽기 + 지도·그래프 읽기 주 2회']},
+  lite:g=>S.so.u[g]?S.so.u[g][4]:'통합교과 대신 동네·계절 이야기책 읽기'},
+ sc:{nm:'과학',daily:'용어·관찰',rev:'개념 복습',con:'과학 개념서',typ:'과학 Lv1 유형서',typ2:'탐구·서술형 문제',hard:'실험 탐구 기록 + 심화 문제',adv:'과학 잡지·탐구 보고서',
+  d:g=>'과학 용어 카드 매일 5개 · 주 1회 실험·관찰 기록',
+  u:{e3:['물질의 성질 · 동물의 한살이 · 자석의 이용','동물의 생활 · 지표의 변화 · 물질의 상태','관찰 기록 습관','집에서 할 수 있는 실험을 주 1회 사진으로 남깁니다.','교과서 실험 사진 보며 미리 읽기'],
+   e4:['지층과 화석 · 식물의 한살이 · 물체의 무게 · 혼합물의 분리','식물의 생활 · 물의 상태 변화 · 그림자와 거울','자석, 물질의 상태','개념 → 탐구 → 문제 순서로 공부합니다.','교과서 미리 읽기 + 용어 카드 주 3회'],
+   e5:['온도와 열 · 태양계와 별 · 용해와 용액','생물과 환경 · 날씨 · 물체의 운동 · 산과 염기','혼합물의 분리, 상태 변화','실험 결과를 표와 그래프로 정리하는 연습을 합니다.','교과서 미리 읽기 + 실험 결과 표로 정리'],
+   e6:['지구와 달의 운동 · 여러 가지 기체 · 식물의 구조 · 빛과 렌즈','전기의 이용 · 계절의 변화 · 연소와 소화 · 우리 몸','용해와 용액, 온도와 열','중학교 과학 용어가 많아지니 용어 카드를 만듭니다.','교과서 미리 읽기 + 용어 카드 주 3회'],
+   m1:['지권의 변화 · 여러 가지 힘 · 생물의 다양성','기체의 성질 · 물질의 상태 변화 · 빛과 파동','초6 기체, 빛과 렌즈','중학교 과학은 서술형이 많아 개념을 한 줄로 설명하게 합니다.','교과서 미리 읽기 + 개념 한 줄 설명 주 2회']},
+  lite:g=>S.sc.u[g]?S.sc.u[g][4]:'통합교과 대신 자연관찰 그림책·과학 동화 읽기'}
+};
+/* 중등·고등 확장 */
+['e2','e3','e4','e5','e6'].forEach(k=>G[k].lv='e');G.m1.lv='m';
+Object.assign(G,{
+ m2:{lb:'예비 중2',lv:'m',p:'중1',n1:'중2-1',n2:'중2-2',w:'30'},
+ m3:{lb:'예비 중3',lv:'m',p:'중2',n1:'중3-1',n2:'중3-2',w:'30~40'},
+ h1:{lb:'예비 고1',lv:'h',p:'중3',n1:'고1-1',n2:'고1-2',w:'40~50'},
+ h2:{lb:'예비 고2',lv:'h',p:'고1',n1:'고2-1',n2:'고2-2',w:'50'},
+ h3:{lb:'예비 고3',lv:'h',p:'고2',n1:'고3-1 내신',n2:'수능',w:'50'}
+});
+const NOTE={
+ e2:'저학년은 앉아서 공부하는 습관을 만드는 시기입니다. 하루 공부 시간을 짧게 고정하세요.',
+ e3:'초등 3학년부터 사회·과학·영어 교과가 시작됩니다. 독서로 어휘와 배경지식을 쌓으세요.',
+ e4:'중학년은 기초를 다지고 선행 진도를 나가기 좋은 시기입니다.',
+ e5:'5학년부터 분수·약수와 배수, 한국사가 나와 학습량이 확 늘어납니다.',
+ e6:'초6은 사칙연산·분수·소수·방정식 기본기를 다질 마지막 기회입니다.',
+ m1:'중1 1학기는 자유학기(지필고사 없음), 2학기부터 중간·기말이 시작됩니다. 겨울방학에 중1-1과 2학기를 이어서 준비하세요.',
+ m2:'중2부터 중간·기말 지필고사와 수행평가가 본격적입니다. 하위권은 1학년 복습과 진도 맞춤, 중·상위권은 선행을 나갑니다. 자사고·외고·과고 준비생은 고등 선행이 필요합니다.',
+ m3:'중3 2학기는 진로연계학기입니다. 고등학교에 가면 학습량이 3배 이상 늘어나니 나만의 공부 패턴을 이번 방학에 만듭니다.',
+ h1:'고1은 내신 5등급 상대평가와 고교학점제가 적용되고, 지필 60%·수행 40%(학교마다 다름)로 등급이 나옵니다. 3월 모의고사도 있습니다.',
+ h2:'고2는 지필·수행·모의고사 데이터로 강점을 찾는 해입니다. 수능 최저를 요구하는 대학이 늘고 있어 모의고사 관리도 함께 합니다.',
+ h3:'2028학년도 수능부터 국어·수학·탐구가 공통 과목으로 바뀝니다. 3·6·9월 모의고사와 1학기 내신이 수시·정시 방향을 정합니다.'
+};
+const U={
+ ma:{m2:['유리수와 순환소수 · 식의 계산 · 일차부등식 · 연립일차방정식','일차함수와 그래프 · 도형의 성질 · 닮음 · 확률','정수와 유리수 계산, 일차방정식','연립방정식과 일차함수가 고등 수학의 뼈대입니다.'],
+  m3:['제곱근과 실수 · 다항식의 곱셈과 인수분해 · 이차방정식','이차함수 · 삼각비 · 원의 성질 · 통계','일차함수, 연립방정식','인수분해와 이차방정식이 고1 공통수학1로 바로 이어집니다.'],
+  h1:['공통수학1: 다항식 · 방정식과 부등식 · 경우의 수 · 행렬','공통수학2: 도형의 방정식 · 집합과 명제 · 함수와 그래프','인수분해, 이차방정식·이차함수','고1 첫 내신이 3년 내신의 출발점입니다.'],
+  h2:['대수: 지수와 로그 · 지수·로그함수 · 삼각함수 · 수열','미적분I: 함수의 극한과 연속 · 미분 · 적분','공통수학1·2의 방정식과 함수','대수·미적분I은 2028 수능 수학 공통 과목입니다.'],
+  h3:['고3 1학기 내신 범위(확률과 통계 등)','수능 공통(대수·미적분I·확률과 통계) 기출 · EBS 연계','대수·미적분I 취약 단원','수능 수학이 공통으로 바뀌어 실수 하나가 등급을 가릅니다. 오답노트를 끝까지 관리합니다.']},
+ en:{m2:['중2 문법(to부정사·동명사·수동태) · 독해','관계대명사 · 비교 · 분사','중1 시제와 조동사','서술형 영작이 늘어나니 문장 쓰기 오답노트를 만듭니다.'],
+  m3:['중3 문법(관계사·가정법·분사구문) · 긴 지문 독해','고1 대비 수능형 독해 · 어법','to부정사, 수동태','고등 대비로 수능 영단어를 시작합니다.'],
+  h1:['공통영어1: 교과서 본문 · 어법 · 수능형 독해','공통영어2 · 빈칸·순서·삽입 유형','중학 문법 총정리','3월 모의고사 대비 유형 연습을 같이 합니다.'],
+  h2:['영어I · 수능 독해 유형','영어II · 고난도 빈칸·순서','고1 어법과 구문','모의고사 등급과 내신을 함께 보며 전략을 세웁니다.'],
+  h3:['고3 1학기 내신 범위','수능 EBS 연계 교재 · 기출','고2 구문과 어휘','영어는 절대평가라 목표 등급을 정하고 시간을 다른 과목에 배분합니다.']},
+ ko:{m2:['소설의 시점·갈등 · 단어의 형성 · 설명문 독해','논증 방법 · 문장의 짜임 · 비평하며 읽기','품사, 요약하기','교과서 지문을 미리 읽고 어휘를 정리합니다.'],
+  m3:['문학 감상 · 음운과 문장 성분 · 논설문','고전 문학 맛보기 · 매체 · 토론','문장의 짜임, 논증 방법','고1 국어 대비로 비문학을 매일 1지문 읽습니다.'],
+  h1:['공통국어1: 문학 · 문법 · 독서','공통국어2','중학 문법(품사·문장 성분)','비문학 지문 하루 2개, 문학 개념어 정리를 합니다.'],
+  h2:['화법과 언어 · 문학','독서와 작문','고1 문법과 독서 기본','2028 수능 국어 공통 과목 범위를 미리 봅니다.'],
+  h3:['고3 1학기 내신 범위','수능 국어(화법과 언어 · 독서와 작문 · 문학) 기출 · EBS','독서(비문학) 취약 분야','시간 안에 푸는 연습을 주 2회 실전처럼 합니다.']},
+ so:{m2:['사회② 앞 단원(인권과 헌법 · 정치) · 역사① 시작','경제 · 국제 사회 · 역사①','중1 지리 개념','역사는 흐름책으로 시대 순서를 먼저 잡습니다.'],
+  m3:['사회② 경제·국제 정치 · 역사② 근현대','통합사회 미리 보기','정치와 법','고1 통합사회와 이어지니 개념 노트를 남깁니다.'],
+  h1:['통합사회1','통합사회2 · 한국사1','중학 사회와 역사','통합사회는 수능 공통 과목이라 개념 노트가 필수입니다.'],
+  h2:['선택 과목 1학기 범위(학교 개설 과목)','통합사회1·2 수능 대비 복습','통합사회 개념','수능 탐구가 통합사회 공통이라 고1 개념을 다시 봅니다.'],
+  h3:['고3 1학기 내신 범위','수능 통합사회 기출 · EBS','통합사회 취약 단원','탐구 공통화로 등급 인원이 늘어 실수 관리가 중요합니다.']},
+ sc:{m2:['물질의 구성 · 전기와 자기 · 식물과 에너지','동물과 에너지 · 물질의 특성 · 수권과 해수의 순환','중1 힘과 운동, 기체','용어가 많아 개념 노트와 서술형 대비를 같이 합니다.'],
+  m3:['화학 반응의 규칙 · 기권과 날씨 · 운동과 에너지 · 자극과 반응','생식과 유전 · 에너지 전환 · 별과 우주','물질의 구성, 전기','고1 통합과학 대비로 실험·그래프 해석을 연습합니다.'],
+  h1:['통합과학1','통합과학2 · 과학탐구실험','중3 과학','통합과학은 수능 공통 과목이라 자료 해석 문항을 대비합니다.'],
+  h2:['선택 과목 1학기 범위(물리학·화학·생명과학·지구과학 중)','통합과학1·2 수능 대비 복습','통합과학 개념','수능 탐구가 통합과학 공통이라 고1 개념을 다시 봅니다.'],
+  h3:['고3 1학기 내신 범위','수능 통합과학 기출 · EBS','통합과학 취약 단원','탐구 공통화로 등급 인원이 늘어 실수 관리가 중요합니다.']}
+};
+for(const k in U)Object.assign(S[k].u,U[k]);
+const lvOf=g=>G[g].lv;
+const D={
+ ma:{m1:'정수·유리수 계산 매일 10분',m2:'식의 계산 매일 10문제',m3:'제곱근·인수분해 계산 매일 10문제',h1:'다항식·방정식 계산 매일 10문제',h2:'지수·로그·삼각함수 계산 매일 10문제',h3:'기출 4점 문항 매일 3개 + 오답 재풀이'},
+ ko:{m:'어휘 매일 10개 + 비문학 1지문',h:'비문학 지문 매일 1~2개 + 문학 개념어 5개'},
+ so:{m:'개념 노트 1쪽 + 용어 인출 매일',h:'개념 노트 1쪽 + 기출 5문항 매일'},
+ sc:{m:'개념 노트 1쪽 + 용어 인출 매일',h:'개념 노트 1쪽 + 기출 5문항 매일'}
+};
+const d0={ma:S.ma.d,ko:S.ko.d,so:S.so.d,sc:S.sc.d};
+S.ma.d=g=>D.ma[g]||d0.ma(g);
+['ko','so','sc'].forEach(k=>{S[k].d=g=>D[k][lvOf(g)]&&lvOf(g)!=='e'&&g!=='m1'?D[k][lvOf(g)]:d0[k](g)});
+S.en.d=g=>`영단어 매일 ${G[g].w}개 외우기 · 3회독 · 주 1회 누적 테스트`;
+S.ma.daily='매일 계산';
+const lite=(k,g)=>{const o=S[k],u=o.u[g];
+ if(k==='en')return `영단어 매일 ${G[g].w}개 외우기(필수) + ${u&&u[4]?u[4]:'독해 지문 하루 1~2개'}`;
+ if(k==='ma'||(u&&u[4]))return o.lite(g);
+ if(!u)return o.lite(g);
+ return `${o.d(g)} + ${G[g].n1} 교과서 미리 읽기`;};
+
+const ENL=[
+ {lv:1,ds:'기초',voca:'워드마스터 중등 기초',gram:'그래머 인사이드 Starter',read:'자이스토리 포인트 리딩',read2:'리딩튜터 입문',hard:'EBS 중학 뉴런 + 문법 개념 도식화',lis:'EBS 중학 듣기'},
+ {lv:2,ds:'기초~기본',voca:'워드마스터 중등 실력 / 능률 VOCA 중등 필수',gram:'그래머 인사이드 Starter / EBS 중학 뉴런',read:'자이스토리 포인트 리딩',read2:'리딩튜터 입문',hard:'청크 끊어 읽기 + 문법 오답노트',lis:'EBS 중학 듣기'},
+ {lv:3,ds:'기본~준심화',voca:'워드마스터 중등 고난도',gram:'천일문 중등 Grammar',read:'자이스토리 중등 독해',read2:'리딩튜터 기본',hard:'마더텅 3800제로 내신 어법 무오답화',lis:'EBS 중학 듣기'},
+ {lv:4,ds:'준심화 · 고등 연계',voca:'워드마스터 고등 베이직 / 능률 VOCA 기본',gram:'자이스토리 어법·어휘',read:'천일문 기본',read2:'Reading Expert',hard:'블랙라벨 내신 어법 · 서술형 영작',lis:'쎄듀 빠르게 / 수능만만'},
+ {lv:5,ds:'심화 · 최상위',voca:'블랙라벨 1등급 VOCA / 워드마스터 수능 2000',gram:'블랙라벨 내신 어법',read:'Reading Expert',read2:'블랙라벨 영어 독해',hard:'고1~2 모의고사 기출 · 빈칸·간접쓰기',lis:'마더텅 수능기출 듣기'}
+];
+const MAT={m:{
+ ma:[{rev:'수력충전 / 수매싱',con:'개념플러스유형 라이트 / 개념원리',typ:'쎈B / RPM',typ2:'쎈B 오답 재풀이',hard:'쎈B 별표 문제 + 오답노트',adv:'일품'},
+     {rev:'개념원리 취약 단원',con:'개념원리',typ:'쎈 / RPM',typ2:'일품',hard:'일품 + 오답노트',adv:'고쟁이(중등)'},
+     {rev:'개념원리 취약 단원',con:'개념플러스유형 파워',typ:'쎈 C단계',typ2:'일품 / 고쟁이(중등)',hard:'블랙라벨 / 에이급',adv:'블랙라벨 / 에이급'}],
+ ko:[{rev:'깨독 어휘',con:'깨독 문법',typ:'빠작 문학 독해',typ2:'빠작 비문학 독해',hard:'빠작 지문 다시 읽기 + 어휘 노트',adv:'개념어 어휘력 시문학'},
+     {rev:'깨독 어휘',con:'깨독 문법 · 개념어 어휘력 시문학',typ:'빠작 문학 독해',typ2:'빠작 비문학 독해',hard:'고난도 지문(문학·비문학) + 오답노트',adv:'고전필사집'},
+     {rev:'개념어 어휘력 시문학',con:'개념어 어휘력 시문학',typ:'빠작 비문학 독해',typ2:'예비 매3비',hard:'예비 매3비 + 고전필사집',adv:'예비 매3비'}],
+ so:[{rev:'체크체크 사회 앞 단원',con:'체크체크 / 한끝 중등 사회',typ:'체크체크 사회 문제',typ2:'알찬 기출',hard:'지도·도표 읽기 + 서술형',adv:'한끝 역사'},
+     {rev:'체크체크 사회 앞 단원',con:'한끝 중등 사회',typ:'백발백중 / 알찬 기출',typ2:'백발백중 / 알찬 기출',hard:'자료 해석 + 서술형 오답노트',adv:'한끝 역사'},
+     {rev:'한끝 중등 사회 요약',con:'한끝 중등 사회 · 한끝 역사',typ:'백발백중',typ2:'알찬 기출',hard:'백발백중 고난도 + 서술형',adv:'한끝 역사 심화'}],
+ sc:[{rev:'체크체크 과학 앞 단원',con:'체크체크 과학',typ:'체크체크 과학 문제',typ2:'오투 기본 문제',hard:'계산·그래프 문제 오답노트',adv:'오투'},
+     {rev:'체크체크 과학 앞 단원',con:'오투 / 완자',typ:'백발백중',typ2:'오투 실력 문제',hard:'서술형 + 오답노트',adv:'하이탑'},
+     {rev:'오투 요약',con:'오투 / 완자',typ:'백발백중',typ2:'하이탑',hard:'하이탑 심화 문제',adv:'하이탑'}]},
+h:{
+ ma:[{rev:'라이트쎈 / 수력충전',con:'개념쎈',typ:'베이직쎈',typ2:'라이트쎈',hard:'베이직쎈 오답 재풀이',adv:'쎈 A·B'},
+     {rev:'개념원리 취약 단원',con:'개념원리 / 마플교과서',typ:'쎈 / RPM / 마플시너지',typ2:'고쟁이 / 일품',hard:'쎈 C단계 선별 + 오답 근거 기록',adv:'고쟁이'},
+     {rev:'실력정석 요약',con:'한완수 / 실력정석',typ:'고쟁이',typ2:'블랙라벨 / 자이스토리',hard:'블랙라벨 / 자이스토리',adv:'프로젝트 531 하이퍼 / 최강 TOT'}],
+ ko:[{rev:'EBS 어휘가 독해다',con:'나비효과',typ:'빠작 비문학',typ2:'빠작 비문학 2회독',hard:'비문학 지문 구조도 + 어휘 노트',adv:'예비 매3비'},
+     {rev:'백인의 지혜',con:'한끝 공통국어',typ:'예비 매3비',typ2:'예비 매3문',hard:'매3비 · 매3문 오답 근거 분석',adv:'매3비 · 매3문'},
+     {rev:'해법문학 고전시가',con:'해법문학 고전시가',typ:'마더텅 / 기출의 바이블',typ2:'자이스토리',hard:'한 학년 위 기출 + 오답 근거 분석',adv:'EBS 수능특강 · 수능완성'}],
+ en:[{voca:'워드마스터 고등 베이직',rev:'워드마스터 고등 베이직',con:'천일문 입문 / 기본',typ:'이너프 고1 영어 내신업',typ2:'해커스 서술형',hard:'구문 끊어 읽기 + 서술형 오답노트',adv:'자이스토리 독해 기본'},
+     {voca:'워드마스터 수능 2000',rev:'워드마스터 수능 2000',con:'주술문',typ:'이너프',typ2:'자이스토리 독해 기본',hard:'시험에 강한 고등 영어 서술형',adv:'자이스토리 독해 실전'},
+     {voca:'워드마스터 하이퍼 2000',rev:'워드마스터 하이퍼 2000',con:'구조도 4·5권',typ:'자이스토리 독해 실전',typ2:'EBS 수능특강 · 수능완성',hard:'빈칸·순서·삽입 킬러 + 서술형',adv:'EBS 수능특강 · 수능완성'}],
+ so:[{rev:'셀파 / EBS 개념완성',con:'셀파 / EBS 개념완성',typ:'완자 통합사회',typ2:'완자 기출PICK',hard:'자료·선지 오답노트',adv:'내신 1등급 만들기'},
+     {rev:'셀파 / EBS 개념완성',con:'완자 통합사회',typ:'완자 기출PICK',typ2:'내신 1등급 만들기',hard:'기출 선지 분석 + 오답노트',adv:'내신 1등급 만들기'},
+     {rev:'완자 통합사회 요약',con:'완자 통합사회',typ:'내신 1등급 만들기',typ2:'완자 기출PICK',hard:'기출 선지 정밀 분석',adv:'고난도 자료 분석'}],
+ sc:[{rev:'셀파',con:'셀파 → 완자',typ:'완자 기출PICK',typ2:'오투',hard:'계산·자료 해석 오답노트',adv:'오투'},
+     {rev:'셀파',con:'완자 / 오투',typ:'완자 기출PICK',typ2:'내신 1등급 만들기',hard:'계산·자료 해석 + 오답노트',adv:'자이스토리'},
+     {rev:'완자 요약',con:'오투',typ:'내신 1등급 만들기',typ2:'자이스토리',hard:'자이스토리 고난도',adv:'자이스토리'}]},
+hx:{ /* 고2·고3 탐구 */
+ so:[{rev:'완자 개념 정리',con:'완자 (선택 과목)',typ:'검은색 마더텅',typ2:'완자 기출PICK',hard:'기출 선지 오답노트',adv:'빨간색 마더텅 5개년'},
+     {rev:'완자 개념 정리',con:'완자 (선택 과목)',typ:'검은색 마더텅',typ2:'현자의 돌 / 코드원',hard:'기출 선지 정밀 분석',adv:'빨간색 마더텅 5개년'},
+     {rev:'현자의 돌 요약',con:'현자의 돌 / 코드원',typ:'검은색 마더텅',typ2:'빨간색 마더텅 5개년',hard:'5개년 킬러 자료 분석',adv:'빨간색 마더텅 5개년'}],
+ sc:[{rev:'완자 개념 정리',con:'완자 / 오투',typ:'완자 기출PICK',typ2:'자이스토리',hard:'계산·자료 오답노트',adv:'EBS 수능특강'},
+     {rev:'완자 개념 정리',con:'완자 / 오투',typ:'완자 기출PICK',typ2:'자이스토리 / 마더텅',hard:'자이스토리 / 마더텅 고난도',adv:'EBS 수능특강 + N제'},
+     {rev:'오투 요약',con:'오투',typ:'자이스토리 / 마더텅',typ2:'EBS 수능특강',hard:'N제 + 킬러 자료 분석',adv:'EBS 수능완성 + N제'}]}
+};
+const TS=[{ma:'40%',ko:'20%',en:'25%',so:'7~8%',sc:'7~8%'},{ma:'40%',ko:'20%',en:'20%',so:'10%',sc:'10%'},{ma:'35%',ko:'25%',en:'15%',so:'10~12%',sc:'13~15%'}];
+const PL={
+ ma:['다항식 개념+쎈 A·B','복소수, 이차방정식 개념+쎈 A·B','이차함수, 여러 가지 방정식 개념+쎈 A·B','여러 가지 부등식 + 중간 오답 점검','경우의 수(순열·조합) 개념+쎈 A·B','행렬 개념+쎈 A·B (1회독 완독)','전 단원 취약 유형 집중 (B상 오답 + C 선별)','오답 노트 최종 회독 + 고1 1학기 기출 2회'],
+ ko:['백인의 지혜(1/2) + 예비 매3비(매일 2지문)','백인의 지혜(완독) + 예비 매3비(매일 2지문)','한끝(현대시·소설) + 예비 매3비(매일 3지문)','한끝(고전시가·소설) + 예비 매3비(매일 3지문)','한끝(문법·수필 완독) + 예비 매3비(매일 3지문)','예비 매3문(매일 2지문) + 예비 매3비(매일 3지문)','예비 매3문(매일 3지문) + 예비 매3비(완독)','오답 근거 재분석 + 고1 3월 학평 2회(80분)'],
+ en:['수능 2000(Day 1~10), 이너프(1/4), 주술문(1/6)','수능 2000(Day 11~20), 이너프(2/4), 주술문(2/6)','수능 2000(Day 21~30), 이너프(3/4), 주술문(3/6)','수능 2000(1회독 완), 이너프(완독), 주술문(4/6)','수능 2000(2회독 Day 1~10), 해커스 서술형(1/3), 주술문(5/6)','수능 2000(2회독 Day 11~20), 해커스(2/3), 주술문(완독)','수능 2000(2회독 Day 21~30), 해커스 서술형(완독)','수능 2000(2회독 완) + 고1 3월 학평 2회(70분)'],
+ so:['1단원 통합적 관점','2단원 인간·사회·환경과 행복','3단원① 자연환경과 인간','3단원② 환경 문제와 생태 전환','4단원 문화와 다양성','5단원 생활공간과 사회 (완독)','전 단원 오답·자료 정리','취약 단원 백지 복습'],
+ sc:['1단원 과학의 기초','2단원① 우주·원소·주기율표','2단원② 화학 결합과 물질의 성질','2단원③ 지각·생명체 물질, 신소재','3단원① 역학적 시스템','3단원② 지구 시스템','3단원③ 생명 시스템 (완독)','물리·화학 파트 집중 복습']
+};
+const OPT={
+ lv:[['e','초등'],['m','중등'],['h','고등']],
+ m:Object.keys(S).map(k=>[k,S[k].nm]),
+ g:Object.keys(G).map(k=>[k,G[k].lb]),
+ s:[[2,'90점 이상'],[1,'70~89점'],[0,'70점 미만']],
+ h:[[2,'30분 안에 혼자'],[1,'조금 도움 필요'],[0,'거의 못 함']],
+ a:[[2,'90% 이상'],[1,'70~89%'],[0,'70% 미만']],
+ w:[[8,'8주'],[4,'4주']]
+};
+const ORDER=['ko','en','ma','so','sc'];
+OPT.m=ORDER.map(k=>[k,S[k].nm]);
+const SH=[[2,'1~2등급'],[1,'3등급'],[0,'4~5등급']];
+const DEF={lv:'e',m:'ma',g:'e3',s:1,h:1,a:1,w:8,nm:''};
+const BAND=['하위권','중위권','상위권'];
+const TIER=[
+ {nm:'복습 + 본진도 개념',r:[40,60,0],bk:['rev','con','typ'],
+  w8:[['test',1,1,'진단 테스트'],['rev',1,3,'{p} {rev}'],['con',3,7,'{n1} {con} (아이 속도대로, 목표 70%)'],['test',4,4,'개념 테스트'],['typ',6,8,'{n1} {typ} 앞 단원'],['test',8,8,'개념 테스트']],
+  w4:[['test',1,1,'진단'],['rev',1,2,'{p} {rev}'],['con',2,4,'{n1} {con} 1~2단원'],['test',4,4,'개념 테스트']]},
+ {nm:'본진도 완성',r:[20,80,0],bk:['con','typ','typ2'],
+  w8:[['test',1,1,'진단'],['rev',1,2,'{p} 취약 단원 보강'],['con',2,5,'{n1} {con} 100%'],['test',4,4,'단원 테스트'],['typ',4,7,'{n1} {typ} 100%'],['hard',7,8,'{typ2} 앞 단원 + 오답노트'],['test',8,8,'미니 테스트']],
+  w4:[['rev',1,1,'취약 단원 1개'],['con',1,3,'{n1} {con} 70%'],['typ',2,4,'{n1} {typ} 50%'],['test',4,4,'미니 테스트']]},
+ {nm:'본진도 50 + 선행 50',r:[0,50,50],bk:['con','typ','typ2','hard'],
+  w8:[['con',1,3,'{n1} {con} 특강'],['typ',2,6,'{n1} {typ} · {typ2} 100%'],['test',4,4,'단원 테스트'],['pre',4,6,'{n2} {con} 앞부분 (한 학년 70%)'],['hard',6,7,'{hard}'],['test',8,8,'단원 미니 테스트']],
+  w4:[['con',1,2,'{n1} {con} 70%'],['typ',2,3,'{n1} {typ} 50%'],['hard',3,4,'어려운 단원 체크 · 세부 개념 설명'],['test',4,4,'미니 테스트']]},
+ {nm:'선행 위주',r:[0,30,70],bk:['con','typ','typ2','hard'],
+  w8:[['con',1,2,'{n1} {con} 빠르게'],['typ',1,3,'{n1} {typ} · {typ2}'],['hard',3,4,'{n1} {hard} · 문제 의도 파악'],['test',4,4,'단원 테스트'],['pre',4,7,'{n2} {con} + {typ} 100%'],['test',8,8,'미니 테스트']],
+  w4:[['con',1,1,'{n1} {con} 빠르게'],['typ',1,2,'{n1} {typ2}'],['test',2,2,'단원 테스트'],['pre',3,4,'{n2} {con} 50%'],['test',4,4,'미니 테스트']]},
+ {nm:'선행 + 심화',r:[0,20,80],bk:['typ2','hard','adv'],
+  w8:[['typ',1,2,'{n1} {typ2}'],['hard',2,3,'{n1} {hard}'],['test',4,4,'단원 테스트'],['pre',3,6,'{n2} {con} + {typ2}'],['hard',6,7,'{n2} {adv}'],['test',8,8,'미니 테스트']],
+  w4:[['hard',1,1,'{n1} {hard}'],['pre',2,3,'{n2} {con} + {typ}'],['test',4,4,'미니 테스트']]}
+];
+const ROWS=[['rev','복습'],['con','본진도 개념'],['typ','본진도 문제'],['pre','선행'],['hard','심화·오답'],['test','점검']];
+let st={...DEF};
+try{const s=JSON.parse(localStorage.getItem('vplan')||'null');if(s&&G[s.g])st={...DEF,...s};if(!S[st.m])st.m='ma';st.lv=G[st.g].lv}catch(e){}
+const $=id=>document.getElementById(id);
+const fill=(t,g,sb)=>t.replace(/\{(\w+)\}/g,(_,k)=>k==='p'?g.p:k==='n1'?`${g.n1} ${sb.nm}`:k==='n2'?`${g.n2}`:(sb[k]||''));
+const noSub=(m,g)=>(m==='so'||m==='sc')&&g==='e2';
+function calc(){
+ const band=+st.s,ex=+st.h+ +st.a;
+ let adj=ex>=4?1:ex<=1?-1:0;
+ if(+st.a===0&&adj>0)adj=0;
+ const base=band===0?0:band===1?2:3;
+ let t=Math.max(0,Math.min(4,base+adj));
+ if(band===0&&t>1)t=1;
+ return {band,ex,adj,t};
+}
+function seg(id){
+ const ops=id==='g'?OPT.g.filter(([v])=>G[v].lv===st.lv):id==='s'&&st.lv==='h'&&st.g!=='h1'?SH:OPT[id];
+ $(id).innerHTML=ops.map(([v,l])=>{const dis=(id==='m'&&noSub(v,st.g));return `<button type="button" data-v="${v}" aria-pressed="${String(st[id])===String(v)}"${dis?' disabled':''}>${l}</button>`}).join('');
+}
+function render(){
+ if(noSub(st.m,st.g))st.m='ma';
+ Object.keys(OPT).forEach(seg);
+ let sb=S[st.m],g=G[st.g];const u=sb.u[st.g];
+ if(st.m==='ko'&&st.lv!=='e')sb={...sb,hard:'고난도 지문(문학·비문학) + 오답노트',adv:'수능형 독해·논술'};
+ if(st.m==='en'&&st.lv==='e'){const lv=g.n1.replace('-1','학년');g={...g,n1:lv,n2:lv+' 후반'};if(['e2','e3','e4'].includes(st.g))sb={...sb,con:'파닉스·리더스북',typ:'리딩 기본서',typ2:'리딩 실력서',hard:'소리 내어 읽기 녹음 + 틀린 단어 노트',adv:'얼리 챕터북'};}
+ $('mh').textContent=st.g==='e2'?'예비 초2는 사회·과학 교과가 없어 국어·영어·수학 중에서 고릅니다.':'';
+ $('slab').textContent=st.lv==='h'&&st.g!=='h1'?`${sb.nm} 내신 등급 (5등급제)`:`${sb.nm} 시험 결과 (기말·단원평가)`;
+ const {band,ex,adj,t}=calc(),T0=TIER[t],W=+st.w;
+ let enL=null;
+ const bi=t<=1?0:t===2?1:2;let mt=null;
+ if(st.lv!=='e'){const src=st.lv==='h'&&st.g!=='h1'&&MAT.hx[st.m]?MAT.hx:MAT[st.lv];mt=src[st.m]?src[st.m][bi]:null;}
+ if(mt){sb={...sb,...mt};if(mt.voca)sb.d=gg=>`${mt.voca}로 영단어 매일 ${G[gg].w}개 · 3회독 · 주 1회 누적 테스트`;}
+ if(st.m==='en'&&st.lv==='m'){enL=ENL[t];const L=enL;sb={...sb,con:L.gram,typ:L.read,typ2:L.read2,hard:L.hard,adv:L.hard,d:gg=>`${L.voca}로 영단어 매일 ${G[gg].w}개 · 3회독 · 주 1회 누적 테스트`};}
+ const T={...T0,nm:st.g==='h3'?T0.nm.replace('선행','수능 대비'):T0.nm};
+ const ph=st.g==='h3'?T0['w'+W].map(p=>p[0]==='pre'?[p[0],p[1],p[2],'수능 기출 · EBS 연계 교재 (주 2회 실전 모의)']:p):T0['w'+W];
+ const H3=st.g==='h3';
+ const f=x=>fill(x,g,sb).replace(`${sb.nm} ${sb.nm}`,sb.nm);
+ const name=st.nm.trim()?st.nm.trim():'OO';
+ const exl=ex>=4?'높음':ex>=2?'보통':'낮음';
+ $('tag').textContent=`메인 ${sb.nm} · ${g.lb} · ${W}주 · ${BAND[band]} · 실행력 ${exl}`;
+ $('title').textContent=`${sb.nm} · ${T.nm}`;
+ $('why').innerHTML=`시험 결과 → <b>${BAND[band]}</b><br>실행력 ${ex}/4 → <b>${adj>0?'한 단계 올림':adj<0?'한 단계 내림':'그대로'}</b>`;
+ const lab=['복습','본진도',st.g==='h3'?'수능':'선행'],col=['var(--coral)','var(--blue)','var(--navy)'];
+ $('ratio').innerHTML=T.r.map((v,i)=>v?`<span style="flex:0 0 ${v}%;background:${col[i]}">${lab[i]} ${v}</span>`:'').join('');
+ let html=`<div class="gr" style="--w:${W}"><span class="l"></span>${Array.from({length:W},(_,i)=>`<span class="wk" style="grid-row:1;grid-column:${i+2}">${i+1}주</span>`).join('')}</div>`;
+ for(const [k,l] of ROWS){
+  const bs=ph.filter(p=>p[0]===k);if(!bs.length)continue;
+  html+=`<div class="gr" style="--w:${W}"><span class="l">${k==='pre'&&st.g==='h3'?'수능 대비':l}</span>${bs.map(p=>`<span class="bar t-${k}" style="grid-column:${p[1]+1}/${p[2]+2}">${esc(f(p[3]))}</span>`).join('')}</div>`;
+ }
+ html+=`<div class="gr" style="--w:${W}"><span class="l">${sb.daily}</span><span class="bar t-calc" style="grid-column:2/${W+2}">${esc(sb.d(st.g))} · 끊기지 않게</span></div>`;
+ $('gantt').innerHTML=html;
+ const warn=[];
+ if(+st.h===0)warn.push('숙제를 혼자 못 끝내는 상태라 하루 숙제를 20분짜리 두 덩어리로 쪼개고, 부모님께는 끝났는지 확인만 부탁하세요.');
+ if(+st.a===0)warn.push('과제 달성률이 70% 미만이면 점수가 좋아도 진도를 올리지 않습니다. 과제 양을 줄여 완수율 90%를 먼저 만드세요.');
+ if(band===2&&adj<0)warn.push('점수는 상위권이지만 실행력이 낮아 한 단계 낮췄습니다. 선행보다 숙제 습관이 먼저입니다.');
+ $('warn').innerHTML=warn.map(esc).join('<br>');
+ const wk=[];for(let i=1;i<=W;i++){wk.push(ph.filter(p=>p[1]<=i&&p[2]>=i).map(p=>f(p[3])))}
+ const PLN=st.g==='h1'&&bi===1&&W===8;if(PLN)for(let i=0;i<8;i++)wk[i]=[PL[st.m][i]];
+ $('weeks').innerHTML=wk.map((a,i)=>`<li><span class="n">${i+1}주</span><span class="d">${esc(a.join(' · ')||'앞 주 내용 이어서')}</span></li>`).join('');
+ const books=T.bk.map(k=>sb[k]);
+ $('books').innerHTML=books.map(b=>`<span class="chip on">${esc(b)}</span>`).join('');
+ $('units').innerHTML=[[`${g.n1} ${sb.nm} 핵심 (본진도)`,u[0]],[`${g.n2} ${sb.nm} 핵심 (선행)`,u[1]],[`${g.p} 구멍 점검`,u[2]],['매일 할 것',sb.d(st.g)],['학년 포인트',u[3]],['이 학년 일정',NOTE[st.g]],...(st.lv==='h'?[['주간 공부 시간 비중 ('+['하위권','중위권','상위권'][bi]+')',ORDER.map(k=>`${S[k].nm} ${TS[bi][k]}`).join(' · ')+' (시험 3주 전부터 사회·과학 30~35%로 확대)']]:[]),...(PLN?[['8주 주차표','예비고1 중위권 8주 5과목 완독 플래너 기준']]:[]),...(mt?[['교재 출처','공유해 주신 유튜브 영상 정리 문서(중·고등 교재 가이드) 기준']]:[]),...(enL?[[`영어 레벨 (중등 영어 5단계 기준)`,`Level ${enL.lv} · ${enL.ds} · 어휘 ${enL.voca} · 문법 ${enL.gram} · 독해 ${enL.read} → ${enL.read2}`],['영어 듣기',`${enL.lis} · 주 3회 실전 1세트 + 주 2회 받아쓰기·쉐도잉 15분`]]:[])].map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+ $('up').innerHTML=['단원 테스트 90점 이상 2회 연속','과제 달성률 90% 이상을 4주 유지','숙제를 부모 도움 없이 30분 안에 끝냄','배운 개념을 아이가 말로 설명할 수 있음'].map(x=>`<li>${x}</li>`).join('');
+ $('dn').innerHTML=['단원 테스트 70점 미만 2회 연속','과제 달성률 70% 미만이 2주 이어짐','오답 재풀이 정답률 60% 미만',st.m==='en'?'주간 단어 누적 테스트 70% 미만':'숙제 시간이 매번 1시간을 넘김'].map(x=>`<li>${x}</li>`).join('');
+ const nm=sb.nm;
+ const msgT=[
+  `${name}이는 이번 방학에 ${g.p} ${nm}에서 흔들린 부분(${u[2]})을 먼저 다지고, ${g.n1} ${nm} 개념을 아이 속도에 맞춰 시작합니다.`,
+  `${name}이는 이번 방학에 ${g.n1} ${nm}을(를) ${sb.con}부터 ${sb.typ}까지 끝까지 마쳐 새 학기를 탄탄하게 준비합니다.`,
+  `${name}이는 이번 방학에 ${g.n1} ${nm}을(를) 문제 풀이까지 완성하고, ${g.n2} 내용도 앞부분까지 미리 봅니다.`,
+  `${name}이는 이번 방학에 ${g.n1} ${nm}을(를) 심화까지 빠르게 정리하고, ${g.n2} 진도를 문제 풀이까지 나갑니다.`,
+  `${name}이는 이번 방학에 ${g.n1} ${nm} 심화를 마치고 ${g.n2} 진도와 ${sb.adv}까지 도전합니다.`][t];
+ const msg=`어머님, ${W}주 겨울방학 진도를 정리해 드립니다.\n1. ${msgT}\n2. 매일 ${sb.d(st.g)}을(를) 꾸준히 이어 가고, 4주차와 마지막 주에 테스트로 성취를 확인합니다.\n3. 다른 과목도 매일 조금씩 이어 가고${st.m!=='en'?', 영어는 단어 외우기를 매일 빠짐없이 합니다':''}. 4주차 결과로 속도를 다시 조정해 알려 드리겠습니다.`;
+ $('msg').textContent=H3?msg.replace(/1\. .*\n/,`1. ${name}이는 이번 방학에 고3 1학기 내신 ${nm}을(를) 준비하면서 수능 ${nm} 기출·EBS 연계 학습을 ${['기초 개념부터','기본 문제부터','주 2회 실전으로','주 3회 실전으로','매일 실전으로'][t]} 진행합니다.\n`):msg;
+ const others=ORDER.filter(k=>k!==st.m);
+ $('oth').textContent=`그 외 과목은 이렇게 (메인 ${sb.nm} 외)`;
+ $('ke').innerHTML=others.map(k=>{const o=S[k],ou=o.u[st.g];const om=st.lv==='e'?null:((st.lv==='h'&&st.g!=='h1'&&MAT.hx[k]?MAT.hx:MAT[st.lv])[k]||[])[bi];return `<div class="ot"><h3>${o.nm}</h3><p>${esc(lite(k,st.g))}</p>${om?`<div class="d">교재: ${esc(om.voca?om.voca+' · '+om.con:om.con+' · '+om.typ)}</div>`:''}${ou?`<div class="d">${st.g==='h3'?'수능 대비: '+esc(ou[1]):esc(g.n1)+' 미리 볼 것: '+esc(ou[0])}</div>`:''}</div>`}).join('');
+ $('copied').textContent='';
+ try{localStorage.setItem('vplan',JSON.stringify(st))}catch(e){}
+ window._plain=()=>[`${$('tag').textContent} → ${T.nm} (복습 ${T.r[0]} : 본진도 ${T.r[1]} : 선행 ${T.r[2]})`,...wk.map((a,i)=>`${i+1}주: ${a.join(' · ')||'앞 주 내용 이어서'}`),`매일: ${sb.d(st.g)}`,`교재: ${books.join(', ')}`,'그 외 과목:',...others.map(k=>`- ${S[k].nm}: ${lite(k,st.g)}`)].join('\n');
+}
+document.getElementById('f').addEventListener('click',e=>{
+ const b=e.target.closest('.seg button');if(!b||b.disabled)return;
+ const id=b.parentElement.id,v=b.dataset.v;st[id]=isNaN(v)?v:+v;
+ if(id==='lv'&&G[st.g].lv!==v)st.g=v==='e'?'e3':v==='m'?'m1':'h1';
+ render();
+});
+$('nm').addEventListener('input',e=>{st.nm=e.target.value;render()});
+$('reset').addEventListener('click',()=>{st={...DEF};$('nm').value='';render()});
+const cp=async(t)=>{try{await navigator.clipboard.writeText(t);$('copied').textContent='복사했어요.'}catch(e){$('copied').textContent='복사가 막혀 있어요. 글을 길게 눌러 직접 복사해 주세요.'}};
+$('copy').addEventListener('click',()=>cp($('msg').textContent));
+$('copyAll').addEventListener('click',()=>cp(window._plain()));
+$('nm').value=st.nm;
+render();
+}
+</script>
+</body>
+</html>
