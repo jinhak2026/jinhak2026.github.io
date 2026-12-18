@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CX 진학상품 문의 응대 카드</title>
+<meta name="claude:search" content="고객센터 상담사가 진학컨설팅과 화상입시컨설팅 문의를 받을 때 띄워 두고 보는 응대 카드입니다. 두 상품을 탭으로 나눠 진행 흐름, 단계별 멘트, 복사용 채팅 답변, 질문 검색, 쓰지 않는 표현을 담았습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1628);--soft:light-dark(#F3F7FD,#11233f);--ink:light-dark(#0B1F3F,#e8eef8);--sub:light-dark(#4a5b78,#a9b8d1);--blue:light-dark(#1F5FD6,#6d9bff);--navy:#0B1F3F;--line:light-dark(#d6e1f3,#24395c);--red:light-dark(#d62839,#ff6b78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--navy);color:#fff}
+header h1{font-size:clamp(28px,4.4vw,46px);line-height:1.12;margin:0 0 12px;font-weight:800}
+header p{margin:0;color:#c9d7f2;max-width:62ch}
+.tel{display:inline-block;margin-top:18px;background:#fff;color:var(--navy);border-radius:10px;padding:8px 14px;font-weight:700}
+.tel span{font-weight:400;color:#4a5b78;margin-left:6px;font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav a{color:var(--blue);text-decoration:none;font-weight:500;padding:8px 12px;border-radius:999px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:0 0 6px}
+.lead{color:var(--sub);margin:0 0 22px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.facts div{background:var(--bg);padding:18px}
+.facts b{display:block;font-size:19px;color:var(--blue);margin-bottom:4px}
+.facts p{margin:0;color:var(--sub);font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none;counter-reset:f}
+.flow li{flex:1 1 140px;background:var(--soft);border-radius:10px;padding:12px 14px;font-weight:500;position:relative}
+.flow li.cx{background:var(--blue);color:#fff}
+.flow small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.soft{background:var(--soft)}
+.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.n{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.step h3{margin:0 0 4px;font-size:17px}
+.step q{display:block;quotes:none;font-size:17px;line-height:1.65}
+.step .tip{margin:6px 0 0;font-size:14px;color:var(--sub)}
+mark{background:none;color:var(--red);font-weight:700}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);font-weight:500;cursor:pointer;white-space:nowrap}
+button:hover{background:var(--soft)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.done{background:var(--blue);color:#fff}
+.chat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;white-space:pre-line;font-size:16px}
+.row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+input{font:inherit;font-size:16px;width:100%;max-width:420px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:14px 4px;font-weight:500;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:'+';color:var(--blue);font-weight:700}
+.faq details[open] summary::after{content:'−'}
+.faq .a{padding:0 4px 16px;display:flex;gap:12px;align-items:start;justify-content:space-between;flex-wrap:wrap}
+.faq .a p{margin:0;flex:1 1 300px}
+.empty{color:var(--sub);padding:14px 4px;display:none}
+.dont{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.dont div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.dont s{color:var(--red);text-decoration-thickness:2px;display:block;margin-bottom:6px}
+.dont p{margin:0}
+.dont p::before{content:'대신 → ';color:var(--blue);font-weight:700}
+.open{margin-top:22px;padding:16px;border-radius:14px;border:1px dashed var(--line);color:var(--sub);font-size:15px}
+.open b{color:var(--ink)}
+footer{color:var(--sub);font-size:14px;text-align:center}
+@media(max-width:600px){.step{grid-template-columns:32px minmax(0,1fr)}.n{width:32px;height:32px}.step button{grid-column:2;justify-self:start}}
+.sub{color:#c9d7f2;font-size:14px;margin:0 0 8px}
+nav a[aria-selected=true]{background:var(--blue);color:#fff}
+.tag{display:inline-block;margin-left:10px;font-size:14px;font-weight:500;color:var(--blue);background:var(--soft);border-radius:999px;padding:3px 10px;vertical-align:middle}
+.flow li:nth-child(-n+2){background:var(--blue);color:#fff}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.pick a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pick a:hover{border-color:var(--blue)}
+.pick span{display:block;margin-bottom:8px}
+.pick b{color:var(--blue)}
+.pick b::before{content:'→ '}
+table.cmp{border-collapse:collapse;width:100%;min-width:620px;background:var(--bg);border-radius:14px;overflow:hidden}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.cmp thead th{background:var(--blue);color:#fff}
+.cmp tbody th{width:18%;color:var(--sub);font-weight:500}
+.open ul{margin:8px 0;padding-left:20px}
+.facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1000px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.facts,.flow{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="band"><div class="wrap">
+<p class="sub">상상코칭 고객소통센터 · 2026년 12월 기준</p>
+<h1>두 상품 모두 무료상담은 없어요.<br>상품에 맞는 첫 단계로 안내해 주세요</h1>
+<p>무료진학상담은 교육부 정책에 따라 운영하지 않습니다. 상상진학컨설팅은 컨설팅 시작 후 30분 상담으로, 화상입시컨설팅은 성적 데이터를 넣고 바로 1시간 단품 상담으로 연결합니다.</p>
+<div class="tel">고객소통센터 1899-2277<span>평일 9:30~18:00 · 점심 12:00~13:00</span></div>
+</div></header>
+<nav><div class="scroll" role="tablist"><a href="#compare" role="tab">상품 비교</a><a href="#jinhak" role="tab">상상진학컨설팅</a><a href="#video" role="tab">화상입시컨설팅</a></div></nav>
+<section class="panel" id="compare" data-tab>
+<div class="band"><div class="wrap">
+<h2>어떤 상품으로 안내할까요</h2><p class="lead">고객의 첫마디로 상품을 고르고, 해당 탭의 멘트로 이어가세요.</p>
+<div class="pick"><a href="#video"><span>“원서 쓰기 전에 어디 넣을지 빨리 판단하고 싶어요.”</span><b>화상입시컨설팅</b></a><a href="#video"><span>“수능(모의고사) 성적으로 정시 어디까지 가능한지 알고 싶어요.”</span><b>화상입시컨설팅</b></a><a href="#jinhak"><span>“한 번 말고 꾸준히 봐주실 분이 필요해요.”</span><b>상상진학컨설팅</b></a><a href="#jinhak"><span>“아직 고1·고2라 방향부터 같이 잡고 싶어요.”</span><b>상상진학컨설팅 (단기 점검은 화상입시도 가능)</b></a></div>
+</div></div>
+<div class="band soft"><div class="wrap">
+<h2>두 상품 한눈에 비교</h2>
+<div class="scroll"><table class="cmp"><thead><tr><th>구분</th><th>상상진학컨설팅</th><th>화상입시컨설팅</th></tr></thead><tbody><tr><th>무료상담</th><td>없음 (교육부 정책)</td><td>없음 (교육부 정책)</td></tr><tr><th>상품 형태</th><td>회차형 유료 컨설팅</td><td>1시간 단품, 단발성 1회, 온라인 화상</td></tr><tr><th>첫 단계</th><td>컨설팅 결정 → 담당 컨설턴트 배치 → 30분 상담</td><td>신청 → 컨설턴트 배정 → 수능·모의고사·내신 성적 입력, 목표대학 선택</td></tr><tr><th>상담에서 하는 일</th><td>학생 상황 파악, 컨설팅 방향, 수업 운영 방식, 금액 안내</td><td>성적 데이터로 수시·정시 합격 가능성 예측, 1:1 60분 화상 상담으로 지원 전략 수립</td></tr><tr><th>수업 방식</th><td>예: 주 1회·월 4회·각 1시간, 또는 월 2회·각 2시간</td><td>60분 1회</td></tr><tr><th>남는 것</th><td>학생에게 맞춘 회차별 컨설팅</td><td>합격예측 리포트 (상향·적정·안정 전략, 목표대학 목록, 합격자 통계 비교, 입시 로드맵)</td></tr><tr><th>학생부</th><td>받지 않음, 학생부 없이 진행</td><td>성적 데이터(수능·모의고사·내신)로 진행</td></tr><tr><th>취소</th><td>30분 상담 후 원하지 않으면 취소 가능</td><td>확인 필요</td></tr><tr><th>이런 고객에게</th><td>꾸준히 관리받으며 진학 방향을 잡고 싶은 경우</td><td>원서 전에 수시·정시 지원 판단이 급한 경우 (고1~고3, N수생)</td></tr></tbody></table></div>
+</div></div>
+</section>
+
+<section class="panel" id="jinhak" data-tab>
+<div class="band"><div class="wrap">
+<h2>상상진학컨설팅<span class="tag">회차형 · 30분 상담부터</span></h2>
+<p class="lead">꼭 전할 4가지</p>
+<div class="facts"><div><b>무료상담은 없어요</b><p>예전에 진행하던 무료진학상담은 교육부 정책에 따라 현재 운영되지 않습니다.</p></div><div><b>30분 상담이 먼저</b><p>유료 컨설팅을 진행하면 담당 컨설턴트가 배치되고, 30분 상담부터 시작합니다.</p></div><div><b>학생부는 안 받아요</b><p>학생부 없이 컨설팅이 진행됩니다.</p></div><div><b>원하지 않으면 취소</b><p>30분 상담 후 원하지 않으시면 취소할 수 있습니다.</p></div></div>
+<ol class="flow"><li>문의 접수<small>고객</small></li><li>정책 안내 + 30분 상담 소개<small>CX</small></li><li>컨설팅 접수<small>CX</small></li><li>담당 컨설턴트 배치<small>컨설팅팀</small></li><li>30분 상담<small>상황 파악 · 방향 · 운영방식 · 금액</small></li><li>유료 회차 컨설팅<small>원하지 않으면 그 전에 취소</small></li></ol>
+</div></div>
+<div class="band soft"><div class="wrap">
+<h2>상담 멘트, 순서대로</h2><p class="lead">빨간 글자는 꼭 들어가야 하는 말입니다.</p>
+<ol class="steps"><li class="step"><span class="n">1</span><div><h3>공감과 확인</h3><q>“네, 어머님(아버님). 아이 진학 방향 때문에 상담 먼저 받아보고 싶으신 거죠? 충분히 그러실 수 있어요.”</q></div><button type="button" class="cp" data-t="네, 어머님(아버님). 아이 진학 방향 때문에 상담 먼저 받아보고 싶으신 거죠? 충분히 그러실 수 있어요.">복사</button></li><li class="step"><span class="n">2</span><div><h3>정책 안내</h3><q>“예전에 진행하던 <mark>무료진학상담은 교육부 정책에 따라 현재는 운영되지 않고 있습니다.</mark> 양해 부탁드립니다.”</q><p class="tip">“안 됩니다”로 끝내지 말고 바로 다음 단계로 넘어가요.</p></div><button type="button" class="cp" data-t="예전에 진행하던 무료진학상담은 교육부 정책에 따라 현재는 운영되지 않고 있습니다. 양해 부탁드립니다.">복사</button></li><li class="step"><span class="n">3</span><div><h3>30분 상담 소개</h3><q>“대신 유료 컨설팅을 진행하시면 학생을 맡을 담당 컨설턴트가 배치되고, <mark>먼저 30분 상담</mark>을 진행합니다. 이 시간에 학생 상황을 파악하고, 상황에 맞는 컨설팅 방향, 수업 운영 방식, 금액까지 안내해 드려요.”</q></div><button type="button" class="cp" data-t="대신 유료 컨설팅을 진행하시면 학생을 맡을 담당 컨설턴트가 배치되고, 먼저 30분 상담을 진행합니다. 이 시간에 학생 상황을 파악하고, 상황에 맞는 컨설팅 방향, 수업 운영 방식, 금액까지 안내해 드려요.">복사</button></li><li class="step"><span class="n">4</span><div><h3>수업 방식 (물으시면)</h3><q>“보통 <mark>주 1회씩 월 4회 각 1시간</mark>, 또는 <mark>월 2회 각 2시간</mark> 방식으로 진행돼요. 정확한 방식은 30분 상담에서 학생에게 맞게 안내해 드립니다.”</q><p class="tip">금액은 30분 상담에서 컨설턴트가 안내한다고 전해요.</p></div><button type="button" class="cp" data-t="보통 주 1회씩 월 4회 각 1시간, 또는 월 2회 각 2시간 방식으로 진행돼요. 정확한 방식은 30분 상담에서 학생에게 맞게 안내해 드립니다.">복사</button></li><li class="step"><span class="n">5</span><div><h3>안심 포인트</h3><q>“컨설팅은 <mark>학생부를 따로 받지 않고</mark>, 학생부 없이 진행됩니다. 그리고 30분 상담을 받아보시고 <mark>원하지 않으시면 취소</mark>하실 수 있어요.”</q><p class="tip">망설이는 고객에게 가장 효과적인 한마디예요.</p></div><button type="button" class="cp" data-t="컨설팅은 학생부를 따로 받지 않고, 학생부 없이 진행됩니다. 그리고 30분 상담을 받아보시고 원하지 않으시면 취소하실 수 있어요.">복사</button></li><li class="step"><span class="n">6</span><div><h3>다음 단계 확인</h3><q>“진행을 원하시면 바로 접수 도와드릴까요?”</q></div><button type="button" class="cp" data-t="진행을 원하시면 바로 접수 도와드릴까요?">복사</button></li></ol>
+</div></div>
+<div class="band"><div class="wrap">
+<div class="row"><div><h2>채팅·문자 답변</h2><p class="lead" style="margin:0">그대로 복사해서 붙여 넣으세요.</p></div><button type="button" class="cp" data-t="안녕하세요, 상상코칭 고객소통센터입니다.
+예전에 진행하던 무료진학상담은 교육부 정책에 따라 현재는 운영되지 않고 있습니다. 양해 부탁드립니다.
+
+대신 유료 컨설팅을 진행하시면 담당 컨설턴트가 배치되고, 첫 단계로 담당 컨설턴트와 30분 상담을 진행합니다.
+30분 상담에서는 학생 상황을 파악하고, 학생 상황에 맞는 컨설팅 방향, 수업 운영 방식(예: 주 1회·월 4회·각 1시간, 또는 월 2회·각 2시간), 금액을 안내해 드립니다.
+
+컨설팅은 학생부 없이 진행되며, 30분 상담 후 원하지 않으시면 취소하실 수 있습니다.
+
+궁금한 점이 있으시면 고객소통센터 1899-2277(평일 9:30~18:00, 점심 12:00~13:00)로 연락 주세요.">답변 복사</button></div>
+<div class="chat">안녕하세요, 상상코칭 고객소통센터입니다.
+예전에 진행하던 무료진학상담은 교육부 정책에 따라 현재는 운영되지 않고 있습니다. 양해 부탁드립니다.
+
+대신 유료 컨설팅을 진행하시면 담당 컨설턴트가 배치되고, 첫 단계로 담당 컨설턴트와 30분 상담을 진행합니다.
+30분 상담에서는 학생 상황을 파악하고, 학생 상황에 맞는 컨설팅 방향, 수업 운영 방식(예: 주 1회·월 4회·각 1시간, 또는 월 2회·각 2시간), 금액을 안내해 드립니다.
+
+컨설팅은 학생부 없이 진행되며, 30분 상담 후 원하지 않으시면 취소하실 수 있습니다.
+
+궁금한 점이 있으시면 고객소통센터 1899-2277(평일 9:30~18:00, 점심 12:00~13:00)로 연락 주세요.</div>
+</div></div>
+<div class="band soft"><div class="wrap">
+<div class="row"><div><h2>질문별 바로 답변</h2><p class="lead" style="margin:0">고객 질문의 단어로 찾아보세요.</p></div><input type="search" class="q" id="q-jinhak" placeholder="예: 금액, 취소, 성적" aria-label="상상진학컨설팅 질문 검색"></div>
+<div class="faq"><details data-k="결제 전에 상담만 먼저 받을 수는 없나요?무료진학상담은 교육부 정책으로 운영하지 않아요. 대신 컨설팅을 진행하시면 담당 컨설턴트와 30분 상담이 가장 먼저 진행되고, 그때 원하지 않으시면 취소하실 수 있어요."><summary>결제 전에 상담만 먼저 받을 수는 없나요?</summary><div class="a"><p>무료진학상담은 교육부 정책으로 운영하지 않아요. 대신 컨설팅을 진행하시면 담당 컨설턴트와 30분 상담이 가장 먼저 진행되고, 그때 원하지 않으시면 취소하실 수 있어요.</p><button type="button" class="cp" data-t="무료진학상담은 교육부 정책으로 운영하지 않아요. 대신 컨설팅을 진행하시면 담당 컨설턴트와 30분 상담이 가장 먼저 진행되고, 그때 원하지 않으시면 취소하실 수 있어요.">답변 복사</button></div></details><details data-k="다른 곳은 무료상담 해주던데요?저희는 교육부 정책에 맞춰 운영하고 있어요. 대신 컨설팅을 시작하시면 담당 컨설턴트와 30분 상담이 먼저 진행됩니다. (타사 운영 방식은 언급하지 않아요)"><summary>다른 곳은 무료상담 해주던데요?</summary><div class="a"><p>저희는 교육부 정책에 맞춰 운영하고 있어요. 대신 컨설팅을 시작하시면 담당 컨설턴트와 30분 상담이 먼저 진행됩니다. (타사 운영 방식은 언급하지 않아요)</p><button type="button" class="cp" data-t="저희는 교육부 정책에 맞춰 운영하고 있어요. 대신 컨설팅을 시작하시면 담당 컨설턴트와 30분 상담이 먼저 진행됩니다.">답변 복사</button></div></details><details data-k="30분 상담에서는 뭘 하나요?담당 컨설턴트가 학생 상황을 파악하고, 상황에 맞는 컨설팅 방향, 수업 운영 방식, 금액을 안내해 드려요."><summary>30분 상담에서는 뭘 하나요?</summary><div class="a"><p>담당 컨설턴트가 학생 상황을 파악하고, 상황에 맞는 컨설팅 방향, 수업 운영 방식, 금액을 안내해 드려요.</p><button type="button" class="cp" data-t="담당 컨설턴트가 학생 상황을 파악하고, 상황에 맞는 컨설팅 방향, 수업 운영 방식, 금액을 안내해 드려요.">답변 복사</button></div></details><details data-k="30분 상담은 누구와 하나요?앞으로 학생을 계속 맡을 담당 컨설턴트와 진행합니다."><summary>30분 상담은 누구와 하나요?</summary><div class="a"><p>앞으로 학생을 계속 맡을 담당 컨설턴트와 진행합니다.</p><button type="button" class="cp" data-t="앞으로 학생을 계속 맡을 담당 컨설턴트와 진행합니다.">답변 복사</button></div></details><details data-k="학생부를 보내드려야 하나요?학생부는 받지 않아요. 컨설팅은 학생부 없이 진행됩니다."><summary>학생부를 보내드려야 하나요?</summary><div class="a"><p>학생부는 받지 않아요. 컨설팅은 학생부 없이 진행됩니다.</p><button type="button" class="cp" data-t="학생부는 받지 않아요. 컨설팅은 학생부 없이 진행됩니다.">답변 복사</button></div></details><details data-k="상담 받아보고 아니다 싶으면요? (취소)30분 상담 후 원하지 않으시면 취소하실 수 있어요."><summary>상담 받아보고 아니다 싶으면요? (취소)</summary><div class="a"><p>30분 상담 후 원하지 않으시면 취소하실 수 있어요.</p><button type="button" class="cp" data-t="30분 상담 후 원하지 않으시면 취소하실 수 있어요.">답변 복사</button></div></details><details data-k="수업은 어떻게 진행돼요? (횟수, 시간)보통 주 1회씩 월 4회 각 1시간, 또는 월 2회 각 2시간이에요. 정확한 방식과 금액은 30분 상담에서 학생에게 맞게 안내해 드려요."><summary>수업은 어떻게 진행돼요? (횟수, 시간)</summary><div class="a"><p>보통 주 1회씩 월 4회 각 1시간, 또는 월 2회 각 2시간이에요. 정확한 방식과 금액은 30분 상담에서 학생에게 맞게 안내해 드려요.</p><button type="button" class="cp" data-t="보통 주 1회씩 월 4회 각 1시간, 또는 월 2회 각 2시간이에요. 정확한 방식과 금액은 30분 상담에서 학생에게 맞게 안내해 드려요.">답변 복사</button></div></details><details data-k="금액이 얼마예요?금액은 30분 상담에서 담당 컨설턴트가 학생 상황과 수업 방식에 맞춰 안내해 드려요."><summary>금액이 얼마예요?</summary><div class="a"><p>금액은 30분 상담에서 담당 컨설턴트가 학생 상황과 수업 방식에 맞춰 안내해 드려요.</p><button type="button" class="cp" data-t="금액은 30분 상담에서 담당 컨설턴트가 학생 상황과 수업 방식에 맞춰 안내해 드려요.">답변 복사</button></div></details><details data-k="30분 상담 뒤에는 어떻게 되나요?진행을 결정하시면 유료 회차 컨설팅이 본격적으로 시작됩니다."><summary>30분 상담 뒤에는 어떻게 되나요?</summary><div class="a"><p>진행을 결정하시면 유료 회차 컨설팅이 본격적으로 시작됩니다.</p><button type="button" class="cp" data-t="진행을 결정하시면 유료 회차 컨설팅이 본격적으로 시작됩니다.">답변 복사</button></div></details><details data-k="합격할 수 있을까요?담당 컨설턴트가 학생 상황에 맞는 방향을 함께 잡아드려요. (합격 가능성은 단정하지 않아요)"><summary>합격할 수 있을까요?</summary><div class="a"><p>담당 컨설턴트가 학생 상황에 맞는 방향을 함께 잡아드려요. (합격 가능성은 단정하지 않아요)</p><button type="button" class="cp" data-t="담당 컨설턴트가 학생 상황에 맞는 방향을 함께 잡아드려요.">답변 복사</button></div></details></div>
+<p class="empty">맞는 질문이 없어요. “확인 후 다시 안내드리겠습니다”로 답하고 팀장님께 확인해 주세요.</p>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>이렇게 말하지 않아요</h2>
+<div class="dont"><div><s>“무료상담은 안 됩니다.” (거절만 하고 끝내기)</s><p>“무료진학상담은 운영하지 않지만, 대신 담당 컨설턴트와 30분 상담이 먼저 진행돼요.”</p></div><div><s>“무료로 30분 상담해 드려요.”</s><p>“컨설팅을 진행하시면 첫 단계로 30분 상담이 진행돼요. 원하지 않으시면 취소하실 수 있어요.”</p></div><div><s>“학생부 보내주세요.”</s><p>“학생부 없이 진행돼요.”</p></div><div><s>“합격 보장”, “무조건 붙어요”</s><p>“학생 상황에 맞는 방향을 함께 잡아드려요.”</p></div><div><s>“정책 때문에 어쩔 수 없어요.”</s><p>“교육부 정책에 따라 현재는 운영되지 않고 있습니다. 양해 부탁드립니다.”</p></div></div>
+<div class="open"><b>아직 확인 중인 내용</b><ul><li>결제가 30분 상담 전에 이루어지는지, 취소 시 환불 처리</li><li>30분 상담 방식(전화·화상)과 컨설턴트 배치까지 걸리는 기간</li></ul>고객이 물으면 추측하지 말고 “확인 후 다시 안내드리겠습니다”로 답해 주세요.</div>
+</div></div>
+</section>
+<section class="panel" id="video" data-tab>
+<div class="band"><div class="wrap">
+<h2>화상입시컨설팅<span class="tag">1시간 단품 · 바로 성적 데이터 입력</span></h2>
+<p class="lead">꼭 전할 4가지</p>
+<div class="facts"><div><b>무료상담은 없어요</b><p>무료상담 없이 바로 성적 데이터를 넣고 진행하는 1시간 단품 상담입니다.</p></div><div><b>성적 3가지로 예측</b><p>모의고사, 내신성적, 수능성적을 입력하면 수시·정시 합격 가능성을 예측합니다.</p></div><div><b>리포트 + 60분 화상</b><p>합격예측 리포트를 만들고, 1:1 60분 화상 상담에서 해석과 지원 전략을 드립니다.</p></div><div><b>단발성 1회, 온라인</b><p>집에서 화상으로 받는 1회 상품입니다. 장기 관리는 상상진학컨설팅입니다.</p></div></div>
+<ol class="flow"><li>상품 신청<small>고객</small></li><li>컨설턴트 배정<small>CX 접수 후</small></li><li>성적 입력 + 목표대학 선택<small>수능 · 모의고사 · 내신</small></li><li>수시·정시 합격 예측<small>합격예측 리포트</small></li><li>1:1 60분 화상 상담<small>해석 · 지원 전략</small></li><li>리포트 확인<small>상향·적정·안정 전략, 로드맵</small></li></ol>
+</div></div>
+<div class="band soft"><div class="wrap">
+<h2>상담 멘트, 순서대로</h2><p class="lead">빨간 글자는 꼭 들어가야 하는 말입니다.</p>
+<ol class="steps"><li class="step"><span class="n">1</span><div><h3>상황 확인</h3><q>“학생이 몇 학년이고, 이번 입시는 수시와 정시 중 어디를 준비하고 계세요?”</q><p class="tip">고3·N수생은 정시 원서 일정, 고1·고2는 점검 목적인지 확인해요.</p></div><button type="button" class="cp" data-t="학생이 몇 학년이고, 이번 입시는 수시와 정시 중 어디를 준비하고 계세요?">복사</button></li><li class="step"><span class="n">2</span><div><h3>무료상담 없음 안내</h3><q>“화상입시컨설팅은 <mark>무료상담 없이, 바로 학생 성적 데이터를 넣고 1시간 단품 상담</mark>으로 진행하는 상품이에요.”</q></div><button type="button" class="cp" data-t="화상입시컨설팅은 무료상담 없이, 바로 학생 성적 데이터를 넣고 1시간 단품 상담으로 진행하는 상품이에요.">복사</button></li><li class="step"><span class="n">3</span><div><h3>진행 방식</h3><q>“신청하시면 컨설턴트가 배정되고, <mark>수능 성적·모의고사·내신 성적을 입력</mark>하고 목표대학을 선택하시면 돼요. 이 데이터로 <mark>수시·정시 합격 가능성을 예측</mark>하고, 1:1 60분 화상 상담에서 결과를 해석해 지원 전략을 잡아드려요.”</q></div><button type="button" class="cp" data-t="신청하시면 컨설턴트가 배정되고, 수능 성적·모의고사·내신 성적을 입력하고 목표대학을 선택하시면 돼요. 이 데이터로 수시·정시 합격 가능성을 예측하고, 1:1 60분 화상 상담에서 결과를 해석해 지원 전략을 잡아드려요.">복사</button></li><li class="step"><span class="n">4</span><div><h3>상담 후 남는 것</h3><q>“상담이 끝나면 <mark>상향·적정·안정 지원 전략, 맞춤형 목표대학 목록, 합격자 통계 비교, 입시 로드맵</mark>이 담긴 리포트가 남아요.”</q><p class="tip">같은 60분이라도 리포트라는 문서가 남는다는 점을 강조해요.</p></div><button type="button" class="cp" data-t="상담이 끝나면 상향·적정·안정 지원 전략, 맞춤형 목표대학 목록, 합격자 통계 비교, 입시 로드맵이 담긴 리포트가 남아요.">복사</button></li><li class="step"><span class="n">5</span><div><h3>안심 포인트</h3><q>“온라인 화상이라 <mark>지방에서도 집에서</mark> 받으실 수 있어요.”</q></div><button type="button" class="cp" data-t="온라인 화상이라 지방에서도 집에서 받으실 수 있어요.">복사</button></li><li class="step"><span class="n">6</span><div><h3>시기 강조 (정시)</h3><q>“정시 원서접수가 <mark>1월 4일(월)~7일(목)</mark> 중 대학별 3일 이상 진행돼요. 원서 전에 전략을 받으시려면 지금 신청하시는 게 좋아요.”</q></div><button type="button" class="cp" data-t="정시 원서접수가 1월 4일(월)~7일(목) 중 대학별 3일 이상 진행돼요. 원서 전에 전략을 받으시려면 지금 신청하시는 게 좋아요.">복사</button></li><li class="step"><span class="n">7</span><div><h3>다음 단계 확인</h3><q>“바로 신청 도와드릴까요?”</q><p class="tip">장기 관리를 원하시면 상상진학컨설팅 탭으로 넘어가요.</p></div><button type="button" class="cp" data-t="바로 신청 도와드릴까요?">복사</button></li></ol>
+</div></div>
+<div class="band"><div class="wrap">
+<div class="row"><div><h2>채팅·문자 답변</h2><p class="lead" style="margin:0">그대로 복사해서 붙여 넣으세요.</p></div><button type="button" class="cp" data-t="안녕하세요, 상상코칭 고객소통센터입니다.
+화상입시컨설팅은 무료상담 없이, 바로 학생 성적 데이터를 넣고 진행하는 1시간 단품 상담입니다.
+
+신청하시면 컨설턴트가 배정되고, 수능 성적·모의고사·내신 성적을 입력하고 목표대학을 선택해 주시면 됩니다. 이 데이터로 수시·정시 합격 가능성을 예측하고, 1:1 60분 화상 상담에서 결과를 해석해 지원 전략을 잡아드립니다.
+
+상담 후에는 상향·적정·안정 지원 전략, 맞춤형 목표대학 목록, 합격자 통계 비교, 입시 로드맵이 담긴 리포트를 받아보실 수 있습니다.
+온라인 화상으로 진행되어 지방에서도 집에서 받으실 수 있습니다.
+
+궁금한 점이 있으시면 고객소통센터 1899-2277(평일 9:30~18:00, 점심 12:00~13:00)로 연락 주세요.">답변 복사</button></div>
+<div class="chat">안녕하세요, 상상코칭 고객소통센터입니다.
+화상입시컨설팅은 무료상담 없이, 바로 학생 성적 데이터를 넣고 진행하는 1시간 단품 상담입니다.
+
+신청하시면 컨설턴트가 배정되고, 수능 성적·모의고사·내신 성적을 입력하고 목표대학을 선택해 주시면 됩니다. 이 데이터로 수시·정시 합격 가능성을 예측하고, 1:1 60분 화상 상담에서 결과를 해석해 지원 전략을 잡아드립니다.
+
+상담 후에는 상향·적정·안정 지원 전략, 맞춤형 목표대학 목록, 합격자 통계 비교, 입시 로드맵이 담긴 리포트를 받아보실 수 있습니다.
+온라인 화상으로 진행되어 지방에서도 집에서 받으실 수 있습니다.
+
+궁금한 점이 있으시면 고객소통센터 1899-2277(평일 9:30~18:00, 점심 12:00~13:00)로 연락 주세요.</div>
+</div></div>
+<div class="band soft"><div class="wrap">
+<div class="row"><div><h2>질문별 바로 답변</h2><p class="lead" style="margin:0">고객 질문의 단어로 찾아보세요.</p></div><input type="search" class="q" id="q-video" placeholder="예: 금액, 취소, 성적" aria-label="화상입시컨설팅 질문 검색"></div>
+<div class="faq"><details data-k="무료로 먼저 상담 받아볼 수 있나요?화상입시컨설팅은 무료상담 없이, 바로 성적 데이터를 넣고 진행하는 1시간 단품 상담이에요."><summary>무료로 먼저 상담 받아볼 수 있나요?</summary><div class="a"><p>화상입시컨설팅은 무료상담 없이, 바로 성적 데이터를 넣고 진행하는 1시간 단품 상담이에요.</p><button type="button" class="cp" data-t="화상입시컨설팅은 무료상담 없이, 바로 성적 데이터를 넣고 진행하는 1시간 단품 상담이에요.">답변 복사</button></div></details><details data-k="어떤 자료가 필요해요? (성적)수능 성적, 모의고사 성적, 내신 성적을 입력하고 목표대학을 선택해 주시면 돼요."><summary>어떤 자료가 필요해요? (성적)</summary><div class="a"><p>수능 성적, 모의고사 성적, 내신 성적을 입력하고 목표대학을 선택해 주시면 돼요.</p><button type="button" class="cp" data-t="수능 성적, 모의고사 성적, 내신 성적을 입력하고 목표대학을 선택해 주시면 돼요.">답변 복사</button></div></details><details data-k="수시도 되나요? 정시만 되나요?수시와 정시 모두 성적 데이터를 바탕으로 합격 가능성을 예측해 드려요."><summary>수시도 되나요? 정시만 되나요?</summary><div class="a"><p>수시와 정시 모두 성적 데이터를 바탕으로 합격 가능성을 예측해 드려요.</p><button type="button" class="cp" data-t="수시와 정시 모두 성적 데이터를 바탕으로 합격 가능성을 예측해 드려요.">답변 복사</button></div></details><details data-k="1시간이면 충분한가요?입력하신 성적으로 리포트를 먼저 만들고, 60분은 그 결과를 해석하고 지원 전략을 잡는 데 집중해요."><summary>1시간이면 충분한가요?</summary><div class="a"><p>입력하신 성적으로 리포트를 먼저 만들고, 60분은 그 결과를 해석하고 지원 전략을 잡는 데 집중해요.</p><button type="button" class="cp" data-t="입력하신 성적으로 리포트를 먼저 만들고, 60분은 그 결과를 해석하고 지원 전략을 잡는 데 집중해요.">답변 복사</button></div></details><details data-k="상담 끝나면 뭐가 남나요? (리포트)상향·적정·안정 지원 전략, 맞춤형 목표대학 목록, 합격자 통계 비교, 입시 로드맵이 담긴 리포트가 남아요."><summary>상담 끝나면 뭐가 남나요? (리포트)</summary><div class="a"><p>상향·적정·안정 지원 전략, 맞춤형 목표대학 목록, 합격자 통계 비교, 입시 로드맵이 담긴 리포트가 남아요.</p><button type="button" class="cp" data-t="상향·적정·안정 지원 전략, 맞춤형 목표대학 목록, 합격자 통계 비교, 입시 로드맵이 담긴 리포트가 남아요.">답변 복사</button></div></details><details data-k="지방에 사는데 가능한가요?온라인 화상으로 진행해서 어디서든 집에서 받으실 수 있어요."><summary>지방에 사는데 가능한가요?</summary><div class="a"><p>온라인 화상으로 진행해서 어디서든 집에서 받으실 수 있어요.</p><button type="button" class="cp" data-t="온라인 화상으로 진행해서 어디서든 집에서 받으실 수 있어요.">답변 복사</button></div></details><details data-k="누가 들을 수 있나요? (학년)고1~고3, N수생 모두 가능해요."><summary>누가 들을 수 있나요? (학년)</summary><div class="a"><p>고1~고3, N수생 모두 가능해요.</p><button type="button" class="cp" data-t="고1~고3, N수생 모두 가능해요.">답변 복사</button></div></details><details data-k="계속 관리받고 싶은데요?화상입시컨설팅은 1회 단품이에요. 꾸준한 관리를 원하시면 상상진학컨설팅을 안내해 드릴게요."><summary>계속 관리받고 싶은데요?</summary><div class="a"><p>화상입시컨설팅은 1회 단품이에요. 꾸준한 관리를 원하시면 상상진학컨설팅을 안내해 드릴게요.</p><button type="button" class="cp" data-t="화상입시컨설팅은 1회 단품이에요. 꾸준한 관리를 원하시면 상상진학컨설팅을 안내해 드릴게요.">답변 복사</button></div></details><details data-k="서류(자소서 등)도 봐주시나요?화상입시컨설팅은 성적 기반 예측과 지원 전략 상담이에요. 서류 대행은 포함되지 않아요."><summary>서류(자소서 등)도 봐주시나요?</summary><div class="a"><p>화상입시컨설팅은 성적 기반 예측과 지원 전략 상담이에요. 서류 대행은 포함되지 않아요.</p><button type="button" class="cp" data-t="화상입시컨설팅은 성적 기반 예측과 지원 전략 상담이에요. 서류 대행은 포함되지 않아요.">답변 복사</button></div></details><details data-k="합격할 수 있을까요?성적 데이터로 합격 가능성을 예측하고 지원 전략을 잡아드려요. (합격을 보장하지는 않아요)"><summary>합격할 수 있을까요?</summary><div class="a"><p>성적 데이터로 합격 가능성을 예측하고 지원 전략을 잡아드려요. (합격을 보장하지는 않아요)</p><button type="button" class="cp" data-t="성적 데이터로 합격 가능성을 예측하고 지원 전략을 잡아드려요.">답변 복사</button></div></details><details data-k="금액이 얼마예요?확인 후 다시 안내드리겠습니다. (금액 확정 전까지 추측해서 답하지 않아요)"><summary>금액이 얼마예요?</summary><div class="a"><p>확인 후 다시 안내드리겠습니다. (금액 확정 전까지 추측해서 답하지 않아요)</p><button type="button" class="cp" data-t="확인 후 다시 안내드리겠습니다.">답변 복사</button></div></details></div>
+<p class="empty">맞는 질문이 없어요. “확인 후 다시 안내드리겠습니다”로 답하고 팀장님께 확인해 주세요.</p>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>이렇게 말하지 않아요</h2>
+<div class="dont"><div><s>“무료로 먼저 상담해 드릴게요.”</s><p>“무료상담 없이 바로 성적 데이터를 넣고 1시간 단품 상담으로 진행돼요.”</p></div><div><s>“합격 확정이에요”, “합격 보장”</s><p>“성적 데이터로 합격 가능성을 예측해 드려요.”</p></div><div><s>“몇 달 계속 관리해 드려요.”</s><p>“1회 단품이에요. 꾸준한 관리는 상상진학컨설팅으로 안내드릴게요.”</p></div><div><s>“서류도 써드려요.”</s><p>“성적 기반 예측과 지원 전략 상담이에요.”</p></div><div><s>“30분 상담 먼저 받고 결정하세요.” (진학컨설팅과 혼동)</s><p>“화상입시는 바로 성적을 넣고 60분 상담으로 진행돼요.”</p></div></div>
+<div class="open"><b>아직 확인 중인 내용</b><ul><li>화상입시컨설팅 금액</li><li>성적 입력 방법(고객이 직접 입력하는지)과 신청 후 상담까지 걸리는 기간</li><li>신청 후 취소·환불 기준</li><li>모의고사는 몇 회분까지 입력하는지</li></ul>고객이 물으면 추측하지 말고 “확인 후 다시 안내드리겠습니다”로 답해 주세요.</div>
+</div></div>
+</section>
+<footer class="band">CX 진학상품 문의 응대 카드 · 2026년 12월 기준</footer>
+<script>
+{
+const tabs=[...document.querySelectorAll('[data-tab]')],links=[...document.querySelectorAll('nav a')];
+const show=()=>{const id=(location.hash||'#compare').slice(1);const ok=tabs.some(t=>t.id===id)?id:'compare';tabs.forEach(t=>t.hidden=t.id!==ok);links.forEach(a=>a.setAttribute('aria-selected',a.getAttribute('href')==='#'+ok));};
+addEventListener('hashchange',()=>{show();scrollTo(0,document.querySelector('nav').offsetTop)});show();
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const l=b.textContent;try{await navigator.clipboard.writeText(b.dataset.t);b.textContent='복사됨';b.classList.add('done')}catch(x){b.textContent='직접 선택해 복사해 주세요'}setTimeout(()=>{b.textContent=l;b.classList.remove('done')},1500)});
+document.querySelectorAll('.q').forEach(q=>q.addEventListener('input',()=>{const box=q.closest('.wrap'),v=q.value.trim();let n=0;box.querySelectorAll('details').forEach(d=>{const ok=!v||d.dataset.k.includes(v);d.hidden=!ok;if(ok)n++;d.open=v.length>1&&ok});box.querySelector('.empty').style.display=n?'none':'block'}));
+}
+</script></body></html>
