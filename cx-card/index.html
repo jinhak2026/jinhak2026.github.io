@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료상담 문의 응대 카드</title>
+<meta name="claude:search" content="고객센터 상담사가 무료진학상담 문의를 받을 때 옆에 띄워 두고 보는 응대 카드입니다. 단계별 전화 멘트, 복사 버튼이 있는 채팅 답변, 자주 나오는 질문 검색, 쓰지 않는 표현을 한 화면에 담았습니다. 파란색과 흰색의 콜센터 스크립트, 상담 매뉴얼 형태입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1628);--soft:light-dark(#F3F7FD,#11233f);--ink:light-dark(#0B1F3F,#e8eef8);--sub:light-dark(#4a5b78,#a9b8d1);--blue:light-dark(#1F5FD6,#6d9bff);--navy:#0B1F3F;--line:light-dark(#d6e1f3,#24395c);--red:light-dark(#d62839,#ff6b78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--navy);color:#fff}
+header h1{font-size:clamp(28px,4.4vw,46px);line-height:1.12;margin:0 0 12px;font-weight:800}
+header p{margin:0;color:#c9d7f2;max-width:62ch}
+.tel{display:inline-block;margin-top:18px;background:#fff;color:var(--navy);border-radius:10px;padding:8px 14px;font-weight:700}
+.tel span{font-weight:400;color:#4a5b78;margin-left:6px;font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav a{color:var(--blue);text-decoration:none;font-weight:500;padding:8px 12px;border-radius:999px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:0 0 6px}
+.lead{color:var(--sub);margin:0 0 22px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.facts div{background:var(--bg);padding:18px}
+.facts b{display:block;font-size:19px;color:var(--blue);margin-bottom:4px}
+.facts p{margin:0;color:var(--sub);font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none;counter-reset:f}
+.flow li{flex:1 1 140px;background:var(--soft);border-radius:10px;padding:12px 14px;font-weight:500;position:relative}
+.flow li.cx{background:var(--blue);color:#fff}
+.flow small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.soft{background:var(--soft)}
+.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.n{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.step h3{margin:0 0 4px;font-size:17px}
+.step q{display:block;quotes:none;font-size:17px;line-height:1.65}
+.step .tip{margin:6px 0 0;font-size:14px;color:var(--sub)}
+mark{background:none;color:var(--red);font-weight:700}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);font-weight:500;cursor:pointer;white-space:nowrap}
+button:hover{background:var(--soft)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.done{background:var(--blue);color:#fff}
+.chat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;white-space:pre-line;font-size:16px}
+.row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+input{font:inherit;font-size:16px;width:100%;max-width:420px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:14px 4px;font-weight:500;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:'+';color:var(--blue);font-weight:700}
+.faq details[open] summary::after{content:'−'}
+.faq .a{padding:0 4px 16px;display:flex;gap:12px;align-items:start;justify-content:space-between;flex-wrap:wrap}
+.faq .a p{margin:0;flex:1 1 300px}
+.empty{color:var(--sub);padding:14px 4px;display:none}
+.dont{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.dont div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.dont s{color:var(--red);text-decoration-thickness:2px;display:block;margin-bottom:6px}
+.dont p{margin:0}
+.dont p::before{content:'대신 → ';color:var(--blue);font-weight:700}
+.open{margin-top:22px;padding:16px;border-radius:14px;border:1px dashed var(--line);color:var(--sub);font-size:15px}
+.open b{color:var(--ink)}
+footer{color:var(--sub);font-size:14px;text-align:center}
+@media(max-width:600px){.step{grid-template-columns:32px minmax(0,1fr)}.n{width:32px;height:32px}.step button{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>무료상담 문의엔<br>“30분 상담”으로 안내해 주세요</h1>
+<p>무료진학상담은 교육부 정책에 따라 운영하지 않습니다. 거절로 끝내지 말고, 유료 컨설팅을 시작하면 담당 컨설턴트와 먼저 진행하는 30분 상담으로 연결합니다.</p>
+<div class="tel">고객소통센터 1899-2277<span>평일 9:30~18:00 · 점심 12:00~13:00</span></div>
+</div></header>
+
+<nav><div class="scroll"><a href="#key">핵심 4가지</a><a href="#call">전화 멘트</a><a href="#chat">채팅 답변</a><a href="#faq">질문별 답변</a><a href="#dont">쓰지 않는 표현</a></div></nav>
+
+<section class="band" id="key"><div class="wrap">
+<h2>고객에게 꼭 전할 4가지</h2>
+<p class="lead">이 네 가지만 빠짐없이 말하면 됩니다.</p>
+<div class="facts">
+<div><b>무료상담은 없어요</b><p>예전에 진행하던 무료진학상담은 교육부 정책에 따라 현재 운영되지 않습니다.</p></div>
+<div><b>30분 상담이 먼저</b><p>유료 컨설팅을 진행하면 담당 컨설턴트가 배치되고, 30분 상담부터 시작합니다.</p></div>
+<div><b>학생부는 안 받아요</b><p>학생부 없이 컨설팅이 진행됩니다.</p></div>
+<div><b>원하지 않으면 취소</b><p>30분 상담 후 원하지 않으시면 취소할 수 있습니다.</p></div>
+</div>
+<ol class="flow">
+<li class="cx">문의 접수<small>CX</small></li>
+<li class="cx">정책 안내 + 30분 상담 소개<small>CX</small></li>
+<li class="cx">컨설팅 접수<small>CX</small></li>
+<li>담당 컨설턴트 배치<small>컨설팅팀</small></li>
+<li>30분 상담<small>상황 파악 · 방향 · 운영방식 · 금액</small></li>
+<li>유료 회차 컨설팅<small>원하지 않으면 그 전에 취소</small></li>
+</ol>
+</div></section>
+
+<section class="band soft" id="call"><div class="wrap">
+<h2>전화 멘트, 순서대로 읽으면 됩니다</h2>
+<p class="lead">빨간 글자가 꼭 들어가야 하는 말입니다.</p>
+<ol class="steps" id="steps"></ol>
+</div></section>
+
+<section class="band" id="chat"><div class="wrap">
+<div class="row"><div><h2>채팅·문자 답변</h2><p class="lead" style="margin:0">그대로 복사해서 붙여 넣으세요.</p></div><button id="copyChat" type="button">답변 복사</button></div>
+<div class="chat" id="chatText">안녕하세요, 상상코칭 고객소통센터입니다.
+예전에 진행하던 무료진학상담은 교육부 정책에 따라 현재는 운영되지 않고 있습니다. 양해 부탁드립니다.
+
+대신 유료 컨설팅을 진행하시면 담당 컨설턴트가 배치되고, 첫 단계로 담당 컨설턴트와 30분 상담을 진행합니다.
+30분 상담에서는 학생 상황을 파악하고, 학생 상황에 맞는 컨설팅 방향, 수업 운영 방식(예: 주 1회·월 4회·각 1시간, 또는 월 2회·각 2시간), 금액을 안내해 드립니다.
+
+컨설팅은 학생부 없이 진행되며, 30분 상담 후 원하지 않으시면 취소하실 수 있습니다.
+
+진행을 원하시거나 궁금한 점이 있으시면 고객소통센터 1899-2277(평일 9:30~18:00, 점심 12:00~13:00)로 연락 주세요.</div>
+</div></section>
+
+<section class="band soft" id="faq"><div class="wrap">
+<div class="row"><div><h2>질문별 바로 답변</h2><p class="lead" style="margin:0">고객 질문의 단어로 찾아보세요.</p></div><input id="q" type="search" placeholder="예: 학생부, 취소, 금액" aria-label="질문 검색"></div>
+<div class="faq" id="faqList"></div>
+<p class="empty" id="empty">맞는 질문이 없어요. “확인 후 다시 안내드리겠습니다”로 답하고 팀장님께 확인해 주세요.</p>
+</div></section>
+
+<section class="band" id="dont"><div class="wrap">
+<h2>이렇게 말하지 않아요</h2>
+<p class="lead">30분 상담은 “무료 상담”이 아니라 컨설팅의 첫 단계입니다.</p>
+<div class="dont" id="dontList"></div>
+<div class="open"><b>아직 확인 중인 내용</b> · 결제가 30분 상담 전에 이루어지는지와 취소 시 환불 처리, 30분 상담 방식(전화·화상)과 컨설턴트 배치까지 걸리는 기간. 고객이 물으면 추측하지 말고 “확인 후 다시 안내드리겠습니다”로 답해 주세요.</div>
+</div></section>
+
+<footer class="band">상상진학컨설팅 CX 응대 가이드 · 2026년 12월 기준</footer>
+
+<script>
+{
+const steps=[
+['공감과 확인','“네, 어머님(아버님). 아이 진학 방향 때문에 상담 먼저 받아보고 싶으신 거죠? 충분히 그러실 수 있어요.”',''],
+['정책 안내','“예전에 진행하던 <mark>무료진학상담은 교육부 정책에 따라 현재는 운영되지 않고 있습니다.</mark> 양해 부탁드립니다.”','“안 됩니다”로 끝내지 말고 바로 3번으로 넘어가요.'],
+['30분 상담 소개','“대신 유료 컨설팅을 진행하시면 학생을 맡을 담당 컨설턴트가 배치되고, <mark>먼저 30분 상담</mark>을 진행합니다. 이 시간에 학생 상황을 파악하고, 상황에 맞는 컨설팅 방향, 수업 운영 방식, 금액까지 안내해 드려요.”',''],
+['수업 방식 (물으시면)','“보통 <mark>주 1회씩 월 4회 각 1시간</mark>, 또는 <mark>월 2회 각 2시간</mark> 방식으로 진행돼요. 정확한 방식은 30분 상담에서 학생에게 맞게 안내해 드립니다.”','금액은 30분 상담에서 컨설턴트가 안내한다고 전해요.'],
+['안심 포인트','“컨설팅은 <mark>학생부를 따로 받지 않고</mark>, 학생부 없이 진행됩니다. 그리고 30분 상담을 받아보시고 <mark>원하지 않으시면 취소</mark>하실 수 있어요.”','망설이는 고객에게 가장 효과적인 한마디예요.'],
+['다음 단계 확인','“진행을 원하시면 바로 접수 도와드릴까요?”','']
+];
+const faqs=[
+['결제 전에 상담만 먼저 받을 수는 없나요?','무료진학상담은 교육부 정책으로 운영하지 않아요. 대신 컨설팅을 진행하시면 담당 컨설턴트와 30분 상담이 가장 먼저 진행되고, 그때 원하지 않으시면 취소하실 수 있어요.'],
+['다른 곳은 무료상담 해주던데요?','저희는 교육부 정책에 맞춰 운영하고 있어요. 대신 컨설팅을 시작하시면 담당 컨설턴트와 30분 상담이 먼저 진행됩니다.'],
+['30분 상담에서는 뭘 하나요?','담당 컨설턴트가 학생 상황을 파악하고, 상황에 맞는 컨설팅 방향, 수업 운영 방식, 금액을 안내해 드려요.'],
+['30분 상담은 누구와 하나요?','앞으로 학생을 계속 맡을 담당 컨설턴트와 진행합니다.'],
+['학생부를 보내드려야 하나요?','학생부는 받지 않아요. 컨설팅은 학생부 없이 진행됩니다.'],
+['상담 받아보고 아니다 싶으면요? (취소)','30분 상담 후 원하지 않으시면 취소하실 수 있어요.'],
+['수업은 어떻게 진행돼요? (횟수, 시간)','보통 주 1회씩 월 4회 각 1시간, 또는 월 2회 각 2시간이에요. 정확한 방식과 금액은 30분 상담에서 학생에게 맞게 안내해 드려요.'],
+['금액이 얼마예요?','금액은 30분 상담에서 담당 컨설턴트가 학생 상황과 수업 방식에 맞춰 안내해 드려요.'],
+['30분 상담 뒤에는 어떻게 되나요?','진행을 결정하시면 유료 회차 컨설팅이 본격적으로 시작됩니다.'],
+['합격할 수 있을까요?','담당 컨설턴트가 학생 상황에 맞는 방향을 함께 잡아드려요. (합격 가능성은 단정하지 않아요)']
+];
+const donts=[
+['“무료상담은 안 됩니다.” (거절만 하고 끝내기)','“무료진학상담은 운영하지 않지만, 대신 담당 컨설턴트와 30분 상담이 먼저 진행돼요.”'],
+['“무료로 30분 상담해 드려요.”','“컨설팅을 진행하시면 첫 단계로 30분 상담이 진행돼요. 원하지 않으시면 취소하실 수 있어요.”'],
+['“학생부 보내주세요.”','“학생부 없이 진행돼요.”'],
+['“합격 보장”, “무조건 붙어요”','“학생 상황에 맞는 방향을 함께 잡아드려요.”'],
+['“정책 때문에 어쩔 수 없어요.”','“교육부 정책에 따라 현재는 운영되지 않고 있습니다. 양해 부탁드립니다.”'],
+['다른 업체 무료상담과 비교·평가하기','“저희는 교육부 정책에 맞춰 운영하고 있어요.”']
+];
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+const copy=async(btn,text)=>{try{await navigator.clipboard.writeText(text);btn.textContent='복사됨';btn.classList.add('done');setTimeout(()=>{btn.textContent=btn.dataset.l;btn.classList.remove('done')},1500)}catch(e){btn.textContent='직접 선택해 복사해 주세요'}};
+const S=document.getElementById('steps');
+S.innerHTML=steps.map((s,i)=>`<li class="step"><span class="n">${i+1}</span><div><h3>${s[0]}</h3><q>${s[1]}</q>${s[2]?`<p class="tip">${s[2]}</p>`:''}</div><button type="button" data-i="${i}" data-l="복사">복사</button></li>`).join('');
+S.addEventListener('click',e=>{const b=e.target.closest('button');if(b)copy(b,plain(steps[b.dataset.i][1]).replace(/[“”]/g,''))});
+const cb=document.getElementById('copyChat');cb.dataset.l=cb.textContent;
+cb.addEventListener('click',()=>copy(cb,document.getElementById('chatText').textContent.trim()));
+const F=document.getElementById('faqList');
+F.innerHTML=faqs.map((f,i)=>`<details data-k="${(f[0]+f[1]).replace(/"/g,'')}"><summary>${f[0]}</summary><div class="a"><p>${f[1]}</p><button type="button" data-i="${i}" data-l="답변 복사">답변 복사</button></div></details>`).join('');
+F.addEventListener('click',e=>{const b=e.target.closest('button');if(b)copy(b,faqs[b.dataset.i][1].replace(/\s*\(.*\)$/,''))});
+const Q=document.getElementById('q'),E=document.getElementById('empty');
+Q.addEventListener('input',()=>{const v=Q.value.trim();let n=0;F.querySelectorAll('details').forEach(d=>{const ok=!v||d.dataset.k.includes(v);d.hidden=!ok;if(ok)n++;d.open=!!v&&ok&&v.length>1});E.style.display=n?'none':'block'});
+document.getElementById('dontList').innerHTML=donts.map(d=>`<div><s>${d[0]}</s><p>${d[1]}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
