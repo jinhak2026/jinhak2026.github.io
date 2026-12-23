@@ -32,6 +32,8 @@ input,select{font-size:16px;height:44px;border:1px solid transparent;border-radi
 select{appearance:none;padding-right:28px;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,var(--red) 50%),linear-gradient(-45deg,transparent 50%,var(--red) 50%);background-size:5px 5px;background-position:right 17px center,right 12px center;background-repeat:no-repeat}
 option{background:var(--card);color:var(--ink)}
 textarea{width:100%;min-height:150px;border:1px solid var(--rule);border-radius:12px;background:var(--field);padding:14px;font-size:16px;color:var(--ink)}
+.cb{position:relative}#univ{text-overflow:ellipsis}#ul{position:absolute;z-index:5;top:calc(100% + 6px);left:0;width:max(100%,250px);max-height:272px;overflow-y:auto;margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--rule);border-radius:12px;box-shadow:0 12px 32px -12px var(--shade)}
+#ul li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:0 10px;border-radius:8px;cursor:pointer;font-weight:500;white-space:nowrap}#ul li span{font-size:13px;font-weight:400;color:var(--sub)}#ul li[aria-selected=true],#ul li:hover{background:var(--tint)}#ul li.no{cursor:default;background:none;font-weight:400;font-size:14px;color:var(--sub)}
 input:hover,select:hover{border-color:var(--ring)}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 input[aria-invalid=true]{border-color:var(--red);color:var(--red)}
@@ -94,7 +96,7 @@ table{font-size:14px}td,th{padding-left:5px;padding-right:5px}th:first-child,td:
 <p id="svm" role="status"></p>
 <div class="bar"><button class="btn f" type="button" data-a="save">저장하기</button><button class="btn" type="button" data-a="load">불러오기</button></div></form></section>
 <section class="res" aria-label="결과">
-<div class="pick"><label>대학<select id="univ"></select></label><label>모집단위 (2026 기준)<select id="unit"></select></label><label id="typeL">수능 반영 유형<select id="type"></select></label></div>
+<div class="pick"><div class="cb"><label>대학<input id="univ" role="combobox" aria-expanded="false" aria-controls="ul" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="이름을 쓰세요"></label><ul id="ul" role="listbox" aria-label="대학 검색 결과" hidden></ul></div><label>모집단위 (2026 기준)<select id="unit"></select></label><label id="typeL">수능 반영 유형<select id="type"></select></label></div>
 <div id="out" aria-live="polite"></div>
 </section></div></header>
 <main>
@@ -535,7 +537,7 @@ function sheet(){const s=st.s,I=(id,l,v)=>`<label>${l}<input id="${id}" inputmod
  s.t.map((t,i)=>`<div class="row"><b>탐구 ${i+1}</b><div>${`<label class="w">과목<select id="y${i}">${[['사','사탐',0,9],['과','과탐',9,17]].map(([y,l,a,b])=>`<optgroup label="${l}"><option value="${y}"${t.y===y&&!t.c?' selected':''}>${l} (과목 미선택)</option>${SUB.slice(a,b).map(c=>`<option${t.c===c?' selected':''}>${c}</option>`).join('')}</optgroup>`).join('')}</select></label>`}${I('s'+i,'표준점수',t.s)}${I('p'+i,'백분위',t.p)}</div></div>`).join('')}
 
 const REGS=[...new Set(Object.values(REG))];
-function selects(){const u=U();$('univ').innerHTML=REGS.map(r=>`<optgroup label="${r}">${UNIV.filter(x=>REG[x.n]===r).map(x=>`<option${x===u?' selected':''} value="${x.n}">${x.n}${x.q==='w'?' (변환표 발표 전)':x.q==='n'?' (수식 미확인)':''}</option>`).join('')}</optgroup>`).join('');
+function selects(){const u=U();$('univ').value=u.n;
  const a=units(u);$('unit').innerHTML='<option value="">모집단위 선택 안 함</option>'+a.map(x=>`<option value="${esc(x.n)}"${x.n===st.n?' selected':''}>${esc(x.n)}${x.g?' ('+x.g+'군)':''}</option>`).join('');
  $('typeL').hidden=!u.y.length;$('type').innerHTML=(tyIdx()<0?'<option value="-1" selected>유형을 고르세요</option>':'')+u.y.map((y,i)=>`<option value="${i}"${i===tyIdx()?' selected':''}>${esc(y.n)}</option>`).join('')}
 const tyOf=(u,n)=>u.skip&&u.skip.test(n)?-2:pickType(u,n);
@@ -608,7 +610,23 @@ if(SAVE_URL){$('sv').hidden=false;
  $('sv').addEventListener('submit',e=>e.preventDefault());
  $('svp').addEventListener('keydown',e=>{if(e.key==='Enter')run('load')})}
 const setU=n=>{st.u=n;st.n='';st.ty=null;draw(1)};
-$('univ').onchange=e=>setU(e.target.value);
+// 대학 찾기: 이름, 줄임말, 초성으로 거른 뒤 목록에서 고른다
+{const I=$('univ'),B=$('ul'),AKA={서울대:'설대 서울대학교',연세대:'연대',고려대:'고대',성균관대:'성대 성균관',한양대:'한대',중앙대:'중대',한국외대:'외대 한국외국어대',서울시립대:'시립대 시대',이화여대:'이대 이화여자대',건국대:'건대',동국대:'동대',숙명여대:'숙대 숙명여자대',국민대:'국대',숭실대:'숭대',홍익대:'홍대','홍익대(세종)':'홍대세종',서울과기대:'과기대 서울과학기술대',성신여대:'성신여자대',덕성여대:'덕성여자대',동덕여대:'동덕여자대',서울여대:'서울여자대',한국항공대:'항공대','한양대(ERICA)':'에리카 한양대에리카 안산',한국공학대:'공학대 산기대 한국산업기술대',한경국립대:'한경대',차의과학대:'차의대 차의과대','단국대(죽전)':'단대','단국대(천안)':'단대천안','강원대(강릉·원주)':'강릉원주대 강릉대',한국교통대:'교통대',한국교원대:'교원대',한국기술교육대:'한기대 코리아텍',공주대:'국립공주대',한국해양대:'해양대',경상국립대:'경상대',경국대:'안동대 국립경국대',금오공대:'금오공과대',서울교대:'서울교육대',경인교대:'경인교육대 인천교대',춘천교대:'춘천교육대',청주교대:'청주교육대',공주교대:'공주교육대',대구교대:'대구교육대',부산교대:'부산교육대',진주교대:'진주교육대',전주교대:'전주교육대',광주교대:'광주교육대'};
+ const cho=x=>[...x].map(c=>{const k=c.charCodeAt(0)-44032;return k>=0&&k<11172?'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor(k/588)]:c}).join('');
+ const key=x=>x.replace(/[\s()·]/g,'').toUpperCase(),IX=UNIV.map(u=>({u,k:[u.n,...(AKA[u.n]||'').split(' ').filter(Boolean)].map(key)}));
+ let hit=[],at=-1;
+ const find=q=>{q=key(q).replace(/대학교?$|대학/,'대');if(!q)return[];const c=/^[ㄱ-ㅎ]+$/.test(q),r=IX.map(x=>{const k=c?[cho(x.k[0])]:x.k,p=k.map(v=>v.indexOf(q)).filter(v=>v>=0);return{u:x.u,p:p.length?Math.min(...p):-1}}).filter(x=>x.p>=0);
+  /* 한글을 쓰는 중에는 끝 글자에 받침이 덜 붙거나 더 붙으므로, 맞는 곳이 없으면 끝 글자를 뺀다 */
+  return r.length||c||q.length<2?r.sort((a,b)=>(a.p>0)-(b.p>0)).map(x=>x.u):find(q.slice(0,-1))};
+ const shut=()=>{B.hidden=true;hit=[];at=-1;I.setAttribute('aria-expanded',false);I.removeAttribute('aria-activedescendant')};
+ const mark=i=>{at=i;[...B.children].forEach((l,k)=>l.setAttribute('aria-selected',k===i));if(i>=0){I.setAttribute('aria-activedescendant','ul'+i);B.children[i].scrollIntoView({block:'nearest'})}};
+ const show=()=>{const q=I.value.trim();if(!q)return shut();hit=find(q);B.innerHTML=hit.map((u,i)=>`<li id="ul${i}" role="option" data-i="${i}">${u.n}<span>${u.q==='w'?'변환표 발표 전':u.q==='n'?'수식 미확인':REG[u.n]}</span></li>`).join('')||'<li class="no">맞는 대학이 없습니다</li>';B.hidden=false;B.scrollTop=0;I.setAttribute('aria-expanded',true);if(hit.length)mark(0)};
+ const pick=u=>{shut();if(u.n===st.u)I.value=u.n;else setU(u.n)};
+ I.addEventListener('focus',()=>I.select());I.addEventListener('input',show);
+ I.addEventListener('blur',()=>{shut();I.value=st.u});
+ I.addEventListener('keydown',e=>{if(e.isComposing)return;if((e.key==='ArrowDown'||e.key==='ArrowUp')&&hit.length){e.preventDefault();mark((at+(e.key==='ArrowDown'?1:-1)+hit.length)%hit.length)}else if(e.key==='Enter'&&hit[at]){e.preventDefault();pick(hit[at])}else if(e.key==='Escape'){shut();I.value=st.u;I.select()}});
+ B.addEventListener('mousedown',e=>e.preventDefault());
+ B.addEventListener('click',e=>{const l=e.target.closest('[data-i]');if(l){pick(hit[l.dataset.i]);I.blur()}})}
 $('unit').onchange=e=>{st.n=e.target.value;st.ty=null;draw(1)};
 $('type').onchange=e=>{st.ty=+e.target.value;draw(1)};
 $('plot').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b){setU(b.dataset.u);document.querySelector(`[data-u="${st.u}"]`).focus()}});
