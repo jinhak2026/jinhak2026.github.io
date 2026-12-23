@@ -71,17 +71,17 @@ dl{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:0 0 12px;font-si
 .tr i.d{background:var(--ink)}
 .tr u{position:absolute;top:0;bottom:0;width:1px;background:var(--red)}
 .ax{font-size:13px;color:var(--sub)}.ax div{position:relative;height:24px}.ax div span{position:absolute;white-space:nowrap;transform:translateX(-50%)}.ax>span:last-child{text-align:right;padding-right:12px;white-space:nowrap}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th{font-size:13px;color:var(--sub);font-weight:400;text-align:right;padding:14px 12px 10px}td{padding:6px 12px;border-top:1px solid var(--rule);text-align:right}th:first-child,td:first-child{text-align:left;padding-left:20px}th:last-child,td:last-child{padding-right:20px}
+.ax>.hd{line-height:1.25;white-space:normal!important}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th{font-size:13px;color:var(--sub);font-weight:400;text-align:right;padding:14px 12px 10px}td{padding:6px 12px;border-top:1px solid var(--rule);text-align:right}th:first-child,td:first-child{text-align:left;padding-left:20px}th:last-child,td:last-child{padding-right:20px}
 #list td:not(:first-child),thead th{white-space:nowrap}.omr>.bar :is(input,select){background-color:var(--card)}
 .lt td{padding-top:2px;padding-bottom:2px}.lt td button{min-height:38px}.lt th{padding-top:11px;padding-bottom:8px}
 #srcs td{padding-top:14px;padding-bottom:14px;vertical-align:top}
 td button{border:0;background:none;padding:0;min-height:40px;text-align:left;cursor:pointer;font-weight:500}td button:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
-tr.on td{background:var(--tint)}.up{font-weight:600}.dn{color:var(--red);font-weight:500}
+tr.on td{background:var(--tint)}.lvc small{display:inline-block;min-width:40px;font-size:13px;color:var(--sub)}.up{font-weight:600}.dn{color:var(--red);font-weight:500}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:18px 0}
 summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";width:7px;height:7px;border:solid var(--red);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 0 0 10px}details[open] summary::after{transform:rotate(225deg);margin-top:4px}
 a{color:var(--red);text-underline-offset:3px}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.lt :is(th,td):nth-child(4):not(:last-child){display:none}.band{padding-left:16px;padding-right:16px}.tr i{width:calc(var(--z)*.6);height:calc(var(--z)*.6)}.row{grid-template-columns:minmax(0,1fr)}.row>b{padding:12px 14px 0}.row>div{padding:6px 14px 14px}.row>div:has(.gr){padding:4px 8px 10px}.gr span{width:32px;height:32px}.res{padding:18px 16px}select{padding-left:10px}
+@media(max-width:600px){.lvc{line-height:1.25}.lvc small{display:block;min-width:0;font-size:12px}.lt :is(th,td):nth-child(4):not(:last-child){display:none}.band{padding-left:16px;padding-right:16px}.tr i{width:calc(var(--z)*.6);height:calc(var(--z)*.6)}.row{grid-template-columns:minmax(0,1fr)}.row>b{padding:12px 14px 0}.row>div{padding:6px 14px 14px}.row>div:has(.gr){padding:4px 8px 10px}.gr span{width:32px;height:32px}.res{padding:18px 16px}select{padding-left:10px}
 table{font-size:14px}td,th{padding-left:5px;padding-right:5px}th:first-child,td:first-child{padding-left:14px}th:last-child,td:last-child{padding-right:14px}.u,.ax{grid-template-columns:82px minmax(0,1fr) 58px;gap:10px}.u{font-size:14px}.u>span:first-child{padding-left:6px;white-space:normal;word-break:keep-all;line-height:1.25}.u em,.ax>span:last-child{padding-right:6px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -101,12 +101,12 @@ table{font-size:14px}td,th{padding-left:5px;padding-right:5px}th:first-child,td:
 </section></div></header>
 <main>
 <section class="band"><h2>대학별 지난해 합격선과 내 위치</h2>
-<p class="sub">2026학년도 70%⁠컷의 국⁠·⁠수⁠·⁠탐 평균 백분위입니다. 원이 클수록 그 점수대에 모집단위가 많습니다. <span id="lo">70</span> 아래는 왼쪽 끝에 모았습니다.</p><div class="key"><span><span class="dot"></span>회원 점수가 닿는 곳</span><span><span class="dot o"></span>회원보다 높은 곳</span><span>세로선은 회원의 평균 백분위</span></div>
+<p class="sub">2026학년도 70%⁠컷의 국⁠·⁠수⁠·⁠탐 평균 백분위입니다. 원이 클수록 그 점수대에 모집단위가 많습니다. <span id="lo">70</span> 아래는 왼쪽 끝에 모았습니다.</p><div class="key"><span><span class="dot"></span>지난해 합격선 이상</span><span><span class="dot o"></span>지난해 합격선 미만</span><span>세로선은 회원의 평균 백분위</span></div>
 <div class="seg" id="rg" role="group" aria-label="지역 선택"></div>
-<div class="strip"><div class="ax"><span></span><div id="ax"></div><span style="text-align:right">닿는 곳</span></div><div id="plot"></div></div></section>
+<div class="strip"><div class="ax"><span></span><div id="ax"></div><span class="hd">합격선 이상</span></div><div id="plot"></div></div></section>
 <section class="band omr"><h2 id="lh"></h2><p class="sub" id="ln"></p>
-<div class="bar"><label class="w">모집단위 찾기<input id="q" placeholder="예: 경영, 간호"></label><label>군<select id="gun"><option value="">전체</option><option>가</option><option>나</option><option>다</option></select></label><label>범위<select id="rng"><option value="">전체</option><option value="near">±3 이내</option><option value="ok">70%⁠컷 이상만</option></select></label></div>
-<div class="sheet scroll"><table class="lt"><thead><tr><th>모집단위</th><th>군</th><th>70%⁠컷</th><th>50%⁠컷</th><th>차이</th><th>변환점수</th></tr></thead><tbody id="list"></tbody></table></div></section>
+<div class="bar"><label class="w">모집단위 찾기<input id="q" placeholder="예: 경영, 간호"></label><label>군<select id="gun"><option value="">전체</option><option>가</option><option>나</option><option>다</option></select></label><label>지원 수준<select id="rng"><option value="">전체</option><option>하향</option><option>안정</option><option>적정</option><option>소신</option><option>상향</option></select></label></div>
+<div class="sheet scroll"><table class="lt"><thead><tr><th>모집단위</th><th>군</th><th>70%⁠컷</th><th>50%⁠컷</th><th>지원 수준</th><th>변환점수</th></tr></thead><tbody id="list"></tbody></table></div></section>
 <section class="band"><h2>배치표로 확인하기</h2>
 <p class="sub">기준으로 쓸 배치표를 고르면 위 결과에도 함께 표시됩니다.</p>
 <div class="seg" id="seg" role="group" aria-label="배치표 선택"></div>
@@ -121,7 +121,7 @@ table{font-size:14px}td,th{padding-left:5px;padding-right:5px}th:first-child,td:
 <section class="band omr"><h2>어디까지 믿어도 되나</h2>
 <p id="cnt"></p>
 <details><summary>대학별 근거 보기</summary><div class="sheet scroll"><table><thead><tr><th>대학</th><th style="text-align:left">상태</th><th style="text-align:left">근거와 주의</th></tr></thead><tbody id="srcs"></tbody></table></div></details>
-<p class="sub" style="margin-top:14px"><span class="l">국어·수학 표준점수 최고점은 139점입니다.</span><span class="l">지난해 합격선은 <a href="https://www.adiga.kr">대입정보포털 어디가</a>의 2026학년도 수능위주전형 결과입니다.</span><span class="l">최종등록자 한 명의 성적이라 70%⁠컷이 50%⁠컷보다 높은 곳도 있습니다.</span><span class="l">평균 백분위에는 영어와 대학별 반영비율이 들어 있지 않으므로 합격 예측이 아닌 참고 위치로 쓰세요.</span><span class="l">모집단위별 필수 선택과목은 확인하지 않습니다.</span><span class="l">예체능 실기전형, 학생부·출결 점수, 학교폭력 감점은 계산하지 않습니다.</span></p></section>
+<p class="sub" style="margin-top:14px"><span class="l">국어·수학 표준점수 최고점은 139점입니다.</span><span class="l">지난해 합격선은 <a href="https://www.adiga.kr">대입정보포털 어디가</a>의 2026학년도 수능위주전형 결과입니다.</span><span class="l">최종등록자 한 명의 성적이라 70%⁠컷이 50%⁠컷보다 높은 곳도 있습니다.</span><span class="l">지원 수준은 이 합격선과 비교해 나눕니다. 50%⁠컷과 70%⁠컷 사이면 적정, 그보다 2 이상 높으면 안정, 10 이상 높으면 하향, 2까지 낮으면 소신, 더 낮으면 상향입니다.</span><span class="l">평균 백분위에는 영어와 대학별 반영비율이 들어 있지 않으므로 합격 예측이 아닌 참고 위치로 쓰세요.</span><span class="l">모집단위별 필수 선택과목은 확인하지 않습니다.</span><span class="l">예체능 실기전형, 학생부·출결 점수, 학교폭력 감점은 계산하지 않습니다.</span></p></section>
 </main>
 <script>
 {
@@ -520,10 +520,12 @@ function parseBt(txt){const L=txt.split(/\r?\n/).filter(x=>x.trim());if(!L.lengt
  const a=ix('대학'),b=h.findIndex(x=>/모집단위|학과|학부/.test(x)),c=['안정','적정','소신'].map(ix);if(a<0||b<0||c.every(x=>x<0))return{r:[],e:'첫 줄에 대학, 모집단위와 안정⁠·⁠적정⁠·⁠소신 중 하나 이상의 제목이 필요합니다.'};
  const r=[];let bad=0;for(const l of L.slice(1)){const v=sp(l).map(x=>x.trim());const o={u:uv(v[a]||''),n:v[b]||'',c:c.map(i=>i<0||!v[i]?null:Number(v[i]))};if(!o.n||!UNIV.some(u=>u.n===o.u)||o.c.some(x=>Number.isNaN(x))||o.c.every(x=>x==null)){bad++;continue}r.push(o)}
  return{r,e:bad?bad+'줄은 대학 이름이나 점수를 읽지 못해 건너뛰었습니다.':''}}
-const judge=(v,r)=>{const L=['안정','적정','소신'];for(let i=0;i<3;i++)if(r.c[i]!=null&&v>=r.c[i])return L[i];return '소신 기준 미달'};
+const judge=(v,r)=>{const L=['안정','적정','소신'];for(let i=0;i<3;i++)if(r.c[i]!=null&&v>=r.c[i])return L[i];return'상향'};
 const tot=s=>[s.k,s.m,s.t[0].s,s.t[1].s].every(has)?s.k+s.m+s.t[0].s+s.t[1].s:null;
 const sgi=d=>d>0?'+'+d:d<0?'−'+-d:'0';
-const lvl=(a,x)=>{const hi=Math.max(x.p5,x.p7),lo=Math.min(x.p5,x.p7);if(a>=hi)return'지난해 합격선보다 높음';if(a>=lo)return'지난해 합격선 부근';if(a>=lo-2)return'지난해 합격선 바로 아래';return'지난해 합격선보다 낮음'};
+// 지원 수준: 회원의 국⁠·⁠수⁠·⁠탐 평균 백분위를 지난해 50%·70%⁠컷과 비교한다. 컷 사이는 적정, 그 위아래 2는 완충 구간, 10 이상 높으면 하향
+const LV=['하향','안정','적정','소신','상향'];
+const lvl=(a,x)=>{const hi=Math.max(x.p5,x.p7),lo=Math.min(x.p5,x.p7);return LV[a>=hi+10?0:a>=hi+2?1:a>=lo?2:a>=lo-2?3:4]};
 const gauge=(a,x)=>{const lo=Math.min(x.p5,x.p7),hi=Math.max(x.p5,x.p7),b=Math.max(0,Math.floor((Math.min(a,lo)-4)/10)*10),P=v=>(v-b)/(100-b)*100;return`<div class="gauge" aria-hidden="true"><i style="left:${P(lo)}%;width:calc(${P(hi)-P(lo)}% + 16px)"></i><u style="left:${P(a)}%"></u></div><div class="key"><span><span class="dot"></span>회원<b>${a.toFixed(1)}</b></span><span><span class="dot c"></span>70%⁠컷<b>${x.p7}</b></span><span>50%⁠컷<b>${x.p5}</b></span></div>`};
 const sg=d=>(d>0?'+':d<0?'−':'')+Math.abs(d).toFixed(1);
 const fx=v=>v.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:5});
@@ -552,17 +554,17 @@ function result(){const u=U(),s=score(),i=tyIdx(),a=avg(s),x=units(u).find(v=>v.
  else{const y=u.y[i],no=y.no&&y.no(s);v=y.f(s);
  h=`${no?`<p><b>${no}</b></p>`:''}<div class="score">${fx(v.v)}<small>${typeof(y.max||u.max)==='number'?'/ '+(y.max||u.max)+'점':/^약/.test(y.max||u.max)?'만점 '+(y.max||u.max)+'점':/^\d/.test(y.max||u.max)?'만점 '+(y.max||u.max):(y.max||u.max)}</small></div>
  <p class="sub" style="margin:6px 0 0">${esc(y.n)}${v.pick?' · '+v.pick+' 적용':''}${y.d?' · '+esc(y.d):''}${st.ty==null&&st.n?' · 유형 자동 선택':''}</p>`}}
- let b='';if(r&&v){const j=judge(v.v,r),g=['안정','적정','소신'].map((l,k)=>r.c[k]!=null?`${l} ${r.c[k]} (${sg(v.v-r.c[k])})`:'').filter(Boolean).join(', ');b+=`<div class="lv"><strong>내 배치표 기준 ${j}</strong><span class="sub">${esc(g)}</span></div>`}
+ let b='';if(r&&v){const j=judge(v.v,r),g=['안정','적정','소신'].map((l,k)=>r.c[k]!=null?`${l} ${r.c[k]} (${sg(v.v-r.c[k])})`:'').filter(Boolean).join(', ');b+=`<div class="lv"><strong>내 배치표 기준 ${j} 지원</strong><span class="sub">${esc(g)}</span></div>`}
  const p=PUB.find(q=>q.u===u.n&&q.n===st.n),T=tot(s);if(st.n&&st.src!=='mine'){const ks=st.src==='all'?[0,1,2,3]:[+st.src],on=p?ks.filter(k=>p.c[k]!=null):[];
  if(!on.length)b+=`<div class="lv"><strong>공개 배치표에 없는 모집단위</strong><span class="sub">${st.src==='all'?'':ORG[ks[0]][0]+' 자료에는 '}언론에 공개된 합격 커트라인이 없습니다.</span></div>`;
  else if(T==null)b+='<div class="lv"><strong>표준점수를 모두 넣으면 공개 배치표와 비교합니다</strong></div>';
  else{const g=on.filter(k=>T>=p.c[k]).length,d=T-p.c[on[0]],h1=on.length>1?(g===on.length?`공개 배치표 ${on.length}곳 기준을 모두 넘음`:g?`공개 배치표 ${on.length}곳 중 ${g}곳 기준을 넘음`:`공개 배치표 ${on.length}곳 기준보다 낮음`):`${ORG[on[0]][0]} ${ORG[on[0]][1]}${d>0?'보다 '+d+'점 높음':d<0?'보다 '+-d+'점 낮음':'과 같음'}`;
  b+=`<div class="lv"><strong>${h1}</strong><div class="key" style="margin:6px 0 0"><span>회원 표준점수 합<b>${T}</b></span>${on.map(k=>`<span>${ORG[k][0]}<b>${p.c[k]}</b> (${sgi(T-p.c[k])})</span>`).join('')}</div></div>`}}
- if(x&&!x.own){b+=a==null?'<div class="lv"><strong>백분위를 넣으면 수준이 나옵니다</strong></div>':`<div class="lv"><strong>${lvl(a,x)}</strong>${gauge(a,x)}<p class="sub" style="margin:0"><span class="l">컷은 2026학년도 합격자의 국⁠·⁠수⁠·⁠탐 평균 백분위입니다.</span><span class="l">70%⁠컷 학생은 영어 ${esc(x.e)}등급, 변환점수 ${esc(x.s7)}점이었습니다.</span><span class="l">수능 난이도와 반영 방식이 달라 올해 점수와 바로 비교할 수 없습니다.</span></p></div>`}
+ if(x&&!x.own){b+=a==null?'<div class="lv"><strong>백분위를 넣으면 수준이 나옵니다</strong></div>':`<div class="lv"><strong>${lvl(a,x)} 지원</strong>${gauge(a,x)}<p class="sub" style="margin:0"><span class="l">2026학년도 합격자의 국⁠·⁠수⁠·⁠탐 평균 백분위와 비교했습니다.</span>${s.e&&+x.e&&s.e>+x.e?`<span class="l" style="color:var(--red)">영어가 지난해 70%⁠컷 학생보다 낮아 실제로는 더 높은 지원일 수 있습니다.</span>`:''}<span class="l">70%⁠컷 학생은 영어 ${esc(x.e)}등급, 변환점수 ${esc(x.s7)}점이었습니다.</span><span class="l">수능 난이도와 반영 방식이 달라 올해 점수와 바로 비교할 수 없습니다.</span></p></div>`}
  else if(!st.n)b+='<div class="lv"><strong>모집단위를 고르면 수준이 나옵니다</strong></div>';
  $('out').innerHTML=h+b+(v?`<details id="calc" ${st.open?'open':''}><summary>계산 내역</summary><dl>${v.rows.map(([l,n,m])=>`<dt>${esc(l)}</dt><dd>${m||''}${n<0?'−':''}${fx(Math.abs(n))}</dd>`).join('')}</dl></details>${u.note?`<p class="sub" style="margin:0">${esc(u.note)}</p>`:''}<div class="bar" style="margin:auto 0 0;padding-top:8px;justify-content:flex-end;align-items:center"><button class="btn" id="copy" type="button">결과 복사</button><span id="cm" role="status" class="sub"></span></div>`:'');
  const c=$('calc');if(c)c.ontoggle=()=>{st.open=c.open;persist()};
- if($('copy'))$('copy').onclick=async()=>{const y=u.y[i],t=`${u.n} ${st.n||''} (${y.n})\n변환점수 ${fx(v.v)}\n${r?'배치표 기준 '+judge(v.v,r)+'\n':''}${st.src!=='mine'&&p&&T!=null?'표준점수 합 '+T+' / '+[0,1,2,3].filter(k=>p.c[k]!=null&&(st.src==='all'||+st.src===k)).map(k=>ORG[k][0]+' '+p.c[k]).join(', ')+'\n':''}${x&&!x.own&&a!=null?`평균 백분위 ${a.toFixed(1)} / 2026학년도 70%⁠컷 ${x.p7}, 50%⁠컷 ${x.p5}: ${lvl(a,x)}\n`:''}2027 정시 요강 기준, 참고용`;try{await navigator.clipboard.writeText(t.replace(/\u2060/g,''));$('cm').textContent='복사했습니다'}catch(e){$('cm').textContent='복사하지 못했습니다'}}}
+ if($('copy'))$('copy').onclick=async()=>{const y=u.y[i],t=`${u.n} ${st.n||''} (${y.n})\n변환점수 ${fx(v.v)}\n${r?'배치표 기준 '+judge(v.v,r)+' 지원\n':''}${st.src!=='mine'&&p&&T!=null?'표준점수 합 '+T+' / '+[0,1,2,3].filter(k=>p.c[k]!=null&&(st.src==='all'||+st.src===k)).map(k=>ORG[k][0]+' '+p.c[k]).join(', ')+'\n':''}${x&&!x.own&&a!=null?`평균 백분위 ${a.toFixed(1)} / 2026학년도 70%⁠컷 ${x.p7}, 50%⁠컷 ${x.p5}: ${lvl(a,x)} 지원\n`:''}2027 정시 요강 기준, 참고용`;try{await navigator.clipboard.writeText(t.replace(/\u2060/g,''));$('cm').textContent='복사했습니다'}catch(e){$('cm').textContent='복사하지 못했습니다'}}}
 
 let LO=70;const X=p=>Math.max(0,Math.min(100,(p-LO)/(100-LO)*100));
 let reg='서울';
@@ -570,10 +572,10 @@ function plot(){const a=avg(score());LO=reg==='서울'?70:50;$('lo').textContent
  $('rg').innerHTML=REGS.map(r=>`<button type="button" data-r="${r}" aria-pressed="${r===reg}">${r}</button>`).join('');$('plot').innerHTML=UNIV.filter(u=>REG[u.n]===reg&&(by[u.n]||[]).some(x=>!x.own)).map(u=>{const l=(by[u.n]||[]).filter(x=>!x.own&&!(u.skip&&u.skip.test(x.n))),k=a==null?0:l.filter(x=>a>=x.p7).length;
  return`<button class="u" type="button" data-u="${u.n}" aria-pressed="${u.n===st.u}" aria-label="${u.n} 모집단위 ${l.length}곳 중 ${k}곳"><span>${u.n.replace(/\(.*\)|교육대$/,m=>m[0]==='('||u.n.length>6?`<span style="display:inline-block;padding:0">${m}</span>`:m)}</span><span class="tr" style="padding:0">${a==null?'':`<u style="left:${X(a)}%"></u>`}${Object.entries(l.reduce((o,x)=>{const p=Math.max(LO,x.p7);o[p]=(o[p]||0)+1;return o},{})).map(([p,n])=>{const z=Math.min(26,4+5*Math.sqrt(n)).toFixed(1);return`<i class="${a!=null&&a>=p?'d':''}" style="left:${X(p)}%;--z:${z}px"></i>`}).join('')}</span><em>${a==null?l.length:k+' / '+l.length}</em></button>`}).join('')}
 
-function list(){const u=U(),s=score(),a=avg(s),ok=!lack(u,s).length;$('lh').textContent=u.n+' 모집단위별 비교';$('ln').textContent='모집단위를 누르면 위 결과가 그 학과로 바뀝니다. 군과 이름은 2026학년도 기준이라 2027학년도와 다를 수 있습니다. 컷은 국⁠·⁠수⁠·⁠탐 평균 백분위입니다.';
- let l=units(u).filter(x=>(!st.q||x.n.includes(st.q))&&(!st.gun||x.g===st.gun));if(a!=null&&st.rng)l=l.filter(x=>!x.own&&(st.rng==='ok'?a>=x.p7:Math.abs(a-x.p7)<=3));l.sort((p,q)=>(q.p7||0)-(p.p7||0));
+function list(){const u=U(),s=score(),a=avg(s),ok=!lack(u,s).length;$('lh').textContent=u.n+' 모집단위별 비교';$('ln').textContent='모집단위를 누르면 위 결과가 그 학과로 바뀝니다. 군과 이름은 2026학년도 기준이라 2027학년도와 다를 수 있습니다. 지원 수준 옆 숫자는 국⁠·⁠수⁠·⁠탐 평균 백분위에서 70%⁠컷을 뺀 값입니다.';
+ let l=units(u).filter(x=>(!st.q||x.n.includes(st.q))&&(!st.gun||x.g===st.gun));if(a!=null&&st.rng)l=l.filter(x=>!x.own&&lvl(a,x)===st.rng);l.sort((p,q)=>(q.p7||0)-(p.p7||0));
  $('list').innerHTML=l.map(x=>{const i=tyOf(u,x.n),v=ok&&i>=0?fx(u.y[i].f(s).v):i===-2?'별도 전형':u.y.length&&i<0?'유형 확인':'–',d=a==null||x.own?null:a-x.p7;
- return`<tr class="${x.n===st.n?'on':''}"><td><button type="button" data-n="${esc(x.n)}">${esc(x.n)}</button></td><td>${x.g||'–'}</td><td>${x.own?'–':x.p7}</td><td>${x.own?'–':x.p5}</td><td class="${d==null?'':d>=0?'up':'dn'}">${d==null?'–':sg(d)}</td><td>${v}</td></tr>`}).join('')||'<tr><td colspan="6">조건에 맞는 모집단위가 없습니다.</td></tr>'}
+ return`<tr class="${x.n===st.n?'on':''}"><td><button type="button" data-n="${esc(x.n)}">${esc(x.n)}</button></td><td>${x.g||'–'}</td><td>${x.own?'–':x.p7}</td><td>${x.own?'–':x.p5}</td><td class="lvc">${d==null?'–':`<b class="${/소신|상향/.test(lvl(a,x))?'dn':'up'}">${lvl(a,x)}</b> <small>${sg(d)}</small>`}</td><td>${v}</td></tr>`}).join('')||'<tr><td colspan="6">조건에 맞는 모집단위가 없습니다.</td></tr>'}
 function srcs(){const c=UNIV.filter(u=>u.y.length),o=c.filter(u=>u.q==='ok').length,w=UNIV.filter(u=>!u.y.length).map(u=>u.n);$('cnt').innerHTML=`<span class="l">${c.length}개 대학은 바로 계산됩니다.</span><span class="l">이 가운데 ${o}곳은 대학이 공개한 계산 예시를 넣어 같은 값이 나오는 것을 확인했습니다.</span><span class="l">나머지 ${c.length-o}곳은 수식과 점수표만 원문에서 확인했으니, 지원 전에 대학 입학처 계산기로 한 번 더 대조하세요.</span><span class="l">${w.join(', ')}는 아직 계산되지 않습니다.</span>`;const Q={ok:'공식 예시와 일치',f:'수식·점수표 확인',w:'변환표 발표 전',n:'수식 미확인'};$('srcs').innerHTML=UNIV.map(u=>`<tr><td style="white-space:nowrap"><b>${u.n}</b></td><td style="text-align:left">${Q[u.q]}</td><td style="text-align:left">${esc(u.src)}${u.note?'<br><span class="sub">'+esc(u.note)+'</span>':''}</td></tr>`).join('')}
 function pub(){const s=score(),T=tot(s),m=st.src==='mine',all=st.src==='all',k=+st.src;$('seg').innerHTML=[['all','전체'],...ORG.map((o,i)=>[String(i),o[0]]),['mine','내 배치표']].map(([v,l])=>`<button type="button" data-s="${v}" aria-pressed="${v===st.src}">${l}</button>`).join('');
  $('pub').hidden=m;$('mine').hidden=!m;if(m)return;
@@ -586,7 +588,7 @@ function pub(){const s=score(),T=tot(s),m=st.src==='mine',all=st.src==='all',k=+
  $('pc').innerHTML='출처: '+ks.map(i=>`<a href="${ORG[i][2]}" target="_blank" rel="noopener">${ORG[i][0]} 발표 보도</a>`).join(', ')+(ks.includes(0)?', <a href="https://www.hankyung.com/article/2026121150611" target="_blank" rel="noopener">더종로 추가 보도</a>':'')}
 function valid(){const s=score(),m={k:s.k,kp:s.kp,m:s.m,mp:s.mp,s0:s.t[0].s,p0:s.t[0].p,s1:s.t[1].s,p1:s.t[1].p};for(const i in m)$(i).setAttribute('aria-invalid',Number.isNaN(m[i]))}
 function draw(sel){if(sel){selects();reg=REG[st.u]}result();plot();list();pub();valid();$('demo').textContent=st.demo?'예시 점수가 들어 있습니다. 회원 점수로 바꿔 넣으세요.':'';persist()}
-function start(d){load(d);bt=parseBt(st.bt||'').r;$('bt').value=st.bt||'';$('q').value=st.q;$('gun').value=st.gun;$('rng').value=st.rng;sheet();srcs();draw(1)}
+function start(d){load(d);bt=parseBt(st.bt||'').r;$('bt').value=st.bt||'';$('q').value=st.q;$('gun').value=st.gun;if(!LV.includes(st.rng))st.rng='';$('rng').value=st.rng;sheet();srcs();draw(1)}
 $('sheet').addEventListener('input',e=>{const i=e.target.id,v=e.target.value.trim(),s=st.s;if(i==='ms')s.ms=v;else if(/^y\d$/.test(i)){const t=s.t[+i[1]],c=SUB.indexOf(v);t.c=c<0?'':v;t.y=c<0?v:c<9?'사':'과'}else if(/^[sp]\d$/.test(i))s.t[+i[1]][i[0]]=v;else s[i]=v;st.demo=false;draw()});
 $('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;st.s[b.dataset.g]=+b.dataset.v;st.demo=false;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);draw()});
 $('clear').onclick=()=>{st.s={k:'',kp:'',m:'',mp:'',ms:'확률과 통계',e:0,h:0,t:[{y:'사',s:'',p:''},{y:'사',s:'',p:''}]};st.demo=false;sheet();draw();$('k').focus()};
