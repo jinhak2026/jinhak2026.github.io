@@ -542,7 +542,7 @@ function sheet(){const s=st.s,I=(id,l,v)=>`<label>${l}<input id="${id}" inputmod
 
 const REGS=[...new Set(Object.values(REG))];
 function selects(){const u=U();$('univ').value=u.n;
- const a=units(u);$('unit').innerHTML='<option value="">모집단위 선택 안 함</option>'+a.map(x=>`<option value="${esc(x.n)}"${x.n===st.n?' selected':''}>${esc(x.n)}${x.g?' ('+x.g+'군)':''}</option>`).join('');
+ const a=units(u);$('unit').innerHTML='<option value="">모집단위 선택 안 함</option>'+['가','나','다',''].map(g=>{const l=a.filter(x=>x.n.trim()&&(/^[가나다]$/.test(x.g)?x.g:'')===g).sort((p,q)=>p.n.localeCompare(q.n,'ko'));return l.length?`<optgroup label="${g?g+'군':'군 정보 없음'}">${l.map(x=>`<option value="${esc(x.n)}"${x.n===st.n?' selected':''}>${esc(x.n)}${x.g?' ('+x.g+'군)':''}</option>`).join('')}</optgroup>`:''}).join('');
  $('typeL').hidden=!u.y.length;$('type').innerHTML=(tyIdx()<0?'<option value="-1" selected>유형을 고르세요</option>':'')+u.y.map((y,i)=>`<option value="${i}"${i===tyIdx()?' selected':''}>${esc(y.n)}</option>`).join('')}
 const tyOf=(u,n)=>u.skip&&u.skip.test(n)?-2:pickType(u,n);
 const tyIdx=()=>st.ty!=null?st.ty:st.n?tyOf(U(),st.n):Math.max(0,U().y.findIndex(y=>!/체육|디자인|창의소프트|미술|예체능|애니|의예|약학|야간|일반전형2|일반학생2|Ⅱ|칼리지|무전공|수학교육/.test(y.n)));
