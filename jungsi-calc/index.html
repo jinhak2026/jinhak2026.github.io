@@ -71,7 +71,7 @@ dl{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:0 0 12px;font-si
 .tr i.d{background:var(--ink)}
 .tr u{position:absolute;top:0;bottom:0;width:1px;background:var(--red)}
 .ax{font-size:13px;color:var(--sub)}.ax div{position:relative;height:24px}.ax div span{position:absolute;white-space:nowrap;transform:translateX(-50%)}.ax>span:last-child{text-align:right;padding-right:12px;white-space:nowrap}
-.ax>.hd{line-height:1.25;white-space:normal!important}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th{font-size:13px;color:var(--sub);font-weight:400;text-align:right;padding:14px 12px 10px}td{padding:6px 12px;border-top:1px solid var(--rule);text-align:right}th:first-child,td:first-child{text-align:left;padding-left:20px}th:last-child,td:last-child{padding-right:20px}
+.ax>.hd{line-height:1.25;white-space:normal!important}.strip{position:relative}#tip{position:absolute;z-index:4;width:max-content;max-width:min(300px,100%);padding:10px 14px;background:var(--card);border:1px solid var(--rule);border-radius:12px;box-shadow:0 12px 32px -12px var(--shade);font-size:14px;line-height:1.5;pointer-events:none}#tip b{display:block;font-weight:600}#tip span{display:block}#tip em{font-style:normal;color:var(--sub);font-size:13px}.tr i.h{outline:2px solid var(--ink);outline-offset:2px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th{font-size:13px;color:var(--sub);font-weight:400;text-align:right;padding:14px 12px 10px}td{padding:6px 12px;border-top:1px solid var(--rule);text-align:right}th:first-child,td:first-child{text-align:left;padding-left:20px}th:last-child,td:last-child{padding-right:20px}
 #list td:not(:first-child),thead th{white-space:nowrap}.omr>.bar :is(input,select){background-color:var(--card)}
 .lt td{padding-top:2px;padding-bottom:2px}.lt td button{min-height:38px}.lt th{padding-top:11px;padding-bottom:8px}
 #srcs td{padding-top:14px;padding-bottom:14px;vertical-align:top}
@@ -103,7 +103,7 @@ table{font-size:14px}td,th{padding-left:5px;padding-right:5px}th:first-child,td:
 <section class="band"><h2>대학별 지난해 합격선과 내 위치</h2>
 <p class="sub">2026학년도 70%⁠컷의 국⁠·⁠수⁠·⁠탐 평균 백분위입니다. 원이 클수록 그 점수대에 모집단위가 많습니다. <span id="lo">70</span> 아래는 왼쪽 끝에 모았습니다.</p><div class="key"><span><span class="dot"></span>지난해 합격선 이상</span><span><span class="dot o"></span>지난해 합격선 미만</span><span>세로선은 회원의 평균 백분위</span></div>
 <div class="seg" id="rg" role="group" aria-label="지역 선택"></div>
-<div class="strip"><div class="ax"><span></span><div id="ax"></div><span class="hd">합격선 이상</span></div><div id="plot"></div></div></section>
+<div class="strip"><div class="ax"><span></span><div id="ax"></div><span class="hd">합격선 이상</span></div><div id="plot"></div><div id="tip" aria-hidden="true" hidden></div></div></section>
 <section class="band omr"><h2 id="lh"></h2><p class="sub" id="ln"></p>
 <div class="bar"><label class="w">모집단위 찾기<input id="q" placeholder="예: 경영, 간호"></label><label>군<select id="gun"><option value="">전체</option><option>가</option><option>나</option><option>다</option></select></label><label>지원 수준<select id="rng"><option value="">전체</option><option>하향</option><option>안정</option><option>적정</option><option>소신</option><option>상향</option></select></label></div>
 <div class="sheet scroll"><table class="lt"><thead><tr><th>모집단위</th><th>군</th><th>70%⁠컷</th><th>50%⁠컷</th><th>지원 수준</th><th>변환점수</th></tr></thead><tbody id="list"></tbody></table></div></section>
@@ -568,9 +568,22 @@ function result(){const u=U(),s=score(),i=tyIdx(),a=avg(s),x=units(u).find(v=>v.
 
 let LO=70;const X=p=>Math.max(0,Math.min(100,(p-LO)/(100-LO)*100));
 let reg='서울';
-function plot(){const a=avg(score());LO=reg==='서울'?70:50;$('lo').textContent=LO;$('ax').innerHTML=(LO===70?[70,80,90,100]:[50,60,70,80,90,100]).map(p=>`<span style="left:${X(p)}%">${p}</span>`).join('');
+function plot(){$('tip').hidden=true;const a=avg(score());LO=reg==='서울'?70:50;$('lo').textContent=LO;$('ax').innerHTML=(LO===70?[70,80,90,100]:[50,60,70,80,90,100]).map(p=>`<span style="left:${X(p)}%">${p}</span>`).join('');
  $('rg').innerHTML=REGS.map(r=>`<button type="button" data-r="${r}" aria-pressed="${r===reg}">${r}</button>`).join('');$('plot').innerHTML=UNIV.filter(u=>REG[u.n]===reg&&(by[u.n]||[]).some(x=>!x.own)).map(u=>{const l=(by[u.n]||[]).filter(x=>!x.own&&!(u.skip&&u.skip.test(x.n))),k=a==null?0:l.filter(x=>a>=x.p7).length;
- return`<button class="u" type="button" data-u="${u.n}" aria-pressed="${u.n===st.u}" aria-label="${u.n} 모집단위 ${l.length}곳 중 ${k}곳"><span>${u.n.replace(/\(.*\)|교육대$/,m=>m[0]==='('||u.n.length>6?`<span style="display:inline-block;padding:0">${m}</span>`:m)}</span><span class="tr" style="padding:0">${a==null?'':`<u style="left:${X(a)}%"></u>`}${Object.entries(l.reduce((o,x)=>{const p=Math.max(LO,x.p7);o[p]=(o[p]||0)+1;return o},{})).map(([p,n])=>{const z=Math.min(26,4+5*Math.sqrt(n)).toFixed(1);return`<i class="${a!=null&&a>=p?'d':''}" style="left:${X(p)}%;--z:${z}px"></i>`}).join('')}</span><em>${a==null?l.length:k+' / '+l.length}</em></button>`}).join('')}
+ return`<button class="u" type="button" data-u="${u.n}" aria-pressed="${u.n===st.u}" aria-label="${u.n} 모집단위 ${l.length}곳 중 ${k}곳"><span>${u.n.replace(/\(.*\)|교육대$/,m=>m[0]==='('||u.n.length>6?`<span style="display:inline-block;padding:0">${m}</span>`:m)}</span><span class="tr" style="padding:0">${a==null?'':`<u style="left:${X(a)}%"></u>`}${Object.entries(l.reduce((o,x)=>{const p=Math.max(LO,x.p7);o[p]=(o[p]||0)+1;return o},{})).map(([p,n])=>{const z=Math.min(26,4+5*Math.sqrt(n)).toFixed(1);return`<i class="${a!=null&&a>=p?'d':''}" style="left:${X(p)}%;--z:${z}px" data-p="${p}"></i>`}).join('')}</span><em>${a==null?l.length:k+' / '+l.length}</em></button>`}).join('')}
+
+// 원 위에 마우스를 올리면(휴대폰은 누르면) 그 점수의 모집단위를 보여준다. 작은 원도 잡히게 가장 가까운 원을 고른다
+{const T=$('tip'),MAX=6;let on=null;
+ const hide=()=>{if(on)on.classList.remove('h');on=null;T.hidden=true};
+ const move=e=>{const b=e.target.closest('.u'),t=b&&b.querySelector('.tr');if(!t)return hide();let i=null,m=1e9;for(const c of t.children){if(c.tagName!=='I')continue;const r=c.getBoundingClientRect(),d=Math.abs(e.clientX-r.left-r.width/2);if(d<m&&d<=Math.max(r.width/2+3,8)){m=d;i=c}}
+  if(!i)return hide();if(i===on)return;hide();on=i;i.classList.add('h');
+  const p=+i.dataset.p,u=UNIV.find(x=>x.n===b.dataset.u),l=by[u.n].filter(x=>!x.own&&!(u.skip&&u.skip.test(x.n))&&Math.max(LO,x.p7)===p);
+  T.innerHTML=`<b>${u.n} 70%⁠컷 ${p}${p===LO?' 이하':''} · ${l.length}곳</b>${l.slice(0,l.length===MAX+1?MAX+1:MAX).map(x=>`<span>${esc(x.n)}${x.g?` <em>${x.g}군</em>`:''}</span>`).join('')}${l.length>MAX+1?`<em>외 ${l.length-MAX}곳은 누르면 아래 표에 나옵니다</em>`:''}`;T.hidden=false;
+  const s=T.parentElement.getBoundingClientRect(),r=i.getBoundingClientRect(),w=T.offsetWidth,h=T.offsetHeight,x=r.left+r.width/2-s.left-w/2;
+  T.style.left=Math.max(0,Math.min(s.width-w,x))+'px';T.style.top=(r.bottom+h+14>innerHeight&&r.top-h-14>0?r.top-s.top-h-10:r.bottom-s.top+10)+'px'};
+ $('plot').addEventListener('pointermove',e=>{if(e.pointerType!=='touch')move(e)});$('plot').addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()});
+ $('plot').addEventListener('click',e=>{if(e.pointerType==='touch'){hide();requestAnimationFrame(()=>{const b=document.elementFromPoint(e.clientX,e.clientY);if(b)move({target:b,clientX:e.clientX})})}});
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#plot'))hide()});addEventListener('scroll',hide,{passive:true})}
 
 function list(){const u=U(),s=score(),a=avg(s),ok=!lack(u,s).length;$('lh').textContent=u.n+' 모집단위별 비교';$('ln').textContent='모집단위를 누르면 위 결과가 그 학과로 바뀝니다. 군과 이름은 2026학년도 기준이라 2027학년도와 다를 수 있습니다. 지원 수준 옆 숫자는 국⁠·⁠수⁠·⁠탐 평균 백분위에서 70%⁠컷을 뺀 값입니다.';
  let l=units(u).filter(x=>(!st.q||x.n.includes(st.q))&&(!st.gun||x.g===st.gun));if(a!=null&&st.rng)l=l.filter(x=>!x.own&&lvl(a,x)===st.rng);l.sort((p,q)=>(q.p7||0)-(p.p7||0));
