@@ -61,6 +61,8 @@ input[aria-invalid=true]{border-color:var(--red);color:var(--red)}
 .gauge u{position:absolute;top:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--card)}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--sub);margin-bottom:10px}.key b{color:var(--ink);font-weight:600;margin-left:4px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ink);margin-right:6px}.dot.c{background:var(--soft)}.dot.o{background:var(--red)}
+/* 비밀번호 칸으로 두면 브라우저가 같은 주소의 다른 사이트 계정을 채워 넣어서, 글자만 가린 일반 칸으로 둔다 */
+.pin{-webkit-text-security:disc}
 dl{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:0 0 12px;font-size:15px}dt,dd{margin:0;padding:7px 0;border-top:1px solid var(--rule)}dt{color:var(--sub)}dd{text-align:right;font-weight:500}dt small{display:block;font-size:13px;line-height:1.45;color:var(--sub);margin-top:1px}#calc dt{color:var(--ink)}#calc dt,#calc dd{word-break:keep-all}#calc dt{padding-right:12px}#calc .ex{color:var(--sub);font-weight:400}#calc .tt{font-weight:700}.fm{background:var(--tint);border-radius:12px;padding:12px 14px;margin:4px 0 8px;font-size:14px;line-height:1.6;word-break:keep-all}.fm p{margin:2px 0 0}.fm .sub{font-size:13px}
 .strip{margin-top:24px}
 .u,.ax{display:grid;grid-template-columns:138px minmax(0,1fr) 72px;gap:14px;align-items:center}
@@ -92,7 +94,7 @@ table{font-size:14px}td,th{padding-left:5px;padding-right:5px}th:first-child,td:
 <section aria-label="성적 입력"><div class="sheet" id="sheet"></div>
 <div class="bar" style="align-items:center"><button class="btn" id="clear" type="button">점수 지우기</button><span class="sub" id="demo"></span></div>
 <form class="sheet save" id="sv" hidden autocomplete="off"><h2>내 점수 저장</h2>
-<div class="bar"><label>이름 또는 별명<input id="svn" maxlength="20" autocomplete="off"></label><label>PIN 숫자 6자리<input id="svp" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label></div>
+<div class="bar"><label>이름 또는 별명<input id="svn" maxlength="20" autocomplete="off"></label><label>PIN 숫자 6자리<input id="svp" class="pin" type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label></div>
 <p id="svm" role="status"></p>
 <div class="bar"><button class="btn f" type="button" data-a="save">저장하기</button><button class="btn" type="button" data-a="load">불러오기</button></div></form></section>
 <section class="res" aria-label="결과">
