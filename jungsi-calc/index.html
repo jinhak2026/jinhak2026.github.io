@@ -640,7 +640,7 @@ function pub(){const s=score(),T=tot(s);
  $('pl').innerHTML=l.map(p=>`<tr class="${p.u===st.u&&p.n===st.n?'on':''}"><td><small>${p.u}</small><button type="button" data-pu="${p.u}" data-pn="${esc(p.n)}">${esc(p.n)}</button></td><td><div class="oc">${OK.filter(i=>p.c[i]!=null).map(i=>`<span><small>${osh(i)}</small>${p.c[i]}${df(p.c[i])}</span>`).join('')}</div></td></tr>`).join('');
  $('pc').innerHTML='출처: '+OK.map(i=>`<a href="${ORG[i][2]}" target="_blank" rel="noopener">${ORG[i][0]} 발표 보도</a>`).join(', ')+', <a href="https://www.hankyung.com/article/2026121150611" target="_blank" rel="noopener">더종로 추가 보도</a>'}
 function valid(){const s=score(),m={k:s.k,kp:s.kp,m:s.m,mp:s.mp,s0:s.t[0].s,p0:s.t[0].p,s1:s.t[1].s,p1:s.t[1].p};for(const i in m)$(i).setAttribute('aria-invalid',Number.isNaN(m[i]))}
-function draw(sel){if(sel){selects();reg=REG[st.u]}result();plot();list();comp();pub();valid();$('demo').textContent=st.demo?'예시 점수가 들어 있습니다. 회원 점수로 바꿔 넣으세요.':'';persist()}
+function draw(sel){if(sel){selects();reg=REG[st.u]}result();plot();list();comp();pub();valid();$('demo').textContent=st.demo?'예시 점수가 들어 있습니다. 회원 점수로 바꿔 넣으세요.':'';persist();seen()}
 function start(d){load(d);bt=parseBt(st.bt||'').r;$('bt').value=st.bt||'';$('q').value=st.q;$('gun').value=st.gun;if(!LV.includes(st.rng))st.rng='';$('rng').value=st.rng;sheet();srcs();draw(1)}
 $('sheet').addEventListener('input',e=>{const i=e.target.id,v=e.target.value.trim(),s=st.s;if(i==='ms')s.ms=v;else if(/^y\d$/.test(i)){const t=s.t[+i[1]],c=SUB.indexOf(v);t.c=c<0?'':v;t.y=c<0?v:c<9?'사':'과'}else if(/^[sp]\d$/.test(i))s.t[+i[1]][i[0]]=v;else s[i]=v;st.demo=false;draw()});
 $('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;st.s[b.dataset.g]=+b.dataset.v;st.demo=false;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);draw()});
@@ -694,6 +694,14 @@ $('pu').addEventListener('change',e=>{st.pu=e.target.value;pub();persist()});
 $('pl').addEventListener('click',e=>{const b=e.target.closest('[data-pn]');if(b){st.u=b.dataset.pu;st.n=b.dataset.pn;st.ty=null;draw(1);$('out').scrollIntoView({block:'center'})}});
 $('save').onclick=()=>{const p=parseBt($('bt').value);if(p.r.length||!p.e){st.bt=$('bt').value;bt=p.r}$('bm').textContent=(p.r.length?p.r.length+'개 모집단위 기준을 적용했습니다. ':'')+p.e;draw(1)};
 $('del').onclick=()=>{$('bt').value='';st.bt='';bt=[];$('bm').textContent='배치표를 비웠습니다.';draw(1)};
+// 접속통계: 접속 수와 조회한 대학·학과 이름만 모아 보낸다. 점수와 이름은 보내지 않는다. 한 번 접속에서 같은 학과는 한 번만 센다.
+let seen=()=>{};
+if(SAVE_URL&&location.hostname==='jinhak2026.github.io'){const us=new Set,ns=new Set;let q={u:[],n:[]},tm=0,last=null;
+ const send=()=>{clearTimeout(tm);tm=0;if(!q.open&&!q.u.length&&!q.n.length)return;const b=JSON.stringify({action:'stat',...q});q={u:[],n:[]};fetch(SAVE_URL,{method:'POST',body:b,keepalive:true,credentials:'omit'}).catch(()=>{})};
+ const put=()=>{if(!us.has(st.u)){us.add(st.u);q.u.push(st.u)}const k=st.u+'|'+st.n;if(st.n&&!ns.has(k)){ns.add(k);q.n.push([st.u,st.n])}if(!tm)tm=setTimeout(send,20000)};
+ seen=()=>{const k=st.u+'|'+(st.n||'');if(last!==null&&k!==last){clearTimeout(seen.t);seen.t=setTimeout(put,1500)}last=k};
+ const d=new Date().toLocaleDateString('sv',{timeZone:'Asia/Seoul'});let first=true;try{first=localStorage.getItem('visit')!==d;localStorage.setItem('visit',d)}catch{}
+ q.open=1;q.first=first;send();document.addEventListener('visibilitychange',()=>{if(document.hidden)send()})}
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }
 </script></body></html>
