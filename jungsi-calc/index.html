@@ -43,6 +43,7 @@ input[aria-invalid=true]{border-color:var(--red);color:var(--red)}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}.seg button{height:44px;padding:0 18px;border:1px solid var(--rule);border-radius:22px;background:var(--card);cursor:pointer;font-weight:500;font-size:15px}.seg button:hover{border-color:var(--ring)}.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on)}
 .sum{font-size:14px;color:var(--sub);margin-right:auto;align-self:center}.sum b{display:block;font-size:30px;line-height:1.15;color:var(--ink);font-weight:600;letter-spacing:-.03em}
 .tall{max-height:560px;overflow-y:auto}.tall thead th{position:sticky;top:0;background:var(--card);z-index:1}.pt td:not(:first-child){white-space:nowrap}.pt small{display:block;font-size:13px;color:var(--sub);line-height:1.3;padding-top:6px}.pt small+button{min-height:32px}.pt em{font-style:normal;display:block;font-size:13px;line-height:1.3}
+.save{padding:20px;margin-top:6px}.save[hidden]{display:none}.save h2{font-size:19px;margin-bottom:4px}.save .bar{margin:12px 0}.save p{margin:0;text-wrap:balance}#svm{font-weight:500;margin-bottom:10px}#svm:empty{display:none}#svm.bad{color:var(--red)}.lnk{border:0;background:none;height:44px;padding:0 6px;font-size:14px;color:var(--sub);cursor:pointer;text-decoration:underline;text-underline-offset:3px}.save button:disabled{opacity:.5;cursor:default}
 .btn{height:44px;padding:0 18px;border:1px solid var(--ring);background:none;border-radius:22px;cursor:pointer;font-weight:500;font-size:15px}.btn:hover{border-color:var(--ink)}
 .btn.f{background:var(--ink);border-color:var(--ink);color:var(--on)}
 .res{padding:24px}
@@ -87,7 +88,13 @@ table{font-size:14px}td,th{padding-left:5px;padding-right:5px}th:first-child,td:
 <p id="lead">수능 성적표의 점수를 넣고 대학과 모집단위를 고르면 변환점수와 지난해 합격자 기준 위치가 나옵니다.</p>
 <div class="two">
 <section aria-label="성적 입력"><div class="sheet" id="sheet"></div>
-<div class="bar" style="align-items:center"><button class="btn" id="clear" type="button">점수 지우기</button><span class="sub" id="demo"></span></div></section>
+<div class="bar" style="align-items:center"><button class="btn" id="clear" type="button">점수 지우기</button><span class="sub" id="demo"></span></div>
+<form class="sheet save" id="sv" hidden autocomplete="off"><h2>내 점수 저장</h2>
+<p class="sub"><span class="l">다른 기기에서도 이름과 PIN으로 불러옵니다.</span></p>
+<div class="bar"><label>이름 또는 별명<input id="svn" maxlength="20" autocomplete="off"></label><label>PIN 숫자 6자리<input id="svp" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label></div>
+<div class="bar"><button class="btn f" type="button" data-a="save">저장하기</button><button class="btn" type="button" data-a="load">불러오기</button><button class="lnk" type="button" data-a="delete">저장한 점수 삭제</button></div>
+<p id="svm" role="status"></p>
+<p class="sub"><span class="l">점수는 계산기 관리자의 구글 시트에 보관됩니다.</span><span class="l">PIN은 다시 찾을 수 없으니 꼭 기억해 주세요.</span><span class="l">생일처럼 쉬운 숫자는 피해 주세요.</span></p></form></section>
 <section class="res" aria-label="결과">
 <div class="pick"><label>대학<select id="univ"></select></label><label>모집단위 (2026 기준)<select id="unit"></select></label><label id="typeL">수능 반영 유형<select id="type"></select></label></div>
 <div id="out" aria-live="polite"></div>
@@ -341,7 +348,7 @@ function selects(){const u=U();$('univ').innerHTML=UNIV.map(x=>`<option${x===u?'
  const a=units(u);$('unit').innerHTML='<option value="">모집단위 선택 안 함</option>'+a.map(x=>`<option value="${esc(x.n)}"${x.n===st.n?' selected':''}>${esc(x.n)}${x.g?' ('+x.g+'군)':''}</option>`).join('');
  $('typeL').hidden=!u.y.length;$('type').innerHTML=(tyIdx()<0?'<option value="-1" selected>유형을 고르세요</option>':'')+u.y.map((y,i)=>`<option value="${i}"${i===tyIdx()?' selected':''}>${esc(y.n)}</option>`).join('')}
 const tyOf=(u,n)=>u.skip&&u.skip.test(n)?-2:pickType(u,n);
-const tyIdx=()=>st.ty!=null?st.ty:st.n?tyOf(U(),st.n):0;
+const tyIdx=()=>st.ty!=null?st.ty:st.n?tyOf(U(),st.n):Math.max(0,U().y.findIndex(y=>!/체육|디자인|창의소프트/.test(y.n)));
 
 function result(){const u=U(),s=score(),i=tyIdx(),a=avg(s),x=units(u).find(v=>v.n===st.n),r=bt.find(b=>b.u===u.n&&nm(b.n)===nm(st.n||''));let h='',v=null;
  if(!u.y.length)h=`<p><b>${u.q==='w'?'아직 계산할 수 없습니다.':'계산식이 없습니다.'}</b> ${esc(u.note)}</p>`;
@@ -389,6 +396,26 @@ function start(d){load(d);bt=parseBt(st.bt||'').r;$('bt').value=st.bt||'';$('q')
 $('sheet').addEventListener('input',e=>{const i=e.target.id,v=e.target.value.trim(),s=st.s;if(i==='ms')s.ms=v;else if(/^[ysp]\d$/.test(i))s.t[+i[1]][i[0]]=v;else s[i]=v;st.demo=false;draw()});
 $('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;st.s[b.dataset.g]=+b.dataset.v;st.demo=false;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);draw()});
 $('clear').onclick=()=>{st.s={k:'',kp:'',m:'',mp:'',ms:'확률과 통계',e:0,h:0,t:[{y:'사',s:'',p:''},{y:'사',s:'',p:''}]};st.demo=false;sheet();draw();$('k').focus()};
+const SAVE_URL='https://script.google.com/macros/s/AKfycbxZ-cfGW0eGPIo9lTfOmbS4hyLPZ8UkK5yIirJKWRiDUyNJmPQQjyvXUs8QixP7j-JV_A/exec';
+if(SAVE_URL){$('sv').hidden=false;let sure=false;
+ const say=(t,bad)=>{$('svm').textContent=t;$('svm').className=bad?'bad':''};
+ const ERR={name:'이름은 한글, 영문, 숫자로 2~20자를 넣어 주세요.',pin:'PIN은 숫자 6자리로 넣어 주세요.',notfound:'이 이름으로 저장된 점수가 없습니다.',busy:'지금 저장이 몰려 있습니다. 잠시 뒤 다시 눌러 주세요.',full:'저장 공간이 가득 찼습니다. 관리자에게 알려 주세요.'};
+ const why=(a,r)=>r.error==='locked'?`PIN이 여러 번 틀려 잠겼습니다. ${r.minutes}분 뒤에 다시 해 주세요.`:r.error==='wrong'?(a==='save'?`이미 쓰고 있는 이름이고 PIN이 다릅니다. 처음 저장한다면 다른 이름을 써 주세요. (${r.left}번 더 틀리면 잠깁니다)`:`PIN이 다릅니다. ${r.left}번 더 틀리면 잠깁니다.`):ERR[r.error]||'처리하지 못했습니다. 잠시 뒤 다시 해 주세요.';
+ const str=x=>String(x??'').slice(0,6),gr=x=>Number.isInteger(x)&&x>0&&x<10?x:0;
+ const put=d=>{const s=d.s,t=i=>({y:s.t?.[i]?.y==='과'?'과':'사',s:str(s.t?.[i]?.s),p:str(s.t?.[i]?.p)});st.s={k:str(s.k),kp:str(s.kp),m:str(s.m),mp:str(s.mp),ms:['확률과 통계','미적분','기하'].includes(s.ms)?s.ms:'확률과 통계',e:gr(s.e),h:gr(s.h),t:[t(0),t(1)]};st.demo=false;
+  const u=UNIV.find(x=>x.n===d.u);if(u){st.u=u.n;st.n=units(u).some(x=>x.n===d.n)?d.n:'';st.ty=Number.isInteger(d.ty)&&u.y[d.ty]?d.ty:null}sheet();draw(1)};
+ const run=async a=>{const name=$('svn').value.trim(),pin=$('svp').value;if(a!=='delete')sure=false;
+  if(!/^[가-힣A-Za-z0-9 ]{2,20}$/.test(name))return say(ERR.name,1),$('svn').focus();if(!/^\d{6}$/.test(pin))return say(ERR.pin,1),$('svp').focus();
+  if(a==='save'&&st.demo)return say('예시 점수입니다. 본인 점수로 바꾼 뒤 저장해 주세요.',1);
+  if(a==='delete'&&!sure){sure=true;return say(`"${name}"의 저장된 점수를 지웁니다. 되돌릴 수 없습니다. 지우려면 삭제를 한 번 더 눌러 주세요.`,1)}sure=false;
+  const bs=$('sv').querySelectorAll('button');bs.forEach(b=>b.disabled=true);say(a==='save'?'저장하는 중입니다':a==='load'?'불러오는 중입니다':'지우는 중입니다');
+  try{const r=await(await fetch(SAVE_URL,{method:'POST',body:JSON.stringify({action:a,name,pin,data:a==='save'?{s:st.s,u:st.u,n:st.n,ty:st.ty}:undefined})})).json();
+   if(!r.ok)say(why(a,r),1);else if(a==='load'){put(r.data);say(`불러왔습니다. ${r.savedAt}에 저장한 점수입니다.`)}else say(a==='save'?(r.created?'저장했습니다. 다른 기기에서도 같은 이름과 PIN으로 불러올 수 있습니다.':'새 점수로 바꿔 저장했습니다.'):'저장한 점수를 지웠습니다.')}
+  catch(e){say('연결하지 못했습니다. 인터넷 연결을 확인하고 다시 해 주세요.',1)}
+  bs.forEach(b=>b.disabled=false)};
+ $('sv').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)run(b.dataset.a)});
+ $('sv').addEventListener('submit',e=>e.preventDefault());$('sv').addEventListener('input',()=>{sure=false});
+ $('svp').addEventListener('keydown',e=>{if(e.key==='Enter')run('load')})}
 const setU=n=>{st.u=n;st.n='';st.ty=null;draw(1)};
 $('univ').onchange=e=>setU(e.target.value);
 $('unit').onchange=e=>{st.n=e.target.value;st.ty=null;draw(1)};
