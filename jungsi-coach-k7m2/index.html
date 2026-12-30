@@ -16,6 +16,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "NanumSquare Neo","NanumSquareNeo","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
 .band{padding:clamp(36px,5vw,72px) max(20px,calc((100% - 1120px)/2))}
+.must{margin:0 0 24px;padding:14px 20px;border-radius:12px;background:var(--red);color:var(--on);font-size:18px;font-weight:700;line-height:1.5;word-break:keep-all}.must span{display:inline-block;text-wrap:balance}@media(max-width:600px){.must{font-size:16px;padding:14px 16px}}
 .omr{background:var(--tint)}header.band{padding-top:clamp(28px,4vw,52px)}
 h1{font-size:clamp(27px,3.6vw,38px);line-height:1.2;margin:0 0 8px;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
 h2{font-size:clamp(21px,2.2vw,25px);line-height:1.3;margin:0 0 8px;font-weight:600;letter-spacing:-.02em}
@@ -806,7 +807,8 @@ summary{cursor:pointer;padding:12px 0;font-weight:700}
 details p{color:var(--ink)}
 label{display:flex;gap:10px;padding:8px 0;cursor:pointer}
 input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red);flex:none}
-footer{padding:10px 18px;background:var(--tint);font-size:13px;line-height:1.5}
+footer{padding:14px 18px;background:var(--red);color:var(--on);font-size:16px;font-weight:700;line-height:1.45}
+footer span{display:block;text-wrap:balance}
 .fab{position:fixed;z-index:9980;right:16px;bottom:16px;background:var(--red);color:var(--on);border:0;border-radius:24px;min-height:48px;padding:0 20px;font-size:16px;font-weight:700;box-shadow:0 3px 12px #0004}
 .bg{position:fixed;inset:0;z-index:9985;background:#0006}
 @media(max-width:699px){.p{top:12vh;left:0;width:auto;border:0;border-radius:16px 16px 0 0;overflow:hidden}}
@@ -872,7 +874,7 @@ footer{padding:10px 18px;background:var(--tint);font-size:13px;line-height:1.5}
 <details><summary>다른 대학도 같은가요?</summary><p>같은 구조입니다. 대학 발표 입결과는 기준 지점과 시점이 달라 숫자만 나란히 놓으면 차이가 나 보일 수 있습니다.</p></details>
 </section>
 </main>
-<footer>지원 판단을 돕는 참고자료이며 합격을 보장하지 않습니다. 최종 판단은 학생과 학부모님께 있습니다.</footer>
+<footer><span>지원 판단을 돕는 참고자료이며 합격을 보장하지 않습니다.</span> <span>최종 판단은 학생과 학부모님께 있습니다.</span></footer>
 </aside>
 </template>
 <script>

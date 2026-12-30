@@ -16,6 +16,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "NanumSquare Neo","NanumSquareNeo","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
 .band{padding:clamp(36px,5vw,72px) max(20px,calc((100% - 1120px)/2))}
+.must{margin:0 0 24px;padding:14px 20px;border-radius:12px;background:var(--red);color:var(--on);font-size:18px;font-weight:700;line-height:1.5;word-break:keep-all}.must span{display:inline-block;text-wrap:balance}@media(max-width:600px){.must{font-size:16px;padding:14px 16px}}
 .omr{background:var(--tint)}header.band{padding-top:clamp(28px,4vw,52px)}
 h1{font-size:clamp(27px,3.6vw,38px);line-height:1.2;margin:0 0 8px;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
 h2{font-size:clamp(21px,2.2vw,25px);line-height:1.3;margin:0 0 8px;font-weight:600;letter-spacing:-.02em}
@@ -90,6 +91,7 @@ table{font-size:14px}td,th{padding-left:5px;padding-right:5px}th:first-child,td:
 <header class="band omr">
 <h1>2027 정시 변환점수 계산기</h1>
 <p id="lead">수능 성적표의 점수를 넣고 대학과 모집단위를 고르면 변환점수와 지난해 합격자 기준 위치가 나옵니다.</p>
+<p class="must" role="note"><span>지원 판단을 돕는 참고자료이며 합격을 보장하지 않습니다.</span> <span>최종 판단은 학생과 학부모님께 있습니다.</span></p>
 <div class="two">
 <section aria-label="성적 입력"><div class="sheet" id="sheet"></div>
 <div class="bar" style="align-items:center"><button class="btn" id="clear" type="button">점수 지우기</button><span class="sub" id="demo"></span></div>
