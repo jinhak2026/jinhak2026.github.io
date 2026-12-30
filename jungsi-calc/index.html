@@ -768,4 +768,159 @@ if(SAVE_URL&&location.hostname==='jinhak2026.github.io'){const us=new Set,ns=new
  q.open=1;q.first=first;send();document.addEventListener('visibilitychange',()=>{if(document.hidden)send()})}
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }
-</script></body></html>
+</script><!-- 상담 가이드 패널 시작: page.html에서 관리 -->
+<template id="jg-tpl">
+<style>
+:host{all:initial;color-scheme:light}
+:host([data-dark]){color-scheme:dark}
+*{box-sizing:border-box}
+.p,.fab{font-family:"NanumSquare Neo",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.p{position:fixed;z-index:9990;top:0;right:0;bottom:0;width:390px;background:var(--card);border-left:1px solid var(--rule);display:flex;flex-direction:column;font-size:15px;line-height:1.6}
+.p[hidden],.fab[hidden],.bg[hidden],section[hidden]{display:none}
+header{background:var(--red);color:var(--on);padding:14px 12px 0 18px}
+.t{display:flex;align-items:center;justify-content:space-between}
+h2{font-size:19px;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.x{background:none;border:0;color:inherit;min-width:44px;min-height:44px;font-size:15px}
+nav{display:flex;gap:4px;margin-top:4px}
+nav button{flex:1;min-height:44px;border:0;border-radius:8px 8px 0 0;background:#0002;color:inherit;font-size:15px}
+nav button[aria-selected=true]{background:var(--card);color:var(--red);font-weight:700}
+main{flex:1;overflow-y:auto;padding:18px;overscroll-behavior:contain}
+h3{font-size:16px;margin:24px 0 8px}
+section>h3:first-child{margin-top:0}
+p{margin:0 0 10px}
+ol,ul{margin:0;padding-left:20px}li{margin-bottom:8px}
+.q{background:var(--red);color:var(--on);border-radius:10px;padding:16px;font-size:18px;line-height:1.5;margin-bottom:12px}
+.key{background:var(--tint);border-radius:10px;padding:14px 16px}
+.key ol li:last-child{margin:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 6px;border-bottom:1px solid var(--rule)}
+th{font-weight:700}
+.say{border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.say h4{margin:0 0 6px;font-size:14px;color:var(--red)}
+.say p{margin:0 0 8px}
+.c{border:1px solid var(--ring);background:none;color:var(--red);border-radius:8px;min-height:44px;padding:0 14px;font-size:14px}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:12px 0;font-weight:700}
+details p{color:var(--ink)}
+label{display:flex;gap:10px;padding:8px 0;cursor:pointer}
+input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red);flex:none}
+footer{padding:10px 18px;background:var(--tint);font-size:13px;line-height:1.5}
+.fab{position:fixed;z-index:9980;right:16px;bottom:16px;background:var(--red);color:var(--on);border:0;border-radius:24px;min-height:48px;padding:0 20px;font-size:16px;font-weight:700;box-shadow:0 3px 12px #0004}
+.bg{position:fixed;inset:0;z-index:9985;background:#0006}
+@media(max-width:699px){.p{top:12vh;left:0;width:auto;border:0;border-radius:16px 16px 0 0;overflow:hidden}}
+@media(min-width:1360px){.bg{display:none}}
+</style>
+<button class="fab" type="button">상담 가이드</button>
+<div class="bg" hidden></div>
+<aside class="p" aria-label="상담 가이드" hidden>
+<header><div class="t"><h2>상담 가이드</h2><button class="x" type="button">닫기</button></div>
+<nav role="tablist"><button role="tab" type="button" data-s="a">핵심</button><button role="tab" type="button" data-s="b">상담 멘트</button><button role="tab" type="button" data-s="c">진단 기준</button></nav></header>
+<main>
+<section data-p="a">
+<h3>상담 전에 이것만</h3>
+<p class="q">“적정은 <b>지원 가능</b> 적정점수이지, <b>합격 가능</b> 적정점수가 아닙니다.”</p>
+<div class="key"><ol>
+<li><b>같은 ‘안정’이라도 기준이 다릅니다.</b> 이 계산기의 지원 수준은 작년 결과, 예측 진단 프로그램은 올해 예측 합격선과 비교합니다.</li>
+<li><b>둘이 엇갈리면 한 단계 보수적으로</b> 안내합니다.</li>
+<li><b>안정도 확답이 아닙니다.</b> 최종 선택은 학생과 학부모님이 합니다.</li>
+</ol></div>
+<h3>두 결과를 함께 보는 법</h3>
+<table><thead><tr><th>올해 예측</th><th>작년 결과</th><th>상담 방향</th></tr></thead><tbody>
+<tr><td>적정 이상</td><td>적정 이상</td><td>우선 후보로 검토</td></tr>
+<tr><td>적정 이상</td><td>소신·상향</td><td><b>한 단계 낮춰 안내.</b> 입결, 경쟁률, 모집인원 변화 확인</td></tr>
+<tr><td>소신 이하</td><td>적정 이상</td><td>바로 빼지 말고 반영방법과 모집인원이 바뀌었는지 확인</td></tr>
+<tr><td>소신 이하</td><td>소신·상향</td><td>도전으로만 안내</td></tr>
+</tbody></table>
+<h3>상담 마치기 전 확인</h3>
+<label><input type="checkbox">모집요강에서 반영 영역, 비율, 탐구 과목 수를 봤다</label>
+<label><input type="checkbox">작년과 모집인원, 군, 반영방법이 같은지 봤다</label>
+<label><input type="checkbox">가·나·다군을 한 가지 수준으로만 채우지 않았다</label>
+<label><input type="checkbox">대학 입학처 계산기로 점수를 다시 확인했다</label>
+<label><input type="checkbox">예측은 참고자료이고 선택은 가정에서 한다고 말씀드렸다</label>
+</section>
+<section data-p="b" hidden>
+<div class="say"><h4>상담을 시작할 때</h4><p>오늘 보여드리는 진단은 합격을 보장하는 결과가 아니라 지원을 판단하기 위한 참고자료예요. 여러 자료를 같이 보면서 가능성이 높은 조합을 찾아드리고, 최종 선택은 학생과 부모님께서 하시게 됩니다.</p></div>
+<div class="say"><h4>“적정이면 합격할 수 있는 거죠?”</h4><p>적정은 지원 가능 적정점수이지, 합격 가능 적정점수가 아닙니다. 지원을 검토해 볼 만한 점수라는 뜻이고, 합격 여부는 올해 지원자와 경쟁률에 따라 달라질 수 있어요.</p></div>
+<div class="say"><h4>“안정이면 붙는 거죠?”</h4><p>가능성이 높은 편이라는 뜻이지 합격 확답은 아니에요. 특히 올해는 지금 체제로 보는 마지막 수능이라 지원 흐름이 예년과 다를 수 있어서, 안정이 나와도 확답을 드리기는 어렵습니다. 그래서 한 곳만 믿기보다 세 개 군을 나눠서 준비하시는 게 좋아요.</p></div>
+<div class="say"><h4>“안정이라는데 작년 컷보다 낮아요”</h4><p>잘 보셨어요. 진단은 올해 예측 합격선 기준이고, 대학이 발표한 점수는 작년에 등록한 학생들 기준이라 두 숫자가 다를 수 있어요. 다만 작년 결과보다 낮은 것도 사실이라, 여기는 안정으로 단정하지 않고 한 단계 조심스럽게 보겠습니다. 경쟁률과 모집인원 변화도 같이 확인해 볼게요.</p></div>
+<div class="say"><h4>대학 발표 점수로 직접 계산해 오셨을 때</h4><p>꼼꼼하게 준비해 오셨네요. 만점 기준과 계산 방식이 같다면 점수 단위는 맞춰 보실 수 있어요. 그런데 70%⁠컷은 작년 최종등록자 중 상위 70% 지점의 점수라 올해 합격선과 같은 숫자는 아니에요. 작년에는 이 정도였다는 참고로 보시고, 올해 예측과 나란히 놓고 판단하시면 됩니다.</p></div>
+<div class="say"><h4>높은 대학을 꼭 쓰고 싶어 하실 때</h4><p>도전해 보실 수 있어요. 다만 자료로 보면 쉽지 않은 지원이라, 떨어졌을 때를 함께 생각하셔야 해요. 한 장을 도전으로 쓰신다면 나머지에서는 합격했을 때 실제로 다닐 수 있는 곳을 잡아두시는 걸 권합니다.</p></div>
+<div class="say"><h4>교과전형도 안정이면 확실한지 물으실 때</h4><p>교과전형도 마찬가지예요. 작년 등급보다 여유가 있어도 지원자가 몰리거나 수능 최저 충족 인원, 충원 상황이 달라지면 결과가 바뀔 수 있어요. 안정은 가능성이 높다는 뜻으로만 봐 주세요.</p></div>
+<div class="say"><h4>상담을 마칠 때</h4><p>오늘 말씀드린 내용은 현재까지 나온 자료를 바탕으로 한 의견이에요. 접수 기간의 경쟁률에 따라 상황이 달라질 수 있으니 마지막까지 확인해 주세요. 어디에 지원할지는 학생이 가고 싶은 마음까지 함께 생각하셔서 가정에서 결정해 주시면 됩니다.</p></div>
+<h3>이 말은 바꿔서</h3>
+<table><thead><tr><th>피할 말</th><th>바꿀 말</th></tr></thead><tbody>
+<tr><td>여기는 무조건 붙어요</td><td>자료상 가능성이 높은 편이에요</td></tr>
+<tr><td>여기는 절대 안 돼요</td><td>자료상 쉽지 않아서 도전으로 보셔야 해요</td></tr>
+<tr><td>여기 쓰세요</td><td>이런 조합을 권해드리고, 결정은 가정에서 해주세요</td></tr>
+<tr><td>프로그램이 그렇게 나와요</td><td>올해 예측과 작년 결과를 같이 보면 이렇습니다</td></tr>
+</tbody></table>
+</section>
+<section data-p="c" hidden>
+<h3>이 계산기의 지원 수준</h3>
+<p>국⁠·⁠수⁠·⁠탐 평균 백분위를 2026학년도 50%⁠컷, 70%⁠컷과 비교합니다. 영어와 대학별 반영비율은 빠져 있습니다.</p>
+<table><tbody>
+<tr><th>하향</th><td>두 컷 중 높은 쪽보다 10 이상 높음</td></tr><tr><th>안정</th><td>두 컷 중 높은 쪽보다 2 이상 높음</td></tr><tr><th>적정</th><td>두 컷 사이이거나 2 미만으로 높음</td></tr><tr><th>소신</th><td>두 컷 중 낮은 쪽보다 2까지 낮음</td></tr><tr><th>상향</th><td>그보다 더 낮음</td></tr></tbody></table>
+<p style="margin-top:12px">함께 나오는 공개 배치표는 올해 실채점 기준이지만 표준점수를 단순히 더한 점수라 보조 자료로 봐 주세요.</p>
+<h3>예측 진단 프로그램의 기준</h3>
+<details open><summary>가능점수는 무엇인가요?</summary><p>작년 70%⁠컷이나 최저점이 아닙니다. 과거 입시결과, 올해 모집 변화, 수험생 성취도, 입시 이슈를 종합해 정한 올해 예측 합격선을 그 대학의 환산식으로 계산한 점수입니다.</p></details>
+<details><summary>안정, 적정, 소신은 어떻게 나누나요?</summary><p>가능점수가 적정의 시작점이고, 모집단위마다 정해진 폭을 위아래로 둡니다.</p><ul><li>과도안정: 안정 시작점보다 크게 높은 점수</li><li>안정: 가능점수보다 폭만큼 높은 점수부터</li><li>적정: 가능점수부터</li><li>소신·도전: 가능점수보다 낮지만 폭 이내. 가능점수에 가까운 쪽이 소신</li><li>불가: 가능점수보다 폭 이상 낮은 점수</li></ul><p>폭은 상위권 모집단위일수록 좁고 중하위권일수록 넓습니다. 안정 시작점을 조금 넘긴 점수는 ‘안정의 초입’으로 봐 주세요.</p></details>
+<details><summary>가능점수가 왜 작년 70%⁠컷보다 낮을 수 있나요?</summary><p>70%⁠컷은 최종등록자 중 상위 70% 지점이라, 그보다 낮은 점수로 등록한 학생이 30% 있습니다. 합격 하한선과는 다른 숫자입니다. 가능점수에는 올해 예측도 반영되어 있어 한 가지 이유로 설명하기는 어렵습니다.</p></details>
+<details><summary>대학 발표 점수에 10을 곱해 비교해도 되나요?</summary><p>대학 발표가 같은 방식의 100점 만점 점수이고 프로그램이 1000점 만점이라면 단위는 맞습니다. 다만 영어 환산이나 한국사 포함 여부가 다를 수 있고, 작년 수능 기준이라 올해 합격선으로 볼 수는 없습니다.</p></details>
+<details><summary>‘안정’은 언제 기준인가요?</summary><p>올해 예측 기준입니다. 작년 70%⁠컷보다 여유가 있다는 뜻이 아니라, 올해 예측 합격선보다 일정 폭 이상 여유가 있다는 뜻입니다.</p></details>
+<details><summary>다른 대학도 같은가요?</summary><p>같은 구조입니다. 대학 발표 입결과는 기준 지점과 시점이 달라 숫자만 나란히 놓으면 차이가 나 보일 수 있습니다.</p></details>
+</section>
+</main>
+<footer>지원 판단을 돕는 참고자료이며 합격을 보장하지 않습니다. 최종 판단은 학생과 학부모님께 있습니다.</footer>
+</aside>
+</template>
+<script>
+{
+  const host = document.createElement('div');
+  const r = host.attachShadow({mode: 'open'});
+  r.append(document.getElementById('jg-tpl').content.cloneNode(true));
+  document.body.append(host);
+  // PC에서는 계산기를 왼쪽으로 밀어 가이드가 화면을 가리지 않게 합니다.
+  const st = document.createElement('style');
+  st.textContent = '@media(min-width:1360px){html.jg-open body{padding-right:390px!important}}';
+  document.head.append(st);
+  // 계산기의 밝은 화면·어두운 화면 설정을 따라갑니다.
+  const mq = matchMedia('(prefers-color-scheme:dark)');
+  const theme = () => { const t = document.documentElement.dataset.theme; host.toggleAttribute('data-dark', t ? t === 'dark' : mq.matches); };
+  mq.addEventListener('change', theme);
+  new MutationObserver(theme).observe(document.documentElement, {attributeFilter: ['data-theme']});
+  theme();
+  const $ = s => r.querySelector(s), all = s => [...r.querySelectorAll(s)];
+  const open = (on, focus) => {
+    $('.p').hidden = $('.bg').hidden = !on;
+    $('.fab').hidden = on;
+    document.documentElement.classList.toggle('jg-open', on);
+    window.dispatchEvent(new Event('resize'));
+    if (focus) $(on ? '.x' : '.fab').focus();
+  };
+  const tab = k => {
+    all('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.s === k));
+    all('section').forEach(s => s.hidden = s.dataset.p !== k);
+    $('main').scrollTop = 0;
+  };
+  all('nav button').forEach(b => b.onclick = () => tab(b.dataset.s));
+  $('.fab').onclick = () => open(true, true);
+  $('.x').onclick = $('.bg').onclick = () => open(false, true);
+  r.addEventListener('keydown', e => { if (e.key === 'Escape') open(false, true); });
+  all('.say').forEach(d => {
+    const b = document.createElement('button'), p = d.querySelector('p');
+    b.type = 'button'; b.className = 'c'; b.textContent = '멘트 복사';
+    b.onclick = async () => {
+      try { await navigator.clipboard.writeText(p.textContent); b.textContent = '복사했어요'; }
+      catch { getSelection().selectAllChildren(p); b.textContent = '길게 눌러 복사해 주세요'; }
+      setTimeout(() => b.textContent = '멘트 복사', 1800);
+    };
+    d.append(b);
+  });
+  tab('a');
+  open(matchMedia('(min-width:1360px)').matches);
+}
+</script>
+<!-- 상담 가이드 패널 끝 -->
+</body></html>
